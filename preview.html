@@ -1,1 +1,1035 @@
-<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Италиански A1</title><meta http-equiv="refresh" content="0; url=./"><script>location.replace('./')</script></head><body><a href="./">Към картите</a></body></html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0D1411" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Golos+Text:wght@400..900&display=swap">
+<title>Италиански A1 – флашкарти</title><meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#EEF1EA;--surf:#fff;--ink:#1B2B22;--mute:#5B6B61;--line:#D3DBD0;--g:#1F6B4A;--gi:#fff;--r:#C23B31;--back:#17382B;--backink:#F4F1E6;--backmute:#A9C2B3;--hl:#B5650A;--hlr:#F2B544;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1713;--surf:#18231D;--ink:#E8EFE9;--mute:#93A598;--line:#2A3A31;--g:#4CB383;--gi:#0B1A12;--r:#FF8076;--back:#E3EDDD;--backink:#12251B;--backmute:#4C6656;--hl:#F2B544;--hlr:#9A5B00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1713;--surf:#18231D;--ink:#E8EFE9;--mute:#93A598;--line:#2A3A31;--g:#4CB383;--gi:#0B1A12;--r:#FF8076;--back:#E3EDDD;--backink:#12251B;--backmute:#4C6656;--hl:#F2B544;--hlr:#9A5B00;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+.app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding-block:10px 14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:18px;margin:0;font-weight:750}
+.sub{font-size:12px;color:var(--mute)}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);display:grid;place-items:center;cursor:pointer}
+.prog{margin:10px 0 6px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .25s}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.lnk{background:none;border:0;padding:8px 6px;color:var(--mute);cursor:pointer;min-width:64px;text-align:left}
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1200px;padding:6px 0 10px}
+.card{width:100%;height:100%;max-height:500px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.fl .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 22px 40px;gap:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.front,.msg{background:var(--surf);border:1.5px solid var(--line)}
+.rear{background:var(--back);color:var(--backink);transform:rotateY(180deg)}
+.w{font-size:clamp(28px,9vw,44px);font-weight:750;line-height:1.15;overflow-wrap:anywhere}
+.w.it{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:700}
+.ex{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(18px,5vw,22px);opacity:.9}
+.tag{position:absolute;top:16px;left:20px;font-size:12px;color:var(--mute)}
+.rear .tag{color:var(--backmute)}
+.hint{position:absolute;bottom:14px;left:0;right:0;font-size:12px;color:var(--mute)}
+.spk{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:none;display:grid;place-items:center;cursor:pointer;flex:none;opacity:.8}
+.nospeech .spk{display:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{min-height:58px;border-radius:16px;font-weight:700;font-size:17px;cursor:pointer}
+.no{background:var(--surf);color:var(--r);border:2px solid var(--r)}
+.yes{background:var(--g);color:var(--gi);border:2px solid var(--g)}
+.tip{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+.ov{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sh{background:var(--surf);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sh h2{margin:0 0 12px;font-size:18px}
+.grp{margin:0 0 14px}.grp label,summary{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+summary{cursor:pointer;padding:6px 0}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:11px 4px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--g);color:var(--gi);font-weight:700}
+select,input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:8px}
+.pb{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--g);background:var(--g);color:var(--gi);font-weight:700;cursor:pointer;margin-top:4px}
+.pb.sec{background:none;color:var(--ink);border-color:var(--line)}
+.msg .w{font-size:30px}.msg p{margin:0;color:var(--mute)}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.og{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.opt{min-height:56px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--surf);color:var(--ink);font-size:16px;font-weight:600;line-height:1.2;overflow-wrap:anywhere;cursor:pointer}
+.opt:disabled{color:var(--ink)}
+.opt.good{border-color:var(--g);background:var(--g);color:var(--gi)}
+.opt.bad{border-color:var(--r);color:var(--r)}
+#nx{width:100%}
+[hidden]{display:none!important}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans input{margin:0;font-size:18px;padding:13px 14px}
+.ans .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fb{min-height:20px;font-size:14px;font-weight:700;text-align:center}.fb.ok{color:var(--g)}.fb.bad{color:var(--r)}
+.opt{min-height:60px;font-size:18px}
+.face{justify-content:safe center}.rear{padding-top:48px}
+.opt mark,.why mark,.fb mark{background:#ffd966;color:#1b2b22;border-radius:4px;padding:0 2px}
+.opt.bad{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pf{min-height:22px;font-size:14px;font-weight:700;text-align:center;margin:0 0 8px}.pf.bad{color:var(--r)}.pf.ok{color:var(--g)}
+.why{width:100%;border:1.5px solid currentColor;border-radius:12px;padding:10px 12px;font-size:14px;text-align:left;line-height:1.45}
+.why input{width:100%;margin:8px 0 0;background:transparent;border:1.5px solid currentColor;color:inherit;font-size:16px}
+.why input.okk{border-color:#37b26c;box-shadow:0 0 0 2px #37b26c66}
+.syn{font-size:14px;opacity:.75;line-height:1.3}
+.trn{font-size:clamp(18px,5.5vw,24px);line-height:1.2;color:var(--mute);margin-top:-6px;overflow-wrap:anywhere}
+.rear .trn{color:var(--backmute)}
+.trn::before{content:"[";opacity:.6}.trn::after{content:"]";opacity:.6}
+.sv{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.hk{color:var(--hl)}.rear .hk{color:var(--hlr)}.trn .hk{font-weight:700}
+.rules{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:4px}
+.rules td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rules td:first-child{font-family:Georgia,serif;font-weight:700;white-space:nowrap}
+.rules td:nth-child(2){color:var(--hl);font-weight:700;white-space:nowrap}
+.rules td:last-child{color:var(--mute)}
+.rules i{font-style:normal;color:var(--ink)}
+.nojs{max-width:420px;margin:15vh auto 0;padding:20px;border:1.5px solid var(--g);border-radius:18px;background:var(--surf);color:var(--ink);font-size:16px;line-height:1.5}.nojs b{display:block;font-size:20px;margin-bottom:8px}
+.ctag{position:absolute;top:16px;right:20px;max-width:58%;font-size:12px;color:var(--mute);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rear .ctag{color:var(--backmute)}
+.new{background:#ffd966;color:#1b2b22;border-radius:6px;padding:0 5px;font-weight:700}
+.news{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-top:8px;padding:10px 12px;border:1.5px solid var(--g);border-radius:14px;background:var(--surf);font-size:13px;line-height:1.4}
+.news .lnk{min-width:0;padding:2px 4px;color:var(--g);font-weight:700;flex:none}.news>div{flex:1;min-width:0}
+.fb b{color:var(--ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0004;z-index:5}
+.fm{min-height:18px;font-size:13px;font-weight:600;margin-top:6px}.fm.ok{color:var(--g)}.fm.bad{color:var(--r)}
+.pb.warn{border-color:var(--r);color:var(--r);background:none}
+.toast{pointer-events:none}
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surf);border-top:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));justify-content:center;gap:8px}
+.tabbar button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mute);font-size:12.5px;font-weight:600;padding:6px 0 4px;border-radius:12px;cursor:pointer}
+.tabbar button.on{color:var(--g)}.tabbar svg{width:25px;height:25px}
+html.tabs .tabbar{display:flex}html.tabs #exBtn{display:none}
+html.tabs .app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}html.tabs .exv{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+html.tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ov{z-index:7}
+.exbtn{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-weight:700;font-size:14px;cursor:pointer}
+.topr{display:flex;gap:8px;align-items:center;flex:none}
+.exv{position:fixed;inset:0;background:var(--bg);color:var(--ink);font-style:normal;opacity:1;z-index:4;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.exTop{max-width:520px;width:100%;margin:0 auto;display:grid;grid-template-columns:72px 1fr 44px;align-items:center;gap:8px;padding:10px 16px}
+.exTop b{text-align:center;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exBody{flex:1;overflow:auto;max-width:520px;width:100%;margin:0 auto;padding:4px 16px 28px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.exItem{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--surf);min-height:70px;cursor:pointer}
+.exItem b{display:block;font-size:17px}.exItem span span{font-size:13px;color:var(--mute)}
+.exBadge{flex:none;width:50px;height:50px;border-radius:12px;background:var(--g);color:var(--gi);display:grid;place-items:center;font:700 15px Georgia,serif}
+.exStage{background:var(--surf);border:1.5px solid var(--line);border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.exQ{font-family:Georgia,"Iowan Old Style",serif;font-weight:700;font-size:clamp(26px,8vw,38px);text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.exQ.bgq{font-family:inherit}
+.exH{text-align:center;color:var(--mute);font-size:15px;margin:0}
+.exRow{display:flex;flex-direction:column;gap:8px}
+.exRow.sh{flex-direction:row;flex-wrap:nowrap}.exRow.sh .opt{flex:1 1 0;min-width:0;padding:8px 4px}
+.exRow .opt{font-family:Georgia,serif}
+.exIn{margin:0;font-size:20px;padding:13px 14px;font-family:Georgia,serif;border-width:2px}.exIn.okk{border-color:var(--g)}.exIn.bad{border-color:var(--r)}.exIn:disabled{opacity:1;color:var(--ink)}
+.exKeys{display:flex;gap:6px}.exKeys .key{flex:1 1 0;min-width:0;min-height:46px;padding:0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px Georgia,serif;cursor:pointer}
+.exBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exAlso{font-weight:500;color:var(--mute)}
+.exGrp{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:8px 4px -4px}
+.lisB{display:flex;gap:10px;justify-content:center;align-items:center}.lisB button{min-height:54px;padding:0 24px;border-radius:16px;font:700 17px system-ui,-apple-system,sans-serif;font-family:var(--ui,system-ui),system-ui,sans-serif;cursor:pointer}.lisP{background:var(--g);color:var(--gi);border:1.5px solid var(--g)}.lisS{background:var(--surf);color:var(--ink);border:1.5px solid var(--line)}
+.ordBg{font-size:clamp(20px,6vw,26px)}
+.ordAns{min-height:66px;border:1.5px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ordAns.okk{border-style:solid;border-color:var(--g)}.ordAns.bad{border-style:solid;border-color:var(--r)}
+.ordBank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:10px}
+.tile{padding:9px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:600 18px var(--it,Georgia),Georgia,serif;cursor:pointer;line-height:1.2}
+.ordAns .tile{background:var(--bg)}.ordPh{color:var(--mute);font-size:14px;padding:0 4px}.ordEnd{font:600 18px Georgia,serif;margin-left:-6px}
+.exFb{min-height:22px;text-align:center;font-weight:700;font-size:15px}.exFb.ok{color:var(--g)}.exFb.bad{color:var(--r)}
+.exScore{text-align:center;font-size:13px;color:var(--mute)}
+.exClock{font:800 clamp(40px,12vw,56px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.exTab table{border-collapse:collapse;width:100%;margin-top:6px}.exTab td{padding:6px 6px;border-bottom:1px solid var(--line);font-size:15px}.exTab td.it{font-family:Georgia,serif;font-weight:700}
+.exTab{overflow-x:auto}
+.exRing{display:flex;align-items:center;gap:16px}.exRing svg{flex:none}
+.exDots{display:flex;gap:5px;margin:8px 0 4px}.exDots i{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--mute)}
+.exDots i.on{background:var(--g);color:var(--gi)}
+.exChk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}.exChk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--g)}.exChk span{color:var(--mute);font-size:13px}
+
+.lv{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--g)}
+.lv i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
+.lv i.f{background:currentColor;opacity:1}
+.lv span{margin-left:4px;font-weight:700}
+.lv.lrnd{font-size:14px;font-weight:700}
+.rear .lv{color:var(--backink)}
+.lrn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:4px 4px 4px 12px;border:1.5px solid var(--g);border-radius:14px;background:var(--surf);font-size:14px;font-weight:600}
+.lrn .lnk{min-width:0;color:var(--g);font-weight:700;padding:8px;text-align:right}
+.lw{max-height:260px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px}
+.grp .lrow{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);cursor:pointer}
+.grp .lrow:last-child{border-bottom:0}
+.lrow input{width:22px;height:22px;margin:0;padding:0;flex:none;accent-color:var(--g)}
+.lrow small{color:var(--mute)}
+#lall{margin-top:8px}
+@media(max-height:760px){.face{gap:8px;padding:36px 16px 14px}.rear{padding-top:38px}.tag,.ctag{top:12px}.spk{width:38px;height:38px}
+ .opt{min-height:50px}.btn{min-height:50px}.why{padding:8px 10px;font-size:13px}.why input{padding:8px 10px}}
+@media(max-height:620px){.w{font-size:26px}.ex{font-size:16px}.opt{min-height:44px;font-size:16px}.lv i{width:7px;height:7px}}
+@media(prefers-reduced-motion:reduce){.in,.prog i{transition:none}.opt.bad{animation:none}}
+/* ═══ Визия 2: по-изчистен вид. Само стил – подредбата и поведението са същите. ═══ */
+:root{--bg:#F5F2EB;--surf:#FFFFFF;--ink:#17251E;--mute:#68746C;--line:#E4DFD4;--g:#1E5E45;--gi:#FFFFFF;--r:#B5432C;--back:#173B2D;--backink:#F6F1E5;--backmute:#A9C3B4;
+ --soft:#E8F0EA;--softr:#F8E9E4;--mark:rgba(181,67,44,.16);--sh1:0 1px 2px rgba(23,37,30,.05),0 6px 20px rgba(23,37,30,.06);--sh2:0 1px 2px rgba(23,37,30,.05),0 10px 28px rgba(23,37,30,.07);
+ --ui:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--it:"Fraunces","Iowan Old Style",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1411;--surf:#151F1A;--ink:#E9EFEA;--mute:#93A398;--line:#25322B;--g:#5DBF8F;--gi:#0A1912;--r:#F0907A;--back:#E9EFE5;--backink:#12251B;--backmute:#58705F;
+ --soft:#1A2B22;--softr:#2E1C17;--mark:rgba(240,144,122,.22);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0D1411;--surf:#151F1A;--ink:#E9EFEA;--mute:#93A398;--line:#25322B;--g:#5DBF8F;--gi:#0A1912;--r:#F0907A;--back:#E9EFE5;--backink:#12251B;--backmute:#58705F;
+ --soft:#1A2B22;--softr:#2E1C17;--mark:rgba(240,144,122,.22);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35)}
+body{font-family:var(--ui);font-size:16px;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+/* горна лента */
+.top{gap:12px;padding-top:4px}.top>div:first-child{min-width:0}
+h1{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
+.top .sub{font-size:12.5px;font-weight:500;line-height:1.3;margin-top:2px}
+.ib,.exbtn{border:1px solid var(--line);background:var(--surf);box-shadow:var(--sh1);border-radius:14px}
+.exbtn{font-weight:700;font-size:14px;color:var(--g);padding:0 14px}
+.prog{height:6px;margin:14px 0 4px;background:var(--line);border-radius:99px}
+.prog i{background:linear-gradient(90deg,var(--g),color-mix(in srgb,var(--g) 70%,#9fd8b9));border-radius:99px}
+.meta{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.lnk{font-weight:600}
+/* картата */
+.face{border-radius:28px}
+.front,.msg{border:1px solid var(--line);box-shadow:var(--sh2)}
+.rear{box-shadow:var(--sh2)}
+.tag{top:20px;left:22px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.ctag{top:16px;right:18px;font-size:12px;font-weight:600;background:var(--soft);color:var(--g);padding:4px 10px;border-radius:99px;max-width:56%}
+.rear .ctag{background:rgba(255,255,255,.1);color:var(--backmute)}
+:root[data-theme="dark"] .rear .ctag{background:rgba(0,0,0,.06)}
+.w{font-weight:700;letter-spacing:-.015em}
+.w.it{font-family:var(--it);font-weight:600;letter-spacing:-.01em;font-optical-sizing:auto}
+.ex{font-family:var(--it);font-weight:400}
+.trn{font-family:var(--ui);font-weight:500}
+.spk{border-width:1px;opacity:1;background:rgba(127,127,127,.08)}
+/* бутони */
+.btn{border-radius:18px;font-weight:700;letter-spacing:.005em}
+.no{background:var(--surf);color:var(--r);border:1.5px solid color-mix(in srgb,var(--r) 45%,var(--line))}
+.yes{background:var(--g);border:1.5px solid var(--g);box-shadow:0 6px 16px color-mix(in srgb,var(--g) 28%,transparent)}
+.opt{border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh1);font-weight:600;transition:border-color .15s,background .15s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt.good{box-shadow:0 6px 16px color-mix(in srgb,var(--g) 28%,transparent)}
+.opt.bad{background:var(--softr);border-color:color-mix(in srgb,var(--r) 60%,var(--line))}
+.opt mark,.why mark,.fb mark,.exFb mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--r)}
+.new{background:var(--soft);color:var(--g);border-radius:99px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
+.rear .new{background:rgba(255,255,255,.14);color:inherit}
+select,input{border:1px solid var(--line);border-radius:14px;background:var(--surf)}
+.ans input{font-family:var(--it);font-size:20px}
+input:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 20%,transparent)}
+/* превключватели – като в iPhone */
+.seg{border:0;background:var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{border-radius:11px;font-weight:600;color:var(--mute);padding:10px 4px;transition:background .15s,color .15s}
+.seg button.on{background:var(--surf);color:var(--g);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* настройки, известия */
+.sh{border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.sh h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.grp label,summary{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pb{border-radius:14px}
+.news{border:1px solid color-mix(in srgb,var(--g) 35%,var(--line));background:var(--soft);border-radius:16px}
+.lrn{border:1px solid color-mix(in srgb,var(--g) 35%,var(--line));background:var(--soft)}
+.toast{background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh2);border-radius:16px}
+.why{border-width:1px;border-radius:14px;background:rgba(127,127,127,.06)}
+/* упражнения */
+.exTop{padding:12px 16px 8px}.exTop b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.exItem{border:1px solid var(--line);box-shadow:var(--sh1);border-radius:20px;padding:12px 14px;position:relative;padding-right:34px}
+.exItem::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:translateY(-50%) rotate(45deg);opacity:.6}
+.exItem b{font-weight:650;letter-spacing:-.005em}
+.exBadge{background:var(--soft);color:var(--g);border-radius:14px;font:italic 600 17px var(--it)}
+.exStage{border:1px solid var(--line);box-shadow:var(--sh2);border-radius:26px;padding:22px 18px}
+.exQ{font-family:var(--it);font-weight:600;letter-spacing:-.01em}
+.exQ.bgq{font-family:var(--ui);font-weight:700;letter-spacing:-.02em}
+.exQ mark{background:var(--soft);color:var(--g);border-radius:8px;padding:0 6px}
+.exRow .opt{font-family:var(--it);font-size:20px}
+.exIn{font-family:var(--it);font-size:22px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:14px 16px}
+.exIn::placeholder{font-family:var(--ui);font-size:16px;color:var(--mute);opacity:.8}
+.exIn.okk{border-color:var(--g);background:var(--soft)}.exIn.bad{border-color:var(--r);background:var(--softr)}
+.exKeys{gap:6px}.exKeys .key{border:1px solid var(--line);border-bottom-width:2px;border-radius:12px;background:var(--surf);font:600 19px var(--ui);color:var(--ink);box-shadow:none}
+.exKeys .key:active{transform:translateY(1px);border-bottom-width:1px}
+.exFb{font-weight:600;line-height:1.45}.exFb b{font-weight:700;color:var(--g)}.exFb.bad b{color:var(--ink)}
+.exClock{font:700 clamp(44px,13vw,60px)/1 var(--ui);letter-spacing:-.02em}
+.exScore{font-weight:600}
+.exTab td.it{font-family:var(--it);font-weight:600}
+.exDots i{font-weight:700}
+.rules td:first-child{font-family:var(--it);font-weight:600}
+button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 40%,transparent);outline-offset:3px}
+.exStage .btn.yes:focus{outline:none}
+.fb b{color:var(--ink)}
+.grp>summary,details.grp>summary{display:flex;align-items:center;justify-content:space-between;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ink);padding:13px 14px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surf);list-style:none}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 12px;transition:transform .2s;flex:none}
+details.grp[open]>summary{margin-bottom:10px}details.grp[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.exTab summary{font-size:14px;font-weight:600;color:var(--g);text-transform:none;letter-spacing:0}
+</style></head><body>
+<noscript><style>.app{display:none!important}</style><div class="nojs"><b>Тук картите не могат да работят</b>Този преглед (например във Viber или „Файлове“ на iPhone) спира програмата в страницата.<br><br>Отвори линка към картите в Safari – там работят изцяло, с произношение.</div></noscript>
+<div class="app">
+ <div class="top"><div><h1>Италиански A1</h1><div class="sub">Nuovissimo progetto italiano · A1</div></div>
+ <div class="topr"><button class="exbtn" id="exBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Упражнения</button>
+ <button class="ib" id="gear" aria-label="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9m4 0h3M4 12h3m4 0h9M4 17h11m4 0h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button></div></div>
+ <div class="news" id="news" role="status" hidden><div id="newsTxt"></div><button class="lnk" id="newsOk">Добре</button></div>
+ <div class="prog"><i id="bar"></i></div>
+ <div class="meta"><button class="lnk" id="prev">‹ Назад</button><span id="cnt"></span><span id="kn" style="min-width:64px;text-align:right"></span></div>
+ <div class="stage"><div class="card" id="card" tabindex="0" aria-label="Карта – докосни, за да я обърнеш"></div></div>
+ <div class="lrn" id="lrn" hidden><span>🎓 Научена дума</span><button class="lnk" id="unl">↩ Върни я за учене</button></div>
+ <div class="actions"><button class="btn no" id="no">Още уча</button><button class="btn yes" id="yes">Знам го</button></div>
+ <div class="ans" id="ans" hidden><input id="ai" placeholder="Напиши отговора…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="fb" id="fb"></div><div class="row"><button class="btn no" id="sk">Не знам</button><button class="btn yes" id="chk">Провери</button></div></div>
+ <div id="opts" hidden></div>
+ <div class="tip" id="tip"></div>
+</div>
+<div class="exv" id="ex" hidden><div class="exTop"><button class="lnk" id="exBack" style="visibility:hidden">‹ Назад</button><b id="exTitle">Упражнения</b><button class="ib" id="exClose" aria-label="Към флашкартите">✕</button></div><div class="exBody" id="exBody"></div></div>
+<nav class="tabbar" id="tabbar" aria-label="Раздели"><button id="tbC" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="15" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg>Карти</button><button id="tbE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Упражнения</button></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="ov" id="ov"><div class="sh">
+ <h2>Настройки</h2>
+ <div class="grp"><label>Посока</label><div class="seg" data-k="dir"><button data-v="bg">БГ → IT</button><button data-v="it">IT → БГ</button></div></div>
+ <div class="grp"><label>Карти</label><div class="seg" data-k="mode"><button data-v="all">Всички</button><button data-v="todo">Още уча</button><button data-v="known">Знам</button></div></div>
+ <div class="grp"><label>Подредба</label><div class="seg" data-k="shuf"><button data-v="0">По ред</button><button data-v="1">Разбъркано</button></div></div>
+ <div class="grp"><label>Как отбелязвам „знам“</label><div class="seg" data-k="check"><button data-v="self">Сама</button><button data-v="pick">Избирам</button><button data-v="type">Пиша</button></div></div>
+ <div class="grp"><label for="cat">Тема</label><select id="cat"></select></div>
+ <div class="grp"><label for="q">Търсене</label><input id="q" type="search" placeholder="дума на италиански или български" autocomplete="off"></div>
+ <details class="grp"><summary id="lsum">🎓 Научени думи</summary>
+  <div class="sub" style="margin:0 0 8px">Дума става „научена“ след 10 верни отговора и спира да излиза при ученето. Преговаряш ги от „Тема“ → „Научени“. Тук можеш да върнеш избрани или всички обратно за учене.</div>
+  <div class="lw" id="lw"></div>
+  <button class="pb sec" id="lsel">Върни избраните за учене</button><button class="pb sec" id="lall">Върни всички за учене</button><div class="fm" id="lmsg" role="status"></div></details>
+ <details class="grp"><summary>Добави своя дума</summary>
+  <input id="n1" placeholder="Италиански (напр. la scuola)"><input id="n2" placeholder="Български (напр. училище)"><input id="n3" placeholder="Пример (по желание)">
+  <button class="pb sec" id="add">Добави</button><div class="fm" id="addmsg" role="status"></div></details>
+ <div class="grp"><label>Цветове</label><div class="seg" data-k="theme"><button data-v="auto">Авто</button><button data-v="light">Светла</button><button data-v="dark">Тъмна</button></div></div>
+ <div class="grp"><label>Транскрипция и ударение</label><div class="seg" data-k="trn"><button data-v="1">Показвай</button><button data-v="0">Скрий</button></div></div>
+ <details class="grp"><summary>📖 Правила за четене</summary><table class="rules">
+<tr><td><u class="sv">a</u></td><td>ударение</td><td>подчертаната гласна е ударената: <i>gel<u class="sv">a</u>to</i>, <i>m<u class="sv">u</u>sica</i>, <i>m<u class="sv">a</u>cchina</i></td></tr>
+<tr><td>ce, ci</td><td>че, чи</td><td><i>cena</i> – чена, <i>cinque</i> – чинкуе</td></tr>
+<tr><td>che, chi</td><td>ке, ки</td><td><i>perché</i> – перке, <i>chiave</i> – киаве</td></tr>
+<tr><td>cia, cio, ciu</td><td>ча, чо, чу</td><td>„i“ не се чете: <i>ciao</i> – чао</td></tr>
+<tr><td>ge, gi</td><td>дже, джи</td><td><i>gelato</i> – джелато, <i>pagina</i> – паджина</td></tr>
+<tr><td>ghe, ghi</td><td>ге, ги</td><td><i>spaghetti</i> – спагетти</td></tr>
+<tr><td>gia, gio, giu</td><td>джа, джо, джу</td><td><i>giorno</i> – джорно</td></tr>
+<tr><td>sce, sci</td><td>ше, ши</td><td><i>pesce</i> – пеше, <i>piscina</i> – пишина</td></tr>
+<tr><td>gli</td><td>ли / ль</td><td><i>famiglia</i> – фамиля, <i>figlio</i> – фильо</td></tr>
+<tr><td>gn</td><td>нь</td><td><i>bagno</i> – баньо, <i>signora</i> – синьора</td></tr>
+<tr><td>z, zz</td><td>ц / дз</td><td><i>piazza</i> – пиацца, <i>zaino</i> – дзайно</td></tr>
+<tr><td>s между гласни</td><td>з</td><td><i>casa</i> – каза, <i>musica</i> – музика</td></tr>
+<tr><td>двойни букви</td><td>двойни</td><td><i>ufficio</i> – уффичо, <i>pizza</i> – пицца, <i>oggi</i> – одджи</td></tr>
+<tr><td>l</td><td>л</td><td>винаги светло, като в „лист“ – не като ў: <i>l’ufficio</i> – луффичо</td></tr>
+<tr><td>h</td><td>—</td><td>не се чете: <i>ho</i> – о, <i>hai</i> – ай</td></tr>
+</table></details>
+ <div class="grp"><label>Произношение</label><div class="sub" id="vinfo" style="margin:0 0 8px"></div><button class="pb sec" id="vtest">Пробвай гласа</button></div>
+ <button class="pb" id="close">Готово</button>
+ <button class="pb sec" id="reset" style="margin-top:10px">Изчисти напредъка</button>
+</div></div>
+<script>
+const D=[["la musica","музика","Mi piace la musica.",9],["l’arte","изкуство","Mi piace l’arte.",9],["gli spaghetti","спагети","Mangio gli spaghetti.",6],["la moda","мода","La moda italiana è famosa.",9],["l’espresso","еспресо","Bevo un espresso.",6],["l’opera","опера","Mi piace l’opera.",9],["il cappuccino","капучино","Bevo un cappuccino.",6],["il cinema","кино","Andiamo al cinema.",9],["il museo","музей","Visito il museo.",9],["il ristorante","ресторант","Mangiamo al ristorante.",6],["il centro","център","Abito in centro.",5],["la città","град","Roma è una città.",5],["la casa","къща","La casa è grande.",7],["l’ufficio","офис","Lavoro in ufficio.",8],["la piazza","площад","Ci vediamo in piazza.",5],["la via","улица","Abito in questa via.",5],["la fermata","спирка","Aspetto alla fermata.",5],["la macchina","кола","La macchina è nuova.",5],["l’autobus","автобус","Aspetto l’autobus.",5],["il treno","влак","Il treno arriva alle otto.",5],["la metro","метро","Aspetto la metro.",5],["il taxi","такси","Aspetto un taxi.",5],["l’aereo","самолет","L’aereo parte domani.",5],["lo sport","спорт","Mi piace lo sport.",9],["il calcio","футбол","Gioco a calcio.",9],["la chiave","ключ","Questa è la chiave.",7],["le chiavi","ключове","Dove sono le chiavi?",14],["lo zaino","раница","Questo è il mio zaino.",7],["il panino","сандвич","Mangio un panino.",6],["gli stivali","ботуши","Gli stivali sono neri.",7],["la pagina","страница","Leggo la pagina.",8],["le pagine","страници","Leggo due pagine.",14],["lo studente","студент / ученик","Lo studente studia.",8],["la studentessa","студентка / ученичка","La studentessa è italiana.",8],["gli studenti","студенти / ученици","Gli studenti parlano italiano.",14],["il gelato","сладолед","Mangio un gelato.",6],["i gelati","сладоледи","I gelati sono buoni.",14],["la finestra","прозорец","Apro la finestra.",7],["le finestre","прозорци","Le finestre sono grandi.",14],["il pesce","риба","Mangio il pesce.",6],["i pesci","риби","I pesci sono piccoli.",14],["la notte","нощ","È notte.",4],["la borsa","чанта","La borsa è nuova.",7],["le borse","чанти","Le borse sono belle.",14],["il ragazzo","момче","Il ragazzo è simpatico.",2],["la ragazza","момиче","La ragazza è simpatica.",2],["i ragazzi","момчета / младежи","I ragazzi studiano.",14],["le ragazze","момичета","Le ragazze parlano.",14],["l’albero","дърво","L’albero è alto.",7],["gli alberi","дървета","Gli alberi sono grandi.",14],["l’isola","остров","L’isola è bella.",5],["le isole","острови","Le isole sono belle.",14],["il libro","книга","Leggo un libro.",8],["i libri","книги","I libri sono interessanti.",14],["il vestito","рокля / костюм / дреха","Il vestito è bello.",7],["i vestiti","дрехи","I vestiti sono nuovi.",14],["lo zio","чичо / вуйчо","Mio zio abita a Roma.",2],["la zia","леля","Mia zia è italiana.",2],["i numeri","числата","Scrivo i numeri.",3],["la foto","снимка","Guardo la foto.",7],["italiano","италианец / италиански","Marco è italiano.",2],["italiana","италианка / италианска","Anna è italiana.",2],["gli americani","американци","Gli americani parlano inglese.",2],["la brasiliana","бразилка","La brasiliana si chiama Maria.",2],["il marocchino","мароканец","Il marocchino abita a Roma.",2],["gli argentini","аржентинци","Gli argentini sono simpatici.",2],["le spagnole","испанки","Le spagnole parlano spagnolo.",2],["le tedesche","германки","Le tedesche studiano italiano.",2],["lo straniero","чужденец","Lo straniero parla italiano.",2],["la straniera","чужденка","La straniera è gentile.",2],["il collega","колега","Il collega è gentile.",2],["l’amico","приятел","Il mio amico è simpatico.",2],["l’amica","приятелка","La mia amica è italiana.",2],["i fratelli","братя","Ho due fratelli.",14],["il fratello","брат","Mio fratello studia.",2],["la sorella","сестра","Mia sorella lavora.",2],["il nome","име","Il mio nome è Anna.",2],["il cognome","фамилия","Qual è il tuo cognome?",2],["l’età","възраст","Qual è la tua età?",2],["il lavoro","работа","Cerco lavoro.",8],["la lingua","език","Parlo una lingua straniera.",8],["l’italiano","италиански език","Studio l’italiano.",8],["l’inglese","английски език","Parlo l’inglese.",8],["la famiglia","семейство","La mia famiglia è grande.",2],["il compagno","съученик / другар","Il mio compagno di classe è simpatico.",2],["la persona","човек","È una persona gentile.",2],["il professore","преподавател","Il professore parla.",8],["l’insegnante","учител","L’insegnante è gentile.",8],["il ragazzo alto","високото момче","Il ragazzo alto è Marco.",2],["la ragazza alta","високото момиче","La ragazza alta è Anna.",2],["uno","едно","Ho uno zaino.",3],["due","два / две","Ho due libri.",3],["tre","три","Ho tre libri.",3],["quattro","четири","Ho quattro libri.",3],["cinque","пет","Ho cinque libri.",3],["sei","шест","Ho sei libri.",3],["sette","седем","Ho sette libri.",3],["otto","осем","Ho otto libri.",3],["nove","девет","Ho nove libri.",3],["dieci","десет","Ho dieci libri.",3],["undici","единадесет","Ho undici libri.",3],["dodici","дванадесет","Ho dodici libri.",3],["tredici","тринадесет","Ho tredici libri.",3],["quattordici","четиринадесет","Ho quattordici libri.",3],["quindici","петнадесет","Ho quindici libri.",3],["sedici","шестнадесет","Ho sedici libri.",3],["diciassette","седемнадесет","Ho diciassette libri.",3],["diciotto","осемнадесет","Ho diciotto libri.",3],["diciannove","деветнадесет","Ho diciannove libri.",3],["venti","двадесет","Ho venti libri.",3],["trenta","тридесет","Ho trenta libri.",3],["oggi","днес","Oggi studio italiano.",4],["domani","утре","Domani lavoro.",4],["ieri","вчера","Ieri ero a casa.",4],["la mattina","сутринта","Studio la mattina.",4],["il pomeriggio","следобед","Lavoro il pomeriggio.",4],["la sera","вечерта","Studio la sera.",4],["la prima volta","първият път","Questa è la prima volta.",4],["l’ora","час","Che ora è?",4],["i minuti","минути","Aspetto cinque minuti.",4],["ciao","здравей / чао","Ciao, come stai?",0],["buongiorno","добро утро / добър ден","Buongiorno, Anna!",0],["buon pomeriggio","добър следобед","Buon pomeriggio a tutti!",0],["buonasera","добър вечер","Buonasera, signora!",0],["buonanotte","лека нощ","Buonanotte, Marco!",0],["arrivederci","довиждане","Arrivederci, a domani!",0],["arrivederLa","довиждане (учтиво)","ArrivederLa, signora!",0],["a presto","до скоро","Ciao, a presto!",0],["a domani","до утре","A domani, Anna!",0],["a sabato","до събота","A sabato, Marco!",0],["grazie","благодаря","Grazie, sei gentile.",0],["prego","моля / заповядайте","Prego, accomodati!",0],["scusa","извинявай","Scusa, che ora è?",0],["scusi","извинете","Scusi, dov’è la via Roma?",0],["per favore","моля","Un cappuccino, per favore.",0],["piacere","приятно ми е","Piacere, sono Anna.",0],["come stai?","как си?","Ciao, come stai?",1],["come sta?","как сте?","Buongiorno, come sta?",1],["bene","добре","Bene, grazie.",0],["molto bene","много добре","Molto bene, grazie.",0],["e tu?","а ти?","Bene, e tu?",0],["e Lei?","а Вие?","Bene, e Lei?",0],["come ti chiami?","как се казваш?","Ciao, come ti chiami?",1],["mi chiamo…","казвам се…","Mi chiamo Anna.",0],["quanti anni hai?","на колко години си?","Scusa, quanti anni hai?",1],["di dove sei?","откъде си?","Ciao, di dove sei?",1],["dove abiti?","къде живееш?","Scusa, dove abiti?",1],["sei italiano?","италианец ли си?","Marco, sei italiano?",1],["sono bulgaro","аз съм българин","Sono Marco, sono bulgaro.",0],["sono bulgara","аз съм българка","Sono Anna, sono bulgara.",0],["chiamarsi","казвам се","Mi chiamo Anna.",12],["lavorare","работя","Lavoro in ufficio.",12],["studiare","уча","Studio italiano.",12],["abitare","живея","Abito a Roma.",12],["parlare","говоря","Parlo italiano.",12],["ascoltare","слушам","Ascolto la musica.",12],["aprire","отварям","Apro la finestra.",12],["finire","завършвам","Finisco il lavoro.",12],["dormire","спя","Dormo otto ore.",12],["partire","заминавам","Parto domani.",12],["sentire","чувам / усещам","Sento la musica.",12],["capire","разбирам","Capisco l’italiano.",12],["preferire","предпочитам","Preferisco il tè.",12],["spedire","изпращам","Spedisco una lettera.",12],["mangiare","ям","Mangio una pizza.",12],["invitare","каня","Invito un amico.",12],["incontrare","срещам","Incontro un collega.",12],["aspettare","чакам","Aspetto l’autobus.",12],["arrivare","пристигам","Arrivo alle sei.",12],["conoscere","познавам","Conosco Marco.",12],["vivere","живея","Vivo a Roma.",12],["cercare","търся","Cerco le chiavi.",12],["simpatico","симпатичен","Marco è simpatico.",11],["simpatica","симпатична","Anna è simpatica.",11],["carino","сладък / мил","Il ragazzo è carino.",11],["carina","сладка / мила","La ragazza è carina.",11],["interessante","интересен / интересна","Il libro è interessante.",11],["intelligente","интелигентен / интелигентна","Anna è intelligente.",11],["gentile","любезен / любезна","Il professore è gentile.",11],["importante","важен / важна","Il lavoro è importante.",11],["difficile","труден / трудна","L’italiano è difficile.",11],["grande","голям / голяма","La casa è grande.",11],["piccolo","малък","Il gatto è piccolo.",11],["nuova","нова","La borsa è nuova.",11],["nuovo","нов","Il libro è nuovo.",11],["alto","висок","Marco è alto.",11],["basso","нисък","Marco è basso.",11],["giovane","млад","Il ragazzo è giovane.",11],["anziano","възрастен","Mio zio è anziano.",11],["bello","красив","Il museo è bello.",11],["brutto","грозен","Il vestito è brutto.",11],["allegro","весел","Marco è allegro.",11],["triste","тъжен","Marco è triste.",11],["scortese","неучтив / нелюбезен","Il collega è scortese.",11],["magro","слаб","Marco è magro.",11],["grasso","дебел","Il gatto è grasso.",11],["i capelli","коса","Anna ha i capelli neri.",10],["i capelli lunghi","дълга коса","Anna ha i capelli lunghi.",10],["i capelli corti","къса коса","Marco ha i capelli corti.",10],["i capelli neri","черна коса","Marco ha i capelli neri.",10],["gli occhi","очи","Anna ha gli occhi verdi.",10],["gli occhi verdi","зелени очи","Marco ha gli occhi verdi.",10],["gli occhi azzurri","сини очи","Anna ha gli occhi azzurri.",10],["gli occhi castani","кафяви очи","Marco ha gli occhi castani.",10],["i capelli rossi","рижа коса","Anna ha i capelli rossi.",10],["i capelli biondi","руса коса","Marco ha i capelli biondi.",10],["i capelli castani","кестенява коса","Anna ha i capelli castani.",10],["la testa","глава","Mi fa male la testa.",10],["la mano","ръка (длан)","Alzo la mano.",10],["il naso","нос","Marco ha il naso piccolo.",10],["la bocca","уста","Apro la bocca.",10],["il viso","лице","Anna ha un bel viso.",10],["la barba","брада","Marco ha la barba.",10],["la domanda","въпрос","Ho una domanda.",8],["la risposta","отговор","La risposta è facile.",8],["il messaggio","съобщение","Scrivo un messaggio.",8],["l’appuntamento","уговорена среща","Ho un appuntamento.",4],["la pizza","пица","Mangio una pizza.",6],["il sabato","всяка събота","Lavoro il sabato.",4],["alle otto","в осем часа","Arrivo alle otto.",4],["alle sei","в шест часа","Parto alle sei.",4],["a che ora?","в колко часа?","A che ora arrivi?",4],["dove?","къде?","Dove abiti?",1],["quando?","кога?","Quando parti?",1],["perché?","защо?","Perché studi italiano?",1],["chi?","кой?","Chi è Marco?",1],["che cosa?","какво?","Che cosa studi?",1],["quanto?","колко?","Quanto costa?",1],["come?","как?","Come stai?",1],["qui","тук","Sono qui.",13],["vicino","близо / близък","Abito vicino al centro.",13],["lontano","далече / далечен","La scuola è lontana.",13],["essere","съм","Maria è spagnola.",12],["avere","имам","Ho un libro nuovo.",12],["australiano","австралиец / австралийски","Bob è australiano.",2],["aperto","отворен","La finestra è aperta.",11],["chiuso","затворен","La farmacia è chiusa.",11],["rosso","червен","La macchina è rossa.",11],["moderno","модерен","Il vestito è moderno.",11],["la scuola","училище","La scuola apre alle otto.",8],["il gatto","котка","Il gatto dorme.",7],["il giornale","вестник","Leggo il giornale.",9],["la lavagna","дъска","La lavagna è nera.",8],["il figlio","син","Anna ha un figlio.",2],["zero","нула","Tre meno tre fa zero.",3],["la canzone","песен","Ascolto una canzone italiana.",9],["il caffè","кафе","Bevo un caffè.",6],["la mamma","мама","Mia mamma abita a Roma.",2],["la nonna","баба","Mia nonna è anziana.",2],["l’amore","любов","L’amore è importante.",13],["libero","свободен","Sei libero sabato?",11],["la cena","вечеря","La cena è alle otto.",6],["il corso","курс","Il corso d’italiano è bello.",8],["l’uomo","мъж / човек","L’uomo è alto.",2],["gli uomini","мъже / хора","Gli uomini sono intelligenti.",14],["la storia","история / разказ","La storia è interessante.",13],["l’idea","идея","È un’idea interessante.",13],["il dialogo","диалог","Leggo il dialogo.",8],["l’anno","година","Vivo qui da un anno.",4],["l’attore","актьор","L’attore è famoso.",2],["famoso","известен","Roma è una città famosa.",11],["dolce","сладък / мил","Jessica è una ragazza dolce.",11],["contento","доволен","Sono molto contento.",11],["pronto","готов","Sei pronto per domani?",11],["davvero","наистина","Davvero? Che bello!",13],["perfetto","перфектен / отличен","Perfetto, a domani!",11],["tutto bene","всичко е наред","Tutto bene, grazie.",0],["salve","здравейте","Salve, signora!",0],["ci vediamo","до скоро / ще се видим","Ci vediamo domani!",0],["l’inizio","начало","Buon inizio!",13],["scendere","слизам","Scendo alla fermata Duomo.",12],["già","вече","Parli già molto bene!",13],["ecco","ето","Ecco l’autobus!",13],["comunque","във всеки случай","Comunque, complimenti!",13],["complimenti","поздравления / браво","Complimenti, parli bene!",0],["il signore","господин","Buongiorno, signore!",2],["la signora","госпожа","Scusi, signora!",2],["il medico","лекар","Il medico è gentile.",2],["il bar","бар / кафене","Lavoro in un bar.",6],["la farmacia","аптека","La farmacia chiude alle sette.",5],["il giardino","градина","Il giardino è verde.",7],["la lezione","урок","La lezione finisce alle undici.",8],["la lettera","писмо / буква","Ho una lettera per te.",8],["la porta","врата","Apro la porta.",7],["il problema","проблем","Ho un problema.",13],["il film","филм","Guardo un film.",9],["il turista","турист","Il turista è americano.",2],["l’email","имейл","Spedisco un’email.",8],["il bagno","баня","Il bagno è piccolo.",7],["la cucina","кухня","La cucina è grande.",7],["guardare","гледам","Guardo la televisione.",12],["scrivere","пиша","Scrivo una lettera.",12],["leggere","чета","Leggo ogni giorno.",12],["cucinare","готвя","Marta cucina molto bene.",12],["chiudere","затварям","Chiudo la porta.",12],["rispondere","отговарям","Rispondo a tutte le domande.",12],["telefonare","звъня по телефона","Telefono a Sergio ogni giorno.",12],["tornare","връщам се","Torno a casa alle sei.",12],["cominciare","започвам","Comincio a lavorare alle nove.",12],["pulire","чистя","Pulisco il bagno.",12],["costruire","строя","Roberto costruisce una casa nuova.",12],["gli zii","чичовци / вуйчовци","Gli zii abitano a Roma.",14],["il Colosseo","Колизеумът","Visito il Colosseo.",5],["ti chiami","казваш се","Come ti chiami?",0],["si chiama","казва се","Lei si chiama Anna.",0],["venticinque","двадесет и пет","Sono le nove e venticinque.",3],["che ore sono?","колко е часът?","Scusi, che ore sono?",4],["che ora è?","колко е часът?","Scusa, che ora è?",4],["è l’una","часът е един","È l’una e venti.",4],["sono le nove","часът е девет","Sono le nove e dieci.",4],["e un quarto","и четвърт","Sono le due e un quarto.",4],["e mezza","и половина","Sono le sei e mezza.",4],["meno un quarto","без четвърт","Sono le dieci meno un quarto.",4],["meno dieci","без десет","Sono le cinque meno dieci.",4],["mezzogiorno","пладне (12 ч.)","È mezzogiorno.",4],["mezzanotte","полунощ","È mezzanotte.",4],["all’una","в един часа","Pranzo all’una.",4],["alle nove","в девет часа","La lezione inizia alle nove.",4],["a che ora inizia?","в колко часа започва?","A che ora inizia la lezione?",4],["a che ora finisce?","в колко часа свършва?","A che ora finisce la lezione?",4],["lunedì","понеделник","Lunedì lavoro.",4],["martedì","вторник","Domani è martedì.",4],["mercoledì","сряда","Oggi è mercoledì.",4],["giovedì","четвъртък","Giovedì studio italiano.",4],["venerdì","петък","Venerdì ceno al ristorante.",4],["sabato","събота","Sabato non lavoro.",4],["domenica","неделя","Ieri era domenica.",4],["il lunedì","всеки понеделник","Il lunedì lavoro.",4],["la domenica","всяка неделя","La domenica dormo molto.",4],["il giorno","ден","Che giorno è oggi?",4],["la settimana","седмица","I giorni della settimana.",4],["che giorno è oggi?","кой ден е днес?","Che giorno è oggi? Oggi è lunedì.",4],["che giorno era ieri?","кой ден беше вчера?","Che giorno era ieri? Ieri era domenica.",4],["era","беше","Ieri era domenica.",12],["iniziare","започвам","La lezione inizia alle nove.",12],["pranzare","обядвам","Pranzo all’una.",12],["cenare","вечерям","Ceno alle otto.",12],["il tempo libero","свободно време","Cosa fai nel tempo libero?",9],["i videogiochi","видеоигри","Giorgio gioca con i videogiochi.",9],["lo strumento","инструмент (музикален)","Suoni uno strumento?",9],["il violino","цигулка","Marco suona il violino.",9],["il pianoforte","пиано","Suono il pianoforte.",9],["il tango","танго","Francesca balla il tango.",9],["la televisione","телевизия","La sera guardo la televisione.",9],["il gruppo musicale","музикална група","Suono in un gruppo musicale.",9],["la partita a carte","игра на карти","Facciamo una partita a carte.",9],["il concerto","концерт","Stasera andiamo al concerto.",9],["la vacanza","ваканция","Andiamo in vacanza in Sardegna.",9],["gli interessi","интереси","Giorgio ha molti interessi.",9],["l’attività","дейност","Faccio varie attività.",9],["il teatro","театър","Martina va a teatro.",5],["la palestra","фитнес зала","Vado in palestra il lunedì.",5],["la piscina","басейн","Vado in piscina il sabato.",5],["il supermercato","супермаркет","Vado al supermercato.",5],["l’università","университет","Studio all’università.",5],["l’aeroporto","летище","Paolo va all’aeroporto.",5],["il lago","езеро","Il lago di Garda è bello.",5],["in macchina","с кола","Vado in centro in macchina.",5],["in autobus","с автобус","Andiamo in centro in autobus.",5],["fare","правя","Cosa fai stasera?",12],["andare","отивам","Andiamo al cinema?",12],["venire","идвам","Vieni con noi?",12],["uscire","излизам","Esco con gli amici.",12],["giocare","играя","Gioco a calcio.",12],["ballare","танцувам","Stasera andiamo a ballare.",12],["suonare","свиря","Anna suona il pianoforte.",12],["bere","пия","Cosa bevi?",12],["amare","обичам","Martina ama leggere.",12],["stare in forma","поддържам форма","Vado in piscina per stare in forma.",12],["vado","аз отивам","Vado al cinema.",12],["vai","ти отиваш","Dove vai?",12],["va","той отива / тя отива","Marco va in palestra.",12],["andiamo","ние отиваме","Andiamo al bar?",12],["andate","вие отивате","Andate in vacanza?",12],["vanno","те отиват","Vanno a teatro.",12],["vengo","аз идвам","Vengo con te.",12],["vieni","ти идваш","Vieni al cinema?",12],["viene","той идва / тя идва","Viene anche Maria.",12],["veniamo","ние идваме","Veniamo alle otto.",12],["venite","вие идвате","Venite con noi?",12],["vengono","те идват","Vengono a casa mia.",12],["la donna","жена","Francesca è una donna con due figli.",2],["i figli","деца","Ho due figli.",14],["la migliore amica","най-добрата приятелка","Anna è la mia migliore amica.",2],["la pensione","пенсия","Martina è in pensione.",8],["impegnato","зает","Oggi sono molto impegnato.",11],["noioso","скучен","Il film è noioso.",11],["il fine settimana","уикенд","Il fine settimana esco con gli amici.",4],["stasera","довечера","Stasera vado a teatro.",4],["adesso","сега","Adesso sono a casa.",4],["spesso","често","Vado spesso al cinema.",4],["qualche volta","понякога","Qualche volta vado a teatro.",4],["due volte alla settimana","два пъти седмично","Vado in palestra due volte alla settimana.",4],["quest’anno","тази година","Quest’anno andiamo in vacanza al lago.",4],["ogni","всеки","Ogni venerdì vado a ballare.",13],["forse","може би","Forse vengo anch’io.",13],["insieme","заедно","Mangiamo una pizza insieme.",13],["però","но / обаче","Non ho tempo, però vengo.",13],["qualcosa","нещо","Andiamo a bere qualcosa?",13],["un po’","малко","Hai un po’ di tempo?",13],["molto","много","Lavoro molto.",13],["tanto","много","Ho tanto tempo libero.",13],["mi piace","харесва ми","Mi piace ballare.",0],["non mi piace","не ми харесва","Non mi piace il calcio.",0],["e a te?","а на теб?","Mi piace la musica. E a te?",0],["secondo me","според мен","Secondo me è interessante.",0],["il latte","мляко","Vado a prendere il latte.",6],["dare","давам","Do il libro a Marco.",12],["sapere","зная","Sai dov’è la fermata?",12],["stare","съм / стоя / чувствам се","Come stai? Sto bene.",12],["potere","мога","Non posso venire stasera.",12],["volere","искам","Voglio un caffè.",12],["dovere","трябва (длъжен съм)","Devo studiare.",12],["pagare","плащам","Pago io il caffè.",12],["restare","оставам","Stasera resto a casa.",12],["rimanere","оставам","Rimango in ufficio fino alle sei.",12],["entrare","влизам","Scusi, posso entrare?",12],["visitare","разглеждам / посещавам","Visito il museo.",12],["ripetere","повтарям","Può ripetere, per favore?",12],["prendere","вземам","Prendo l’autobus.",12],["vedere","виждам","Vieni a vedere il mio appartamento?",12],["comprare","купувам","Compro il biglietto.",12],["usare","използвам","Uso il cellulare.",12],["camminare","вървя пеша","Amo camminare.",12],["correre","тичам","Corro nel parco.",12],["salire","качвам се","Salgo sull’autobus.",12],["inviare","изпращам онлайн","Invio un video a mia sorella.",12],["mandare","пращам","Mando un messaggio a Lorenzo.",12],["comunicare","общувам","Comunichiamo via email.",12],["consigliare","съветвам","Ti consiglio il bar Eden.",12],["riuscire","успявам","Non riesco a inviare il video.",12],["tradurre","превеждам","Traduco la frase in bulgaro.",12],["spegnere","изключвам / гася","Spegno il computer.",12],["portare","нося","Porto la borsa.",12],["scegliere","избирам","Scelgo il vestito rosso.",12],["chiedere","питам","Chiedo l’ora.",12],["preparare","приготвям","Preparo la cena.",12],["salutare","поздравявам","Saluto gli amici.",12],["offrire","черпя / предлагам","Offro io il caffè!",12],["costare","струвам","Quanto costa il biglietto?",12],["andare a letto","лягам си","Stasera vado a letto presto.",12],["posso","аз мога","Posso entrare?",12],["puoi","ти можеш","Puoi aspettare un momento?",12],["può","той може / тя може","Può ripetere, per favore?",12],["possiamo","ние можем","Non possiamo venire.",12],["potete","вие можете","Potete guardare la TV.",12],["possono","те могат","Non possono uscire stasera.",12],["voglio","аз искам","Voglio fare una gita.",12],["vuoi","ти искаш","Vuoi venire?",12],["vuole","той иска / тя иска","Dove vuole andare Paola?",12],["vogliamo","ние искаме","Vogliamo andare al mare.",12],["volete","вие искате","Volete bere un caffè?",12],["vogliono","те искат","Non vogliono venire.",12],["devo","аз трябва","Devo studiare.",12],["devi","ти трябва","Devi mangiare meno dolci!",12],["deve","той трябва / тя трябва","Domani non deve andare in ufficio.",12],["dobbiamo","ние трябва","Dobbiamo partire presto.",12],["dovete","вие трябва","Quando dovete partire?",12],["devono","те трябва","Devono tornare a casa.",12],["faccio","аз правя","Faccio sport.",12],["fai","ти правиш","Che fai domani?",12],["fa","той прави / тя прави","Martina fa sport.",12],["facciamo","ние правим","Facciamo una partita a carte.",12],["fate","вие правите","Che cosa fate stasera?",12],["fanno","те правят","Fanno dei panini buonissimi.",12],["sto","аз съм (чувствам се)","Sto bene, grazie.",12],["stai","ти си (чувстваш се)","Come stai?",12],["sta","той е / тя е (чувства се)","Stefania non sta bene.",12],["stiamo","ние сме (чувстваме се)","Stiamo bene.",12],["state","вие сте (чувствате се)","Come state?",12],["stanno","те са (чувстват се)","Stanno a casa.",12],["so","аз зная","Non so.",12],["sai","ти знаеш","Sai che ore sono?",12],["sa","той знае / тя знае","Gianna sa dov’è il bar.",12],["sappiamo","ние знаем","Sappiamo che sei impegnata.",12],["sapete","вие знаете","Sapete dov’è la stazione?",12],["sanno","те знаят","Non sanno l’indirizzo.",12],["do","аз давам","Do il libro a Marco.",12],["dai","ти даваш","Mi dai il numero?",12],["dà","той дава / тя дава","Dà il biglietto a Lucia.",12],["diamo","ние даваме","Diamo del tu all’insegnante.",12],["date","вие давате","Date il libro a Marco?",12],["danno","те дават","Danno i biglietti agli studenti.",12],["esco","аз излизам","Esco con Paolo.",12],["esci","ти излизаш","Con chi esci stasera?",12],["esce","той излиза / тя излиза","Francesca esce con gli amici.",12],["usciamo","ние излизаме","Usciamo stasera?",12],["uscite","вие излизате","Quando uscite?",12],["escono","те излизат","Escono il sabato sera.",12],["volentieri","с удоволствие","Vieni con noi? Volentieri!",0],["purtroppo","за съжаление","Purtroppo non posso.",0],["mi dispiace","съжалявам","Mi dispiace, non posso.",0],["d’accordo","добре / съгласен","D’accordo, a domani!",0],["certo","разбира се","Certo, vengo anch’io!",0],["perché no?","защо не?","Andiamo al mare? Perché no?",0],["buona idea!","добра идея!","Una pizza? Buona idea!",0],["che ne dici di…?","какво ще кажеш да…?","Che ne dici di andare al cinema?",0],["magari un’altra volta","може би друг път","Stasera no, magari un’altra volta.",0],["ho già un impegno","вече имам ангажимент","Mi dispiace, ho già un impegno.",0],["ma dai!","хайде де!","Ma dai, oggi è venerdì!",0],["ho voglia di…","искам да… / имам желание да…","Ho voglia di un gelato.",0],["pronto?","ало?","Pronto, Gianna?",0],["come va?","как върви?","Ciao Lorenzo, come va?",0],["va bene","добре / става","Va bene, a domani.",0],["che succede?","какво става?","Che succede? Tutto bene?",0],["figurati!","няма защо!","Grazie, Michela! – Figurati!",0],["esatto!","точно така!","Esatto, è così!",0],["è vero","вярно е","È vero, il bar non è lontano.",0],["come faccio?","как да направя?","Il computer non va. Come faccio?",0],["sempre","винаги","Gianna è sempre gentile.",13],["presto","рано / скоро","Vado a letto presto.",13],["tardi","късно","È tardi, andiamo!",13],["di solito","обикновено","Di solito pranzo all’una.",13],["una volta","веднъж","Vado al cinema una volta al mese.",13],["abbastanza","достатъчно","Hai abbastanza tempo libero?",13],["soprattutto","особено / най-вече","Leggo soprattutto la sera.",13],["subito","веднага","Mando subito un messaggio.",13],["ancora","още","Sei ancora in ufficio?",13],["durante","по време на","Durante la pausa pranzo vado al bar.",13],["accanto a","до (в съседство)","Il bar è accanto alla Posta.",13],["davanti a","пред","Ci vediamo davanti all’università.",13],["sotto","под","La fermata è sotto casa.",13],["senza","без","Abito al terzo piano senza ascensore.",13],["così","така","Così inviamo il video.",13],["dopo","след","Dopo il lavoro vado in palestra.",13],["prima di","преди","Prima di salire compro il biglietto.",13],["qualcuno","някой","C’è qualcuno?",13],["fra un po’","след малко","Fra un po’ arriva il tecnico.",4],["comodo","удобен","L’appartamento è comodo.",11],["luminoso","светъл","Il soggiorno è luminoso.",11],["fortunato","късметлия","Sei fortunato!",11],["stanco","уморен","Stasera sono stanco.",11],["ideale","идеален","Descrivete la vostra casa ideale.",11],["possibile","възможен","È possibile pagare online.",11],["impossibile","невъзможен","Inviare il video è impossibile!",11],["buonissimo","много вкусен","Il panino è buonissimo!",11],["il mare","море","Andiamo al mare?",5],["la montagna","планина","Sabato vado in montagna.",5],["la periferia","покрайнини (на града)","Abito in periferia.",5],["lo stadio","стадион","Lo stadio è vicino alla metro.",5],["la biblioteca","библиотека","Studio in biblioteca.",5],["la banca","банка","Vado in banca.",5],["la posta","поща","Il bar è accanto alla posta.",5],["la stazione","гара / станция","La stazione della metro è qui vicino.",5],["il tram","трамвай","Prendo il tram.",5],["la metropolitana","метро (подземна железница)","Prendo la metropolitana.",5],["i mezzi pubblici","градски транспорт","Uso i mezzi pubblici.",5],["il passeggero","пътник","Il passeggero compra il biglietto.",5],["il biglietto","билет","Ho due biglietti per il concerto.",5],["l’abbonamento","карта за транспорт","Pago l’abbonamento online.",5],["la tabaccheria","тютюнопродавница (продава и билети)","Compro il biglietto in tabaccheria.",5],["l’edicola","будка за вестници","Compro il giornale all’edicola.",5],["la macchinetta","автомат (за билети)","Compro il biglietto alla macchinetta.",5],["convalidare","валидирам (билета)","Sull’autobus convalido il biglietto.",5],["il vaporetto","водно трамвайче (във Венеция)","A Venezia prendo il vaporetto.",5],["la linea","линия","Prendo la linea uno della metro.",5],["la bicicletta","колело","Vado al lavoro in bicicletta.",5],["a piedi","пеша","Vado in ufficio a piedi.",5],["l’auto","кола","Uso poco l’auto.",5],["il Paese","страна / държава","Il mio Paese è la Bulgaria.",5],["gli Stati Uniti","САЩ","Parto per gli Stati Uniti.",5],["l’estero","чужбина","Lavoro all’estero.",5],["girare a sinistra","завивам наляво","Alla fermata giri a sinistra.",5],["l’appartamento","апартамент","Il mio appartamento è in centro.",7],["l’abitazione","жилище","Descrivi la tua abitazione.",7],["l’affitto","наем","Quanto paghi di affitto?",7],["il piano","етаж","Abito al primo piano.",7],["l’ascensore","асансьор","Non c’è l’ascensore.",7],["la stanza","стая","La casa ha quattro stanze.",7],["il soggiorno","всекидневна","Il soggiorno è grande e luminoso.",7],["il salotto","хол (салон)","Guardo la TV in salotto.",7],["la camera da letto","спалня","La camera da letto è piccola.",7],["il balcone","балкон","C’è un piccolo balcone.",7],["l’ingresso","антре / вход","L’ingresso è piccolo.",7],["il ripostiglio","килер","Il ripostiglio è accanto al bagno.",7],["lo studio","кабинет","Lavoro nello studio.",7],["il letto","легло","Il letto è grande.",7],["il tavolo","маса","Le riviste sono sul tavolo.",7],["il cassetto","чекмедже","I guanti sono nel cassetto.",7],["la doccia","душ","Faccio la doccia.",7],["la valigia","куфар","La valigia è pronta.",7],["la gonna","пола","La gonna è nuova.",7],["i guanti","ръкавици","Dove sono i guanti?",7],["fare colazione","закусвам","Faccio colazione alle sette.",6],["fare la spesa","пазарувам храна","Faccio la spesa al supermercato.",6],["il bicchiere","чаша","Un bicchiere di latte, per favore.",6],["i dolci","сладкиши","Non devi mangiare tanti dolci!",6],["fare spese","пазарувам (дрехи, неща)","Il sabato faccio spese in centro.",9],["in vacanza","на почивка","Sono in vacanza al mare.",9],["la discoteca","дискотека","Stasera andiamo in discoteca.",9],["la mostra","изложба","Andiamo a una mostra d’arte?",9],["la gita","екскурзия","Domani facciamo una gita al mare.",9],["la gara","състезание","Domani c’è una gara.",9],["navigare su internet","сърфирам в интернет","La sera navigo su internet.",9],["la lettura","четене","Amo la lettura.",9],["il giardinaggio","градинарство","Il sabato faccio giardinaggio.",9],["il tennis","тенис","Gioco a tennis.",9],["la natura","природа","Amo la natura.",9],["il mondo","светът","Voglio vedere il mondo.",9],["l’agenzia","агенция","Lavoro in un’agenzia.",8],["l’esame","изпит","Domani ho un esame.",8],["la scuola media","прогимназия","Mio figlio va alla scuola media.",8],["il direttore","директор","Questa lettera è per il direttore.",8],["la rivista","списание","Leggo una rivista.",8],["l’agenda","бележник (с ангажименти)","Scrivo gli impegni sull’agenda.",8],["l’impegno","ангажимент","Venerdì ho un impegno.",8],["la pausa pranzo","обедна почивка","Durante la pausa pranzo vado al bar.",8],["la madre","майка","Mia madre lavora in banca.",2],["il mese","месец","Vado al cinema una volta al mese.",4],["l’orologio","часовник","Il mio orologio è nuovo.",4],["l’orario","разписание / работно време","Qual è l’orario della lezione?",4],["e mezzo","и половина","È l’una e mezzo.",4],["lunedì prossimo","следващия понеделник","Lunedì prossimo vado a Roma.",4],["trentuno","тридесет и едно","Il mese ha trentuno giorni.",3],["quaranta","четиридесет","Ci sono quaranta studenti.",3],["cinquanta","петдесет","Ci sono cinquanta persone.",3],["sessanta","шестдесет","Un’ora ha sessanta minuti.",3],["settanta","седемдесет","Costa settanta euro.",3],["ottanta","осемдесет","Costa ottanta euro.",3],["novanta","деветдесет","Costa novanta euro.",3],["cento","сто","Pago cento euro.",3],["duecento","двеста","Pago duecento euro.",3],["trecento","триста","Pago trecento euro.",3],["quattrocento","четиристотин","Pago quattrocento euro.",3],["cinquecento","петстотин","Pago cinquecento euro di affitto.",3],["seicento","шестстотин","Pago seicento euro di affitto.",3],["settecento","седемстотин","Pago settecento euro.",3],["ottocento","осемстотин","Pago ottocento euro.",3],["novecento","деветстотин","Pago novecento euro.",3],["mille","хиляда","Costa mille euro.",3],["duemila","две хиляди","Costa duemila euro.",3],["primo","първи","Abito al primo piano.",3],["secondo","втори","È la seconda fermata.",3],["terzo","трети","Abito al terzo piano.",3],["quarto","четвърти","Abito al quarto piano.",3],["quinto","пети","Abito al quinto piano.",3],["sesto","шести","Abito al sesto piano.",3],["settimo","седми","Abito al settimo piano.",3],["ottavo","осми","Abito all’ottavo piano.",3],["nono","девети","Abito al nono piano.",3],["decimo","десети","Abito al decimo piano.",3],["undicesimo","единадесети","Abito all’undicesimo piano.",3],["il cellulare","мобилен телефон","Compro il biglietto con il cellulare.",16],["il telefono","телефон","Il telefono è sul tavolo.",16],["la videochiamata","видеоразговор","Facciamo una videochiamata?",16],["il pacco","колет","Spedisco un pacco a mia sorella.",16],["il video","видео","Invio un video.",16],["il computer","компютър","Ho un computer nuovo.",16],["il portatile","лаптоп","Lorenzo ha il portatile nello zaino.",16],["il tablet","таблет","Non ho il tablet.",16],["il tecnico","техник","Fra un po’ arriva il tecnico.",16],["la conversazione","разговор","Una conversazione di gruppo.",16],["l’indirizzo","адрес","Qual è il tuo indirizzo?",16]],
+// [неопределителна форма, превод, пример, определителна форма]
+IND=[["un espresso","едно еспресо","Ecco un espresso!","l’espresso"],["un’opera","една опера","Ecco un’opera!","l’opera"],["un cappuccino","едно капучино","Ecco un cappuccino!","il cappuccino"],["un cinema","едно кино","Ecco un cinema!","il cinema"],["un museo","един музей","Ecco un museo!","il museo"],["un ristorante","един ресторант","Ecco un ristorante!","il ristorante"],["una città","един град","Ecco una città!","la città"],["una casa","една къща","Ecco una casa!","la casa"],["un ufficio","един офис","Ecco un ufficio!","l’ufficio"],["una piazza","един площад","Ecco una piazza!","la piazza"],["una via","една улица","Ecco una via!","la via"],["una fermata","една спирка","Ecco una fermata!","la fermata"],["una macchina","една кола","Ecco una macchina!","la macchina"],["un autobus","един автобус","Ecco un autobus!","l’autobus"],["un treno","един влак","Ecco un treno!","il treno"],["un taxi","едно такси","Ecco un taxi!","il taxi"],["un aereo","един самолет","Ecco un aereo!","l’aereo"],["uno sport","един спорт","Ecco uno sport!","lo sport"],["una chiave","един ключ","Ecco una chiave!","la chiave"],["uno zaino","една раница","Ecco uno zaino!","lo zaino"],["un panino","един сандвич","Ecco un panino!","il panino"],["una pagina","една страница","Ecco una pagina!","la pagina"],["uno studente","един студент / един ученик","Ecco uno studente!","lo studente"],["una studentessa","една студентка / една ученичка","Ecco una studentessa!","la studentessa"],["un gelato","един сладолед","Ecco un gelato!","il gelato"],["una finestra","един прозорец","Ecco una finestra!","la finestra"],["un pesce","една риба","Ecco un pesce!","il pesce"],["una notte","една нощ","Ecco una notte!","la notte"],["una borsa","една чанта","Ecco una borsa!","la borsa"],["un ragazzo","едно момче","Ecco un ragazzo!","il ragazzo"],["una ragazza","едно момиче","Ecco una ragazza!","la ragazza"],["un albero","едно дърво","Ecco un albero!","l’albero"],["un’isola","един остров","Ecco un’isola!","l’isola"],["un libro","една книга","Ecco un libro!","il libro"],["un vestito","една рокля / един костюм / една дреха","Ecco un vestito!","il vestito"],["uno zio","един чичо / един вуйчо","Ecco uno zio!","lo zio"],["una zia","една леля","Ecco una zia!","la zia"],["una foto","една снимка","Ecco una foto!","la foto"],["una brasiliana","една бразилка","Ecco una brasiliana!","la brasiliana"],["un marocchino","един мароканец","Ecco un marocchino!","il marocchino"],["uno straniero","един чужденец","Ecco uno straniero!","lo straniero"],["una straniera","една чужденка","Ecco una straniera!","la straniera"],["un collega","един колега","Ecco un collega!","il collega"],["un amico","един приятел","Ecco un amico!","l’amico"],["un’amica","една приятелка","Ecco un’amica!","l’amica"],["un fratello","един брат","Ecco un fratello!","il fratello"],["una sorella","една сестра","Ecco una sorella!","la sorella"],["un nome","едно име","Ecco un nome!","il nome"],["un cognome","една фамилия","Ecco un cognome!","il cognome"],["un lavoro","една работа","Ecco un lavoro!","il lavoro"],["una lingua","един език","Ecco una lingua!","la lingua"],["una famiglia","едно семейство","Ecco una famiglia!","la famiglia"],["un compagno","един съученик / един другар","Ecco un compagno!","il compagno"],["una persona","един човек","Ecco una persona!","la persona"],["un professore","един преподавател","Ecco un professore!","il professore"],["un insegnante","един учител","Ecco un insegnante!","l’insegnante"],["un’ora","един час","Ecco un’ora!","l’ora"],["una testa","една глава","Ecco una testa!","la testa"],["una mano","една ръка (длан)","Ecco una mano!","la mano"],["un naso","един нос","Ecco un naso!","il naso"],["una bocca","една уста","Ecco una bocca!","la bocca"],["un viso","едно лице","Ecco un viso!","il viso"],["una barba","една брада","Ecco una barba!","la barba"],["una domanda","един въпрос","Ecco una domanda!","la domanda"],["una risposta","един отговор","Ecco una risposta!","la risposta"],["un messaggio","едно съобщение","Ecco un messaggio!","il messaggio"],["un appuntamento","една уговорена среща","Ecco un appuntamento!","l’appuntamento"],["una pizza","една пица","Ecco una pizza!","la pizza"],["una scuola","едно училище","Ecco una scuola!","la scuola"],["un gatto","една котка","Ecco un gatto!","il gatto"],["un giornale","един вестник","Ecco un giornale!","il giornale"],["una lavagna","една дъска","Ecco una lavagna!","la lavagna"],["un figlio","един син","Ecco un figlio!","il figlio"],["una canzone","една песен","Ecco una canzone!","la canzone"],["un caffè","едно кафе","Ecco un caffè!","il caffè"],["una nonna","една баба","Ecco una nonna!","la nonna"],["una cena","една вечеря","Ecco una cena!","la cena"],["un corso","един курс","Ecco un corso!","il corso"],["un uomo","един мъж / един човек","Ecco un uomo!","l’uomo"],["una storia","една история / един разказ","Ecco una storia!","la storia"],["un’idea","една идея","Ecco un’idea!","l’idea"],["un dialogo","един диалог","Ecco un dialogo!","il dialogo"],["un anno","една година","Ecco un anno!","l’anno"],["un attore","един актьор","Ecco un attore!","l’attore"],["un signore","един господин","Ecco un signore!","il signore"],["una signora","една госпожа","Ecco una signora!","la signora"],["un medico","един лекар","Ecco un medico!","il medico"],["un bar","един бар / едно кафене","Ecco un bar!","il bar"],["una farmacia","една аптека","Ecco una farmacia!","la farmacia"],["un giardino","една градина","Ecco un giardino!","il giardino"],["una lezione","един урок","Ecco una lezione!","la lezione"],["una lettera","едно писмо / една буква","Ecco una lettera!","la lettera"],["una porta","една врата","Ecco una porta!","la porta"],["un problema","един проблем","Ecco un problema!","il problema"],["un film","един филм","Ecco un film!","il film"],["un turista","един турист","Ecco un turista!","il turista"],["un’email","един имейл","Ecco un’email!","l’email"],["un bagno","една баня","Ecco un bagno!","il bagno"],["una cucina","една кухня","Ecco una cucina!","la cucina"],["un giorno","един ден","Ecco un giorno!","il giorno"],["una settimana","една седмица","Ecco una settimana!","la settimana"],["uno strumento","един инструмент","Ecco uno strumento!","lo strumento"],["un violino","една цигулка","Ecco un violino!","il violino"],["un pianoforte","едно пиано","Ecco un pianoforte!","il pianoforte"],["un gruppo musicale","една музикална група","Ecco un gruppo musicale!","il gruppo musicale"],["una partita a carte","една игра на карти","Ecco una partita a carte!","la partita a carte"],["un concerto","един концерт","Ecco un concerto!","il concerto"],["una vacanza","една ваканция","Ecco una vacanza!","la vacanza"],["un’attività","една дейност","Ecco un’attività!","l’attività"],["una televisione","една телевизия","Ecco una televisione!","la televisione"],["un teatro","един театър","Ecco un teatro!","il teatro"],["una palestra","една фитнес зала","Ecco una palestra!","la palestra"],["una piscina","един басейн","Ecco una piscina!","la piscina"],["un supermercato","един супермаркет","Ecco un supermercato!","il supermercato"],["un’università","един университет","Ecco un’università!","l’università"],["un aeroporto","едно летище","Ecco un aeroporto!","l’aeroporto"],["un lago","едно езеро","Ecco un lago!","il lago"],["una donna","една жена","Ecco una donna!","la donna"],["un fine settimana","един уикенд","Ecco un fine settimana!","il fine settimana"],["una montagna","една планина","Ecco una montagna!","la montagna"],["uno stadio","един стадион","Ecco uno stadio!","lo stadio"],["una biblioteca","една библиотека","Ecco una biblioteca!","la biblioteca"],["una banca","една банка","Ecco una banca!","la banca"],["una stazione","една гара / една станция","Ecco una stazione!","la stazione"],["un tram","един трамвай","Ecco un tram!","il tram"],["un passeggero","един пътник","Ecco un passeggero!","il passeggero"],["un biglietto","един билет","Ecco un biglietto!","il biglietto"],["un abbonamento","една карта за транспорт","Ecco un abbonamento!","l’abbonamento"],["una tabaccheria","една тютюнопродавница","Ecco una tabaccheria!","la tabaccheria"],["un’edicola","една будка за вестници","Ecco un’edicola!","l’edicola"],["una macchinetta","един автомат","Ecco una macchinetta!","la macchinetta"],["un vaporetto","едно водно трамвайче","Ecco un vaporetto!","il vaporetto"],["una linea","една линия","Ecco una linea!","la linea"],["una bicicletta","едно колело","Ecco una bicicletta!","la bicicletta"],["un’auto","една кола","Ecco un’auto!","l’auto"],["un appartamento","един апартамент","Ecco un appartamento!","l’appartamento"],["un’abitazione","едно жилище","Ecco un’abitazione!","l’abitazione"],["un piano","един етаж","Ecco un piano!","il piano"],["un ascensore","един асансьор","Ecco un ascensore!","l’ascensore"],["una stanza","една стая","Ecco una stanza!","la stanza"],["un soggiorno","една всекидневна","Ecco un soggiorno!","il soggiorno"],["un salotto","един хол","Ecco un salotto!","il salotto"],["una camera da letto","една спалня","Ecco una camera da letto!","la camera da letto"],["un balcone","един балкон","Ecco un balcone!","il balcone"],["un ingresso","едно антре / един вход","Ecco un ingresso!","l’ingresso"],["un ripostiglio","един килер","Ecco un ripostiglio!","il ripostiglio"],["uno studio","един кабинет","Ecco uno studio!","lo studio"],["un letto","едно легло","Ecco un letto!","il letto"],["un tavolo","една маса","Ecco un tavolo!","il tavolo"],["un cassetto","едно чекмедже","Ecco un cassetto!","il cassetto"],["una doccia","един душ","Ecco una doccia!","la doccia"],["una valigia","един куфар","Ecco una valigia!","la valigia"],["una gonna","една пола","Ecco una gonna!","la gonna"],["un bicchiere","една чаша","Ecco un bicchiere!","il bicchiere"],["una discoteca","една дискотека","Ecco una discoteca!","la discoteca"],["una mostra","една изложба","Ecco una mostra!","la mostra"],["una gita","една екскурзия","Ecco una gita!","la gita"],["una gara","едно състезание","Ecco una gara!","la gara"],["un’agenzia","една агенция","Ecco un’agenzia!","l’agenzia"],["un esame","един изпит","Ecco un esame!","l’esame"],["un direttore","един директор","Ecco un direttore!","il direttore"],["una rivista","едно списание","Ecco una rivista!","la rivista"],["un’agenda","един бележник","Ecco un’agenda!","l’agenda"],["un impegno","един ангажимент","Ecco un impegno!","l’impegno"],["un mese","един месец","Ecco un mese!","il mese"],["un orologio","един часовник","Ecco un orologio!","l’orologio"],["un cellulare","един мобилен телефон","Ecco un cellulare!","il cellulare"],["un telefono","един телефон","Ecco un telefono!","il telefono"],["una videochiamata","един видеоразговор","Ecco una videochiamata!","la videochiamata"],["un pacco","един колет","Ecco un pacco!","il pacco"],["un video","едно видео","Ecco un video!","il video"],["un computer","един компютър","Ecco un computer!","il computer"],["un portatile","един лаптоп","Ecco un portatile!","il portatile"],["un tablet","един таблет","Ecco un tablet!","il tablet"],["un tecnico","един техник","Ecco un tecnico!","il tecnico"],["una conversazione","един разговор","Ecco una conversazione!","la conversazione"],["un indirizzo","един адрес","Ecco un indirizzo!","l’indirizzo"]],
+RN={"americani":"gli americani","argentini":"gli argentini","spagnole":"le spagnole","tedesche":"le tedesche","brasiliana":"la brasiliana","marocchino":"il marocchino","straniero":"lo straniero","straniera":"la straniera"},
+CATS=["Поздрави и фрази","Въпроси","Хора и семейство","Числа","Часове и дни","Места и транспорт","Храна и напитки","Дом и предмети","Училище и работа","Свободно време","Тяло и външност","Описания","Глаголи","Малки думи","Множествено число","Неопределителен член (un, uno, una, un’)","Комуникация и техника"];
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// VER е вътрешен номер (не се показва). При всяко ново издание: VER+1, ред в NEWS и думите от урока в NEWW.
+const VER=21,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
+ NEWS={
+ 21:'Нови упражнения: „Моите грешки“ (преговор на сгрешеното), „Чуй и напиши“, „Думи по уроци“ (Unità от учебника), „Единствено → множествено“, „Прилагателни“ и „Подреди изречението“.',
+ 20:'Нов, по-изчистен вид – бутоните и картите са на същите места. Поправено произношение на думите с апостроф: l’opera, l’isola, l’albero, l’autobus и др.',
+ 18:'✍️ В „Упражнения“ отговорът вече се пише – така се учи истински. Ударенията се пишат с бутоните à è é ì ò ù под полето. Ако искаш по-лесно, натисни „Избирам“ горе.',
+ 17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа и „5 минути“. Флашкартите си остават същите.',
+ 16:'📚 Нови думи до стр. 46 от учебника и стр. 28 от тетрадката: покани (volentieri, mi dispiace), potere/volere/dovere и формите им, жилището, градският транспорт, числата до 2000, редните числа и нова тема „Комуникация и техника“.',
+ 15:'📍 Картите вече помнят докъде си стигнал – ако затвориш телефона или приложението, продължаваш от същата дума.',
+ 9:'Нов урок: часове и дни, плюс отделна тема с неопределителния член (un, uno, una, un’).',
+  10:'Думите са подредени по теми и темата се вижда на картата. „Пиша“ приема само напълно верни отговори. Нова тема „Нови думи“ и избор на светли или тъмни цветове.',
+  11:'🎓 Ново: точките на картата показват колко пъти си отговорил вярно. След 10 верни отговора думата отива в „Научени“ и спира да излиза при ученето. Преговаряш ги от иконката горе вдясно → „Тема“ → „Научени“. Там можеш и да ги върнеш за учене.',
+  14:'Ударената гласна вече е подчертана – и в италианската дума, и в транскрипцията (напр. в musica е подчертано u). Изключва се заедно с транскрипцията.',
+ 13:'🔤 Ново: под всяка италианска дума има транскрипция на български, а трудните букви (c/ch, g/gh, sc, gli, gn, z) са оцветени. Можеш да я скриеш и да видиш правилата за четене от иконката горе вдясно.',
+ 12:'Нов урок: Tempo libero – свободно време, места, глаголите andare и venire (vado, vieni…) и думи като spesso, stasera, mi piace.'},
+ NEWW=new Set(["dare","sapere","stare","potere","volere","dovere","pagare","restare","rimanere","entrare","visitare","ripetere","prendere","vedere","comprare","usare","camminare","correre","salire","inviare","mandare","comunicare","consigliare","riuscire","tradurre","spegnere","portare","scegliere","chiedere","preparare","salutare","offrire","costare","andare a letto","posso","puoi","può","possiamo","potete","possono","voglio","vuoi","vuole","vogliamo","volete","vogliono","devo","devi","deve","dobbiamo","dovete","devono","faccio","fai","fa","facciamo","fate","fanno","sto","stai","sta","stiamo","state","stanno","so","sai","sa","sappiamo","sapete","sanno","do","dai","dà","diamo","date","danno","esco","esci","esce","usciamo","uscite","escono","volentieri","purtroppo","mi dispiace","d’accordo","certo","perché no?","buona idea!","che ne dici di…?","magari un’altra volta","ho già un impegno","ma dai!","ho voglia di…","pronto?","come va?","va bene","che succede?","figurati!","esatto!","è vero","come faccio?","sempre","presto","tardi","di solito","una volta","abbastanza","soprattutto","subito","ancora","durante","accanto a","davanti a","sotto","senza","così","dopo","prima di","qualcuno","fra un po’","comodo","luminoso","fortunato","stanco","ideale","possibile","impossibile","buonissimo","il mare","la montagna","la periferia","lo stadio","la biblioteca","la banca","la posta","la stazione","il tram","la metropolitana","i mezzi pubblici","il passeggero","il biglietto","l’abbonamento","la tabaccheria","l’edicola","la macchinetta","convalidare","il vaporetto","la linea","la bicicletta","a piedi","l’auto","il Paese","gli Stati Uniti","l’estero","girare a sinistra","l’appartamento","l’abitazione","l’affitto","il piano","l’ascensore","la stanza","il soggiorno","il salotto","la camera da letto","il balcone","l’ingresso","il ripostiglio","lo studio","il letto","il tavolo","il cassetto","la doccia","la valigia","la gonna","i guanti","fare colazione","fare la spesa","il bicchiere","i dolci","fare spese","in vacanza","la discoteca","la mostra","la gita","la gara","navigare su internet","la lettura","il giardinaggio","il tennis","la natura","il mondo","l’agenzia","l’esame","la scuola media","il direttore","la rivista","l’agenda","l’impegno","la pausa pranzo","la madre","il mese","l’orologio","l’orario","e mezzo","lunedì prossimo","trentuno","quaranta","cinquanta","sessanta","settanta","ottanta","novanta","cento","duecento","trecento","quattrocento","cinquecento","seicento","settecento","ottocento","novecento","mille","duemila","primo","secondo","terzo","quarto","quinto","sesto","settimo","ottavo","nono","decimo","undicesimo","il cellulare","il telefono","la videochiamata","il pacco","il video","il computer","il portatile","il tablet","il tecnico","la conversazione","l’indirizzo"]);
+let S={known:{},cnt:{},learned:{},dir:'bg',mode:'all',cat:-1,shuf:false,custom:[],q:'',check:'pick',theme:'auto',trn:'1'},rank={},idx=0,msgMode=false,busy=false,shown=null,lastGone=false;
+try{const o=JSON.parse(localStorage.getItem('ipf1')||'{}');if(o&&typeof o==='object')Object.assign(S,o)}catch(e){}
+const PREV=S.v; // коя версия е виждал човекът досега (undefined = първо отваряне)
+function normalize(){
+ for(const k of ['known','cnt','learned'])if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={};if(!Array.isArray(S.custom))S.custom=[];
+ S.custom=S.custom.filter(c=>Array.isArray(c)&&typeof c[0]==='string'&&typeof c[1]==='string');
+ // v8: напредъкът се пази по самата дума, а не по позицията ѝ в списъка (за да не се разместват отметките при нови думи)
+ if(!(S.v>=8)){if(!(S.v>=5))S.check='pick';const k={};
+  for(const key in S.known){const n=+key;if(!Number.isInteger(n)||key===''){k[key]=1;continue}
+   if(n>=1000){const c=S.custom[n-1000];if(c)k['u:'+c[0]]=1}else if(D[n])k[D[n][0]]=1}
+  S.known=k}
+ // v9: думи, които вече се пишат с член (americani → gli americani); „Мои думи“ се премести след новите теми
+ if(!(S.v>=9)){for(const o in RN)if(S.known[o]){S.known[RN[o]]=1;delete S.known[o]}if(S.cat===11)S.cat=CATS.length}
+ if(S.v===9&&S.cat===13)S.cat=CATS.length;
+ // v10: темите са пренаредени – избраната тема се връща на „Всички“ (освен „Мои думи“)
+ if(S.v>=1&&S.v<10&&S.cat!==CATS.length)S.cat=-1;
+ // v11: брояч на верните отговори; думите, отбелязани досега като „знам“, започват с 1 точка
+ if(!(S.v>=11))for(const k in S.known)if(!S.cnt[k]&&!S.learned[k])S.cnt[k]=1;
+ for(const k in S.cnt){const n=+S.cnt[k];if(!(n>0))delete S.cnt[k];else S.cnt[k]=Math.min(Math.floor(n),GOAL-1)}
+ // v16: добавена тема „Комуникация и техника“ (16) – „Мои думи“ се мести от 16 на 17
+ if(S.v>=1&&S.v<16&&S.cat===16)S.cat=17;
+ if(!S.days||typeof S.days!=='object'||Array.isArray(S.days))S.days={};
+ if(!['type','pick'].includes(S.exType))S.exType='type';
+ if(!S.mis||typeof S.mis!=='object'||Array.isArray(S.mis))S.mis={};
+ S.v=VER;
+ if(!['bg','it'].includes(S.dir))S.dir='bg';if(!['all','todo','known'].includes(S.mode))S.mode='all';if(!['self','pick','type'].includes(S.check))S.check='pick';
+ if(!['auto','light','dark'].includes(S.theme))S.theme='auto';if(S.trn!=='0')S.trn='1';
+ if(!(Number.isInteger(S.cat)&&S.cat>=-3&&S.cat<=CATS.length))S.cat=-1;S.shuf=!!S.shuf;S.q=''}
+normalize();
+// nv = последното известие, на което човекът е натиснал „Добре“ – известието стои, докато не го потвърди
+if(typeof S.nv!=='number'||!(S.nv>=1))S.nv=PREV>=1?Math.min(PREV,VER):VER;
+if(typeof S.seed!=='number')S.seed=Math.random();
+const persist=()=>{try{localStorage.setItem('ipf1',JSON.stringify(S))}catch(e){}};persist();
+// save = действие на потребителя: отбелязва кога е направено, за да спечели по-новото копие при синхронизация
+const save=()=>{S.t=Date.now();persist();queueRemote()};
+const BASE=D.map(x=>({id:x[0],it:x[0],bg:x[1],ex:x[2],cat:x[3],kind:'def'})),
+ INDI=IND.map(x=>({id:'un:'+x[3],it:x[0],bg:x[1],ex:x[2],cat:IND_CAT,kind:'ind',base:x[3]}));
+const items=()=>BASE.concat(INDI,S.custom.map(x=>({id:'u:'+x[0],it:x[0],bg:x[1],ex:x[2]||'',cat:CATS.length,kind:'own'})));
+// подредбата при „Разбъркано“ идва от записано число (S.seed), за да е същата и след презареждане на страницата
+const hsh=t=>{let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
+const rk=id=>rank[id]??(rank[id]=hsh(S.seed+'|'+id));
+const inTopic=x=>S.cat===-1||(S.cat===NEW_CAT?NEWW.has(x.base||x.it):x.cat===S.cat);
+// научените думи излизат само в „Научени“; във всички други теми се пропускат
+const inCat=x=>S.cat===LRN_CAT?!!S.learned[x.id]:!S.learned[x.id]&&inTopic(x);
+const catName=x=>(x.cat===CATS.length?'Мои думи':CATS[x.cat]||'').replace(/ \(.*\)$/,'');
+const hasQ=(x,q)=>(x.it+x.bg+x.ex).toLowerCase().includes(q);
+function deck(){const q=S.q.trim().toLowerCase(),lr=S.cat===LRN_CAT;
+ const a=items().filter(x=>inCat(x)&&(lr||S.mode==='all'||(S.mode==='known')===!!S.known[x.id])&&(!q||hasQ(x,q)));
+ return S.shuf?a.sort((p,r)=>rk(p.id)-rk(r.id)):a}
+const lrnItems=()=>items().filter(x=>S.learned[x.id]);
+// верен/грешен отговор: обновява „знам“ и брояча; връща true, ако думата току-що стана научена.
+// При преговор в „Научени“ нищо не се променя – връщането за учене е само ръчно.
+function score(x,ok){if(S.check!=='self')misRec({spec:['w',x.id]},ok);if(S.cat===LRN_CAT||S.learned[x.id])return false;
+ if(ok)S.known[x.id]=1;else delete S.known[x.id];if(!ok)return false;
+ const n=(S.cnt[x.id]||0)+1;if(n>=GOAL){delete S.cnt[x.id];S.learned[x.id]=Date.now();return true}
+ S.cnt[x.id]=n;return false}
+// „Моите грешки“: сгрешен въпрос остава за преговор, докато не бъде решен вярно 2 пъти подред
+function misRec(q,ok){const sp=q&&q.spec;if(!sp)return;if(!S.mis||typeof S.mis!=='object')S.mis={};const k=JSON.stringify(sp),v=S.mis[k];
+ if(ok){if(!v)return;v.c=(v.c||0)+1;if(v.c>=2)delete S.mis[k]}else S.mis[k]={s:sp,c:0,t:Date.now()};
+ const ks=Object.keys(S.mis);if(ks.length>300)ks.sort((a,b)=>S.mis[a].t-S.mis[b].t).slice(0,ks.length-300).forEach(k=>delete S.mis[k]);save()}
+const inDeck=x=>deck().some(y=>y.id===x.id);
+function lv(x){if(S.learned[x.id])return '<div class="lv lrnd">🎓 Научена</div>';const n=Math.min(S.cnt[x.id]||0,GOAL);
+ return `<div class="lv" role="img" aria-label="Верни отговори: ${n} от ${GOAL}">${'<i class="f"></i>'.repeat(n)}${'<i></i>'.repeat(GOAL-n)}<span>${n}/${GOAL}</span></div>`}
+const lvUpd=x=>document.querySelectorAll('#card .lv').forEach(e=>e.outerHTML=lv(x));
+function unlearn(ids){ids.forEach(id=>{delete S.learned[id];delete S.cnt[id];delete S.known[id]});retry=retry.filter(r=>!ids.includes(r.id))}
+// ── Транскрипция: италиански → български (автоматично по правилата за четене) ──
+// Връща масив от сегменти {s: италиански текст, t: българска транскрипция, k: тип (труден звук) или '', st: ударена}
+const TR=(()=>{
+const V='aeiouàèéìíòóùú',FR='eièéìí',ACC='àèéìíòóùú';
+const VM={a:'а',e:'е',i:'и',o:'о',u:'у',à:'а',è:'е',é:'е',ì:'и',í:'и',ò:'о',ó:'о',ù:'у',ú:'у'};
+const CM={b:'б',d:'д',f:'ф',l:'л',m:'м',n:'н',p:'п',r:'р',t:'т',v:'в',k:'к',j:'дж',w:'у',y:'и',x:'кс'};
+// Изключения: [италиански къс, български, труден звук(1), ударение(1)]
+const OV={farmacia:[['farma','фарма'],['c','ч',1],['i','и',0,1],['a','а']],email:[['e','и'],['ma','ме',0,1],['il','йл']],io:[['i','и',0,1],['o','о']],
+ zio:[['z','ц',1],['i','и',0,1],['o','о']],zia:[['z','ц',1],['i','и',0,1],['a','а']],zii:[['z','ц',1],['i','и',0,1],['i','и']],
+ mezza:[['m','м'],['e','е',0,1],['zz','ддз',1],['a','а']],mezzo:[['m','м'],['e','е',0,1],['zz','ддз',1],['o','о']],
+ mezzanotte:[['me','ме'],['zz','ддз',1],['an','ан'],['o','о',0,1],['tte','тте']],mezzogiorno:[['me','ме'],['zz','ддз',1],['o','о'],['gi','дж',1],['o','о',0,1],['rno','рно']],
+ azzurri:[['a','а'],['zz','ддз',1],['u','у',0,1],['rri','рри']],azzurro:[['a','а'],['zz','ддз',1],['u','у',0,1],['rro','рро']],
+ maria:[['mar','мар'],['i','и',0,1],['a','а']],
+ tabaccheria:[['taba','таба'],['cch','кк',1],['er','ер'],['i','и',0,1],['a','а']],agenzia:[['a','а'],['g','дж',1],['en','ен'],['z','ц',1],['i','и',0,1],['a','а']],periferia:[['perifer','перифер'],['i','и',0,1],['a','а']],mezzi:[['m','м'],['e','е',0,1],['zz','ддз',1],['i','и']]};
+// Думи с ударение на третата сричка от края
+const S3=new Set('correre succedere spegnere scegliere chiedere comodo subito edicola tecnico portatile video settimo decimo undicesimo possono vogliono devono escono estero ripetere linea impossibile possibile buonissimo buonissimi prossimo tavolo figurati pubblici solito internet musica opera cinema macchina autobus aereo pagina pagine isola isole albero alberi numeri numero simpatico simpatica simpatici difficile facile giovane giovani medico sabato domenica piccolo piccola libero libera lettera dialogo conoscere vivere scrivere leggere chiudere rispondere scendere essere prendere vengono abiti abito bulgaro bulgara undici dodici tredici quattordici quindici sedici uomini camera utile mobile telefono'.split(' '));
+// Служебни думи без ударение
+const NOST=new Set('una uno alle alla allo agli della delle degli dalla dalle'.split(' '));
+const isV=c=>!!c&&V.includes(c);
+function word(w){ // w – една дума (малки букви, без апостроф)
+ if(OV[w])return {seg:OV[w].map(x=>({s:x[0],t:x[1],k:x[2]?'z':'',st:!!x[3]})),ov:true};
+ const out=[];let i=0;const n=w.length;
+ const push=(s,t,k,v,acc)=>out.push({s,t,k:k||'',v:!!v,acc:!!acc});
+ const at=j=>w[j]||'';
+ while(i<n){const c=w[i],c1=at(i+1),c2=at(i+2),c3=at(i+3);
+  if(isV(c)){
+   // i като полугласна: след гласна → й; в началото пред гласна → й
+   if(c==='i'&&i>0&&'aeoàèéòó'.includes(at(i-1))){push(c,'й','',false);i++;continue}
+   if(c==='i'&&i===0&&isV(c1)){push(c,'й','',false);i++;continue}
+   // u след a/e (au, eu) и след q/g пред гласна → не е сричка
+   const glideU=c==='u'&&((i>0&&'ae'.includes(at(i-1)))||(i>0&&'qg'.includes(at(i-1))&&isV(c1))||(c1==='o'&&!/^(tuo|suo|tuoi|suoi|duo)$/.test(w)));
+   push(c,VM[c],'',!glideU,ACC.includes(c));i++;continue}
+  if(c==='h'){push(c,'','',false);i++;continue}
+  const dbl=c1===c; // удвоена съгласна
+  const L=dbl?2:1, nx=at(i+L), nx2=at(i+L+1), nx3=at(i+L+2);
+  // sc
+  if(c==='s'&&c1==='c'){
+   if(c2==='h'){push('sch','ск','k');i+=3;continue}
+   if(FR.includes(c2)){ if(c2==='i'&&isV(c3)&&c3!=='i'){push('sci','ш','sh');i+=3;continue} push('sc','ш','sh');i+=2;continue}
+   push('s','с');i++;continue}
+  if(c==='c'||c==='g'){
+   const s=w.substr(i,L);
+   if(nx==='h'){push(s+'h',(c==='c'?'к':'г').repeat(L),'k');i+=L+1;continue}
+   if(c==='g'&&!dbl&&c1==='l'&&c2==='i'){ // gli
+    const after=at(i+3);
+    if(after==='a'){push('glia','ля','gl',true);i+=4;continue}
+    if(after==='o'){push('glio','льо','gl',true);i+=4;continue}
+    if(after==='u'){push('gliu','лю','gl',true);i+=4;continue}
+    if(after==='e'){push('glie','ле','gl',true);i+=4;continue}
+    push('gli','ли','gl',true);i+=3;continue}
+   if(c==='g'&&!dbl&&c1==='n'){ // gn
+    const m={a:'ня',o:'ньо',u:'ню',e:'не',i:'ни',è:'не',ò:'ньо',à:'ня'}[c2];
+    if(m){push('gn'+c2,m,'gn',true,ACC.includes(c2));i+=3;continue}}
+   if(FR.includes(nx)){
+    const t=c==='c'?(dbl?'чч':'ч'):(dbl?'ддж':'дж'),k=c==='c'?'ch':'dj';
+    if(nx==='i'&&isV(nx2)&&nx2!=='i'){push(s+'i',t,k);i+=L+1;continue} // i е само знак за звука
+    push(s,t,k);i+=L;continue}
+   push(s,c==='c'?(dbl?'кк':'к'):(dbl?'гг':'г'),'');i+=L;continue}
+  if(c==='q'){push('q','к');i++;continue}
+  if(c==='z'){const s=w.substr(i,L);push(s,i===0?'дз':(dbl?'цц':'ц'),'z');i+=L;continue}
+  if(c==='s'){ // s пред звучна съгласна → з
+   if(!dbl&&'bdglmnrv'.includes(c1)&&c1){push('s','з');i++;continue}
+   if(!dbl&&i>0&&isV(at(i-1))&&isV(c1)&&!/^(stasera|buonasera)$/.test(w)){push('s','з');i++;continue} // casa → каза
+   push(w.substr(i,L),dbl?'сс':'с');i+=L;continue}
+  const t=CM[c];
+  if(t){push(w.substr(i,L),dbl&&t.length===1?t+t:t);i+=L;continue}
+  push(c,c);i++}
+ // крайно неударено -ia/-io/-ie/-iu след съгласна в дълга дума: i е полугласна
+ const nuc=out.filter(x=>x.v);
+ if(nuc.length>=3){const a=out[out.length-1],b=out[out.length-2],p=out[out.length-3];
+  if(a&&b&&p&&a.v&&a.s.length===1&&b.s==='i'&&b.v&&!p.v&&!b.acc&&!a.acc)b.v=false}
+ return {seg:out,whole:false};
+}
+function stress(r,w,el,multi){
+ if(r.ov||(!el&&multi&&NOST.has(w)))return;const nuc=r.seg.filter(x=>x.v);if(nuc.length<2)return;
+ const ex=nuc.findIndex(x=>x.acc);const i=ex>=0?ex:(S3.has(w)?nuc.length-3:nuc.length-2);
+ if(nuc[Math.max(0,i)])nuc[Math.max(0,i)].st=true}
+function one(p,el,multi){ // една дума без апостроф → сегменти
+ const w=p.toLowerCase();const r=word(w);stress(r,w,el,multi);
+ const segs=r.seg.map(x=>({...x}));
+ if(r.whole){segs.forEach((x,j)=>x.s=j===0?p:'')}
+ else{let pos=0;segs.forEach(x=>{const L=x.s.length;x.s=p.substr(pos,L);pos+=L});if(pos<p.length)segs[segs.length-1].s+=p.slice(pos)}
+ if(p[0]!==p[0].toLowerCase()){const f=segs.find(x=>x.t);if(f)f.t=f.t[0].toUpperCase()+f.t.slice(1)}
+ return segs}
+function tr(text,opt){opt=opt||{};const res=[],multi=text.trim().split(/\s+/).length>1;
+ for(const p of text.split(/(\s+|[?!.,…]+)/)){if(!p)continue;
+  if(/^\s+$/.test(p)||/^[?!.,…]+$/.test(p)){res.push({s:p,t:p,k:'',sep:true});continue}
+  const m=p.match(/^([^’']*)([’'])(.*)$/); // l’opera, un’amica, un po’
+  let segs;
+  if(m){const pre=m[1]?one(m[1],false,multi).map(x=>({...x,st:false})):[];segs=[...pre,{s:m[2],t:'',k:''},...(m[3]?one(m[3],true,multi):[])]}
+  else segs=one(p,false,multi);
+  res.push(...segs)}
+ return res;
+}
+return {tr};
+})();
+const trOn=()=>S.trn==='1';
+// ударената гласна се подчертава (последната гласна в сегмента)
+const UV=/[aeiouàèéìíòóùúаеиоуяюAEIOUАЕИОУЯЮ]/;
+function ul(str,on){if(!on)return E(str);const c=[...str];for(let i=c.length-1;i>=0;i--)if(UV.test(c[i]))return E(c.slice(0,i).join(''))+'<u class="sv">'+E(c[i])+'</u>'+E(c.slice(i+1).join(''));return E(str)}
+const segH=(x,f)=>{const t=ul(x[f],x.st);return x.k?`<span class="hk">${t}</span>`:t};
+function itW(s){if(!trOn())return E(s);try{return TR.tr(s).map(x=>segH(x,'s')).join('')}catch(e){return E(s)}}
+function trW(s){if(!trOn())return '';try{return '<div class="trn">'+TR.tr(s).map(x=>segH(x,'t')).join('')+'</div>'}catch(e){return ''}}
+const SP='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const spk=t=>t?`<button class="spk" data-say="${E(t)}" aria-label="Чуй произношението">${SP}</button>`:'';
+// ── Произношение ──
+// iOS/Safari капани, които се заобикалят тук: cancel() точно преди speak() понякога „изяжда“ думата;
+// изказването се събира от паметта преди да прозвучи, ако няма референция към него; синтезът може да остане на пауза;
+// списъкът с гласове често идва празен в началото; на iPhone има шеговити гласове (Rocko, Grandma…), които не трябва да се избират.
+const HAS_TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let VO=[],curU=null,spkT=0,spkTry=0;
+const loadV=()=>{try{const l=speechSynthesis.getVoices();if(l&&l.length)VO=l}catch(e){}vinfo()};
+function vScore(v){const n=((v.name||'')+' '+(v.voiceURI||'')).toLowerCase();let s=0;
+ if(/premium/.test(n))s+=40;if(/enhanced|natural|neural/.test(n))s+=30;if(/google/.test(n))s+=20;
+ if(/alice|federica|luca|paola|emma|elsa|isabella|diego|cosimo|giorgio|lucia/.test(n))s+=10;
+ if(/eloquence|rocko|shelley|grandma|grandpa|eddy|flo\b|reed|sandy|compact|whisper|bells|bubbles|jester|organ|zarvox|trinoids/.test(n))s-=60;
+ if(v.localService)s+=2;return s}
+function itVoice(){return VO.filter(v=>/^it([-_]|$)/i.test(v.lang||'')).sort((a,b)=>vScore(b)-vScore(a))[0]}
+function vinfo(){const e=$('#vinfo');if(!e)return;
+ if(!HAS_TTS){e.textContent='Това приложение не поддържа произношение. Отвори картите в Safari или Chrome.';return}
+ if(!VO.length){e.textContent='Гласове: ще се проверят при първото натискане на говорителя.';return}
+ const v=itVoice();e.textContent=v?'Италиански глас: '+v.name+' ('+v.lang+')':'На това устройство няма италиански глас – думите ще се четат с друг. Добави италиански глас от настройките на телефона/компютъра.'}
+let nvShown=false;function noVoice(){if(nvShown||!VO.length)return;nvShown=true;vinfo();$('#ov').classList.add('on')}
+let tsT=0;function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tsT);tsT=setTimeout(()=>t.hidden=true,ms||6000)}
+function speechFail(){spkTry++;toast(spkTry<2?'Не чух нищо? Провери звука и бутона за тих режим, после натисни пак.':'Произношението не тръгва тук. На iPhone отвори линка в Safari, на Android – в Chrome.',8000)}
+function say(t,rate){if(!HAS_TTS){toast('Това приложение не поддържа произношение. Отвори картите в Safari или Chrome.');return}
+ t=String(t).replace(/[’`´ʼ]/g,"'").replace(/…/g,'').replace(/\s+/g,' ').trim();if(!t)return;
+ const ss=window.speechSynthesis;loadV();const v=itVoice();
+ const go=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'it-IT';if(v)u.voice=v;u.rate=rate||.85;u.volume=1;u.pitch=1;
+   let started=false;u.onstart=()=>{started=true;spkTry=0;clearTimeout(spkT)};u.onend=()=>{clearTimeout(spkT);if(curU===u)curU=null};
+   u.onerror=e=>{clearTimeout(spkT);if(e&&/interrupted|canceled/.test(e.error||''))return;if(!started)speechFail()};
+   curU=u;ss.speak(u);try{if(ss.paused)ss.resume()}catch(e){}
+   clearTimeout(spkT);spkT=setTimeout(()=>{if(!started&&!ss.speaking)speechFail()},3500)}catch(e){speechFail()}};
+ if(ss.speaking||ss.pending){try{ss.cancel()}catch(e){}setTimeout(go,90)}else go();
+ if(!v)noVoice()}
+if(HAS_TTS){loadV();try{speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}try{speechSynthesis.onvoiceschanged=loadV}catch(e){}[300,1200,3000].forEach(ms=>setTimeout(loadV,ms))}
+function message(title,text,btns){msgMode=true;shown=null;const c=$('#card');c.className='card';
+ c.innerHTML=`<div class="face msg"><div class="w">${E(title)}</div><p>${E(text)}</p>`+btns.map((b,i)=>`<button class="pb${i?' sec':''}" data-b="${i}" style="max-width:280px">${E(b[0])}</button>`).join('')+'</div>';
+ c.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>btns[+b.dataset.b][1]())}
+// позицията: коя карта е на екрана при кои настройки – за да се продължи от нея след презареждане
+const posKey=()=>JSON.stringify([S.dir,S.mode,S.cat,!!S.shuf,S.check,S.q.trim()]);
+function savePos(){const x=msgMode?null:shown;S.pos=x?{k:posKey(),id:isRetry?null:x.id,i:idx}:null;persist()}
+function render(){_r();ui();savePos()}
+function _r(){const d=deck(),all=items(),kn=all.filter(x=>S.known[x.id]).length,c=$('#card');
+ $('#bar').style.width=(all.length?kn/all.length*100:0)+'%';$('#kn').textContent='Знам '+kn+'/'+all.length;
+ const go=(o,keepQ)=>()=>{Object.assign(S,o);if(!keepQ){S.q='';$('#q').value=''}save();sync();idx=0;retry=[];render()},
+  toL=['Преговори научените',go({cat:LRN_CAT})],toAll=['Всички теми',go({cat:-1},1)],toLearn=['Към ученето',go({cat:-1})];
+ if(!d.length){$('#cnt').textContent='0 / 0';const q=S.q.trim().toLowerCase();
+  if(S.cat===LRN_CAT)return q?message('Няма карти','Няма научена дума с това търсене.',[['Изчисти търсенето',go({},0)]])
+   :message('Още няма научени думи','Когато отговориш вярно '+GOAL+' пъти на дума, тя идва тук за преговор.',[toLearn]);
+  const act=items().some(inCat),lh=items().some(x=>S.learned[x.id]&&inTopic(x));
+  if(!q&&!act&&lh)return message('Браво! 🎓',S.cat===-1?'Научи всички думи!':'Научи всички думи в тази тема.',[toL].concat(S.cat!==-1?[toAll]:[]));
+  if(S.mode==='todo'&&!q&&act)return message('Браво! 🎉',(S.cat===-1?'Знаеш всички думи.':'Знаеш всички думи в тази тема.'),[['Упражни ги пак',go({mode:'all'},1)]].concat(S.cat!==-1?[toAll]:[]));
+  if(q&&items().some(x=>S.learned[x.id]&&hasQ(x,q)))return message('Научена дума 🎓','Тази дума вече е в „Научени“.',[['Отвори „Научени“',go({cat:LRN_CAT},1)],['Изчисти търсенето',go({},0)]]);
+  return message('Няма карти','Промени филтъра или търсенето.',[['Покажи всички',go({mode:'all',cat:-1})]])}
+ if(idx>=d.length&&!(S.check==='pick'&&retry.length)){$('#cnt').textContent=d.length+' / '+d.length;
+  if(S.cat===LRN_CAT)return message('Готово!','Прегледа всички научени думи ('+d.length+').',[['Отначало',()=>{idx=0;render()}],toLearn]);
+  const todo=all.filter(x=>!S.known[x.id]).length,ln=lrnItems().length;
+  return message('Готово!','Знаеш '+kn+' от '+all.length+' думи.'+(ln?' Научени: '+ln+' 🎓':''),[['Отначало',()=>{idx=0;render()}]].concat(todo&&S.mode==='all'?[['Само тези, които още уча',()=>{S.mode='todo';save();sync();idx=0;render()}]]:[]))}
+ const x=cur(d);if(!x){idx=d.length;retry=[];return _r()}
+ msgMode=false;shown=x;const front=S.dir,back=front==='bg'?'it':'bg';$('#cnt').textContent=isRetry?'↻ Повторение':(idx+1)+' / '+d.length;
+ const sy=syn(x).map(y=>y.it),ct=`<span class="ctag">${E(catName(x))}${NEWW.has(x.base||x.it)?' <span class="new">ново</span>':''}</span>`;
+ const face=(k,rear)=>`<div class="face ${rear?'rear':'front'}"><span class="tag">${k==='bg'?'Български':'Italiano'}</span>${ct}`+(k==='bg'?`<div class="w">${E(x.bg)}</div>`:`<div class="w it">${itW(x.it)}</div>${trW(x.it)}${spk(x.it)}`+(rear&&sy.length?`<div class="syn">също: ${E(sy.join(', '))}</div>`:''))+(rear&&x.ex?`<div class="ex">${E(x.ex)}</div>${spk(x.ex)}`:'')+lv(x)+(rear||S.check!=='self'?'':'<div class="hint">докосни, за да обърнеш</div>')+'</div>';
+ c.className='card';c.innerHTML='<div class="in">'+face(front,0)+face(back,1)+'</div>'}
+function flip(){if(!msgMode&&S.check==='self')$('#card').classList.toggle('fl')}
+function mark(v){const d=deck();if(busy||msgMode||S.check!=='self'||idx>=d.length)return;busy=true;const x=d[idx],c=$('#card');
+ const nl=score(x,v);save();const gone=!inDeck(x); // ако картата вече не е в тестето (знам/научена), следващата идва на нейното място
+ if(nl)toast('🎓 „'+x.it+'“ е научена! Вече е в „Научени“.',3500);
+ c.style.transition='transform .2s,opacity .2s';c.style.transform=`translateX(${v?120:-120}%) rotate(${v?12:-12}deg)`;c.style.opacity=0;
+ setTimeout(()=>{busy=false;c.style.transition='none';c.style.transform='';c.style.opacity='';
+  if(!gone)idx++;render()},200)}
+const card=$('#card');let sx=null,dx=0;
+card.addEventListener('pointerdown',e=>{if(busy||msgMode||S.check!=='self'||e.target.closest('[data-say]'))return;sx=e.clientX;dx=0;try{card.setPointerCapture(e.pointerId)}catch(_){}card.style.transition='none'});
+card.addEventListener('pointermove',e=>{if(sx==null)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/25}deg)`});
+const up=()=>{if(sx==null)return;const d=dx;sx=null;
+ if(d>90)return mark(1);if(d<-90)return mark(0);
+ card.style.transition='transform .2s';card.style.transform='';if(Math.abs(d)<8)flip()};
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',()=>{sx=null;card.style.transform=''});
+card.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+$('#yes').onclick=()=>mark(1);$('#no').onclick=()=>mark(0);
+$('#prev').onclick=()=>{if(!busy&&idx>0){idx--;render()}};
+document.addEventListener('keydown',e=>{if(!$('#ex').hidden||$('#ov').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if((e.key===' '||e.key==='Enter')&&e.target.closest&&e.target.closest('button'))return; // остави бутоните да се натискат с клавиатура
+ if(e.key==='ArrowRight')mark(1);else if(e.key==='ArrowLeft')mark(0);else if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+// settings
+const cat=$('#cat');cat.innerHTML='<option value="-1">Всички теми</option><option value="-2">Нови думи (последен урок)</option><option value="-3">🎓 Научени</option>'+CATS.concat(['Мои думи']).map((c,i)=>`<option value="${i}">${E(c)}</option>`).join('');
+function sync(){document.querySelectorAll('.seg[data-k]').forEach(s=>{const k=s.dataset.k,cur=k==='shuf'?(S.shuf?'1':'0'):S[k];s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur))});
+ const n=lrnItems().length;cat.querySelector('option[value="-3"]').textContent='🎓 Научени ('+n+')';$('#lsum').textContent='🎓 Научени думи ('+n+')';cat.value=S.cat}
+// списък с научените думи в настройките (най-новите отгоре)
+function lrnList(){const L=lrnItems().sort((a,b)=>(+S.learned[b.id]||0)-(+S.learned[a.id]||0));
+ $('#lw').innerHTML=L.length?L.map(x=>`<label class="lrow"><input type="checkbox" value="${E(x.id)}"><span><b>${E(x.it)}</b> <small>– ${E(x.bg)}</small></span></label>`).join(''):'<div class="sub" style="padding:12px">Още няма научени думи.</div>';
+ $('#lsel').hidden=$('#lall').hidden=!L.length;$('#lw').hidden=false}
+const lmsg=(m,ok)=>{const e=$('#lmsg');e.textContent=m;e.className='fm '+(ok?'ok':'bad')};
+const afterUnl=()=>{save();idx=0;retry=[];lrnList();sync();render()};
+$('#lsel').onclick=()=>{const ids=[...document.querySelectorAll('#lw input:checked')].map(i=>i.value);
+ if(!ids.length)return lmsg('Отметни думите, които искаш да върнеш.');unlearn(ids);afterUnl();lmsg('Върнати за учене: '+ids.length+' ✓',1)};
+let laT=0;$('#lall').onclick=()=>{const b=$('#lall'),T='Върни всички за учене';
+ if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Натисни пак, за да върнеш всички';clearTimeout(laT);laT=setTimeout(()=>{b.classList.remove('warn');b.textContent=T},4000);return}
+ clearTimeout(laT);b.classList.remove('warn');b.textContent=T;const n=lrnItems().length;unlearn(Object.keys(S.learned));afterUnl();lmsg('Върнати за учене: '+n+' ✓',1)};
+// бутонът под картата при преговор в „Научени“
+$('#unl').onclick=()=>{const x=shown;if(busy||!x||!S.learned[x.id])return;const p=deck().findIndex(y=>y.id===x.id);
+ unlearn([x.id]);save();if(p>=0&&p<idx)idx--;toast('↩ „'+x.it+'“ е върната за учене.',3500);sync();render()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;S[k]=k==='shuf'?b.dataset.v==='1':b.dataset.v;
+ if(k==='theme'){save();sync();applyTheme();return}
+ if(k==='trn'){save();sync();render();return}
+ if(k==='shuf'){rank={};S.seed=Math.random()}save();sync();idx=0;retry=[];render()});
+// тема: „Авто“ следва телефона (или настройката на claude.ai, ако картите са отворени оттам)
+const HOST_THEME=document.documentElement.getAttribute('data-theme');
+function applyTheme(){const r=document.documentElement;if(S.theme==='light'||S.theme==='dark')r.setAttribute('data-theme',S.theme);else if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}
+if(S.theme!=='auto')applyTheme();
+cat.onchange=()=>{S.cat=+cat.value;save();idx=0;retry=[];render()};
+$('#q').oninput=e=>{S.q=e.target.value;idx=0;retry=[];render()};
+$('#gear').onclick=()=>{sync();vinfo();lrnList();$('#lmsg').textContent='';$('#ov').classList.add('on')};
+const closeSheet=()=>$('#ov').classList.remove('on');$('#close').onclick=closeSheet;$('#ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+// (без alert/confirm – в някои приложения и в публикувания линк те не се показват)
+const addMsg=(m,ok)=>{const e=$('#addmsg');e.textContent=m;e.className='fm '+(ok?'ok':'bad')};
+$('#add').onclick=()=>{const a=$('#n1').value.trim(),b=$('#n2').value.trim();if(!a||!b){addMsg('Попълни италианската и българската дума.');return}
+ if(items().some(x=>cl(x.it)===cl(a))){addMsg('Тази дума вече я има в картите.');return}
+ S.custom.push([a,b,$('#n3').value.trim()]);save();['#n1','#n2','#n3'].forEach(s=>$(s).value='');addMsg('Добавена ✓ – виж темата „Мои думи“.',1);render()};
+let rsT=0;$('#reset').onclick=()=>{const b=$('#reset');
+ if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent='Натисни пак – ще изчистиш отметките, точките и научените думи';clearTimeout(rsT);rsT=setTimeout(()=>{b.classList.remove('warn');b.textContent='Изчисти напредъка'},4000);return}
+ clearTimeout(rsT);b.classList.remove('warn');S.known={};S.cnt={};S.learned={};save();idx=0;retry=[];lrnList();sync();render();b.textContent='Изчистено ✓';setTimeout(()=>b.textContent='Изчисти напредъка',1600)};
+$('#vtest').onclick=()=>say('Ciao! Come stai? La città è bella. Sono le nove e mezza.');
+const TIP='Докосни картата, за да я обърнеш · плъзни надясно = знам, наляво = още уча';
+let ans=false,lastOk=false;
+function ui(){const ty=S.check==='type',pk=S.check==='pick';$('.actions').hidden=ty||pk||msgMode;$('#lrn').hidden=S.cat!==LRN_CAT||msgMode;$('#ans').hidden=!ty||msgMode;$('#opts').hidden=!pk||msgMode;$('#opts').innerHTML='';
+ $('#tip').textContent=ty?(S.dir==='bg'?'Напиши точно на италиански – с члена и ударенията':'Напиши точно на български'):pk?'Избери правилния вариант':TIP;if(msgMode)$('#tip').textContent='';
+ ans=false;const i=$('#ai');i.value='';i.disabled=false;$('#fb').textContent='';$('#chk').textContent='Провери';$('#sk').hidden=false;$('.ans .row').style.gridTemplateColumns='';
+ if(ty&&!msgMode){try{i.focus({preventScroll:true})}catch(e){}}
+ if(pk&&!msgMode){const x=cur(deck());if(x)buildOpts(x)}}
+const AR=/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l|un)')/;
+const cl=s=>String(s).toLowerCase().replace(/\s*[’'`´]\s*/g,"'").replace(/[àá]/g,'a').replace(/[èé]/g,'e').replace(/[ìí]/g,'i').replace(/[òó]/g,'o').replace(/[ùú]/g,'u').replace(/\(.*?\)/g,' ').replace(/[.,!?…\-]/g,' ').replace(/\s+/g,' ').trim();
+const alts=s=>s.split('/').map(cl).filter(Boolean).concat([cl(s)]);
+// синоними: само думи с ТОЧНО същия превод (живея → abitare и vivere)
+const bgKey=s=>String(s).replace(/\(.*?\)/g,'').replace(/[…?!.]+\s*$/,'').replace(/\s+/g,' ').trim();
+const syn=x=>{const b=bgKey(x.bg);return items().filter(y=>y.id!==x.id&&y.kind===x.kind&&bgKey(y.bg)===b)};
+// „Пиша“ приема само напълно верния отговор: членът, ударенията, апострофът и главните букви трябва да са точни.
+// Не се броят само: излишни интервали, видът апостроф (’ или ') и знакът в края (? ! . …).
+const sn=s=>String(s).normalize('NFC').replace(/[’'`´ʼ]/g,'’').replace(/\s+/g,' ').trim().replace(/\s*[?!.…]+$/,'').trim();
+const bgAlts=s=>{const a=String(s).split('/').map(t=>t.trim());return [s,...a,...a.map(t=>t.replace(/\s*\(.*?\)\s*/g,' '))].map(sn).filter(Boolean)};
+function match(u,x){if(!x)return false;const t=sn(u);if(!t)return false;
+ if(S.dir==='bg')return t===sn(x.it)||syn(x).some(y=>t===sn(y.it));
+ return bgAlts(x.bg).includes(t)}
+function finish(ok){const d=deck();if(ans||msgMode||idx>=d.length)return;const x=d[idx];ans=true;lastOk=ok;
+ $('#card').classList.add('fl');const nl=score(x,ok);save();lastGone=!inDeck(x);lvUpd(x);
+ const typed=sn($('#ai').value),want=S.dir==='bg'?x.it:x.bg.split('/')[0].trim();
+ const f=$('#fb');f.innerHTML=ok?'Правилно ✓'+(nl?' 🎓 Научена – отива в „Научени“.':''):(typed?'✗ Написа: '+hl(typed,sn(want))+'<br>Вярно: <b>'+E(want)+'</b>':'✗ Вярно: <b>'+E(want)+'</b>');f.className='fb '+(ok?'ok':'bad');
+ $('#ai').disabled=true;$('#sk').hidden=true;$('.ans .row').style.gridTemplateColumns='1fr';$('#chk').textContent='Напред'}
+
+$('#chk').onclick=()=>{if(ans)return nextAns();const v=$('#ai').value;if(!v.trim()){$('#ai').focus();return}finish(match(v,deck()[idx]))};
+let retry=[],steps=0,isRetry=false,curId=null;
+const AM={'il':'lo','lo':'il','la':'il','l’':'la','i':'gli','gli':'i','le':'la','uno':'un','una':'un','un’':'un'},
+ATIP={'il':'il – мъжки род, пред съгласна (il libro)','lo':'lo – мъжки род пред s+съгласна, z, gn, ps (lo studente, lo zaino)','la':'la – женски род (la casa)','l’':'l’ – пред гласна, за мъжки и женски род (l’amico, l’isola)','i':'i – мн. число на il (i libri)','gli':'gli – мн. число на lo и l’ (gli studenti, gli alberi)','le':'le – мн. число на женски род (le case)',
+ 'un':'un – мъжки род, пред съгласна и пред гласна, без апостроф (un libro, un amico)','uno':'uno – мъжки род пред s+съгласна, z, gn, ps (uno studente, uno zaino)',
+ 'una':'una – женски род пред съгласна (una casa)','un’':'un’ – женски род пред гласна, с апостроф (un’amica, un’idea)'};
+const RU=[[/([bcdfglmnprstz])\1/,s=>s.replace(/([bcdfglmnprstz])\1/,'$1'),'Двойна съгласна – пише се двойно и се чете по-дълго.'],
+ [/[àèéìòù]/,s=>s.replace(/à/,'a').replace(/[èé]/,'e').replace(/ì/,'i').replace(/ò/,'o').replace(/ù/,'u'),'Ударението се пише върху последната гласна (città, perché, caffè).'],
+ [/ch[ie]|gh[ie]/,s=>s.replace('ch','c').replace('gh','g'),'ch/gh пред i, e се четат к/г (chiave, spaghetti).'],
+ [/gn|gli|qu|sc/,s=>s.replace('gn','n').replace('gli','li').replace('qu','cu').replace('sc','s'),'Внимавай с gn, gli, qu, sc – имат особен звук и изписване.']];
+function hl(a,b){let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;return E(a.slice(0,i))+'<mark>'+E(a.slice(i,a.length-j))+'</mark>'+E(a.slice(a.length-j))}
+function wrongIt(t){const m=t.match(/^(un’|uno|una|un|il|lo|la|l’|i|gli|le)\s?(.+)$/);
+ if(m&&(m[1].endsWith('’')||t[m[1].length]===' ')){const a=m[1],n=m[2],tip='Правилен член: '+ATIP[a];
+  // un + гласна → грешно un’ (апострофът е само за женски род); un + съгласна → uno/una
+  if(a==='un')return{w:/^[aeiouàèéìòùh]/i.test(n)?'un’'+n:(/ma$/.test(n)?'una ':'uno ')+n,tip};
+  return{w:AM[a]+' '+n,tip}}
+ for(const[re,f,h]of RU)if(re.test(t)){const w=f(t);if(w!==t)return{w,tip:h}}
+ const c=[...t];for(let i=1;i<c.length;i++){const v={e:'i',i:'e',o:'u',u:'o',a:'e'}[c[i]];if(v){c[i]=v;return{w:c.join(''),tip:'Внимавай с гласните – запомни точното изписване.'}}}
+ return{w:t+'o',tip:''}}
+function lev(a,b){const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const core=t=>cl(t).replace(AR,'');
+// два превода се застъпват, ако имат еднакъв вариант или единият е начало на другия като цяла дума („италиански“ / „италиански език“)
+const ub=w=>w.replace(/^(един|една|едно) /,'');
+const overlap=(a,b)=>{const A=alts(a).map(ub),B=alts(b).map(ub);return A.some(w=>B.some(z=>w===z||w.startsWith(z+' ')||z.startsWith(w+' ')))};
+function neighbor(x){const c=core(x.it);let best=null,bd=1e9;for(const y of items()){if(y.id===x.id||overlap(x.bg,y.bg))continue;const d=lev(c,core(y.it))+(y.cat===x.cat?0:3)+((y.kind==='ind')===(x.kind==='ind')?0:6);if(d<bd){bd=d;best=y}}return best}
+function cur(d){isRetry=false;if(S.check==='pick'){const all=items();
+  while(retry.length&&!all.some(y=>y.id===retry[0].id))retry.shift();
+  if(retry.length&&(retry[0].due<=steps||idx>=d.length)){isRetry=true;return all.find(y=>y.id===retry[0].id)}}
+ return d[idx]}
+// lastGone: картата вече не е в тестето (стана „знам“ в „Още уча“, „още уча“ в „Знам“ или научена) – тогава idx не се мести
+function nextAns(){if(S.check==='pick'){steps++;const rep=S.cat===LRN_CAT||S.mode!=='known';
+  if(isRetry){const r=retry.shift();if(r&&!lastOk&&rep)retry.push({id:r.id,due:steps+3})}
+  else{if(!lastOk&&rep)retry.push({id:curId,due:steps+3});if(!lastGone)idx++}}
+ else if(!lastGone)idx++;
+ render()}
+function buildOpts(x){curId=x.id;const toIt=S.dir==='bg',ok=toIt?x.it:x.bg;let bad,tip;
+ if(toIt){const w=wrongIt(x.it);bad=w.w;tip=w.tip}else{const nb=neighbor(x)||items().find(y=>y.id!==x.id&&cl(y.bg)!==cl(x.bg))||{it:'—',bg:'—'};bad=nb.bg;tip='„'+x.it+'“ значи „'+x.bg+'“, а „'+nb.it+'“ значи „'+nb.bg+'“. Думите си приличат – запомни разликата.'}
+ const o=[{t:ok,ok:1},{t:bad,ok:0}];if(Math.random()<.5)o.reverse();
+ const box=$('#opts');box.innerHTML='<div class="og">'+o.map((v,i)=>`<button class="opt" data-i="${i}">${E(v.t)}</button>`).join('')+'</div><div class="pf" id="pf"></div><button class="btn yes" id="nx" hidden>Напред</button>';
+ let tries=0,done=false;const pf=(m,c)=>{$('#pf').textContent=m;$('#pf').className='pf '+c};
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const v=o[+b.dataset.i];
+  if(!v.ok){tries++;b.disabled=true;b.classList.add('bad');pf('✗ Не точно – опитай другия вариант.','bad');return}
+  done=true;const first=!tries;ans=true;lastOk=first;
+  const p=isRetry?deck().findIndex(y=>y.id===x.id):-1;
+  const nl=score(x,first);save();lastGone=!inDeck(x);
+  // повторение на по-ранна карта, която излезе от тестето → следващите се изместват с една назад
+  if(isRetry&&lastGone&&p>=0&&p<idx)idx--;
+  box.querySelectorAll('.opt').forEach((bb,i)=>{bb.disabled=true;if(o[i].ok)bb.classList.add('good');if(toIt)bb.innerHTML=hl(o[i].t,o[i].ok?bad:ok)});
+  pf(first?'✓ Правилно!'+(nl?' 🎓 Научена – отива в „Научени“.':''):'✓ Така е – виж обяснението на картата.','ok');
+  $('#card').classList.add('fl');lvUpd(x);
+  if(!first){$('#card .rear').insertAdjacentHTML('beforeend','<div class="why">'+(toIt?'<b>'+hl(ok,bad)+'</b><br>':'')+E(tip)+'<br>↻ Ще я видиш пак след малко.<input id="cp" placeholder="Напиши я за запомняне" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>');
+   $('#cp').oninput=e=>e.target.classList.toggle('okk',match(e.target.value,x));
+   setTimeout(()=>{const r=$('#card .rear');if(r&&r.scrollHeight>r.clientHeight)r.scrollTo({top:r.scrollHeight,behavior:'smooth'})},480)}
+  $('#nx').hidden=false});
+ $('#nx').onclick=nextAns}
+
+$('#sk').onclick=()=>finish(false);
+$('#ai').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#chk').click()}});
+document.addEventListener('keydown',e=>{if(ans&&$('#ex').hidden&&e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!$('#ov').classList.contains('on')){e.preventDefault();nextAns()}});
+// ── Синхронизация на напредъка ──
+// Само когато картите са отворени като линк в claude.ai и човекът е влязъл в профила си: напредъкът се пази и на сървъра
+// (личен за всеки), за да не се губи, ако браузърът изчисти данните. Като обикновен файл това просто се пропуска.
+let RDOC=null,rBusy=false,rAgain=false,rT=0;
+function queueRemote(){if(!RDOC)return;clearTimeout(rT);rT=setTimeout(pushRemote,1500)}
+async function pushRemote(){if(!RDOC)return;if(rBusy){rAgain=true;return}rBusy=true;
+ try{await RDOC.set(JSON.parse(JSON.stringify(Object.assign({},S,{q:''}))))}catch(e){if(e&&/invalid_argument|revoked|not_granted|capability/.test(e.code||''))RDOC=null}
+ rBusy=false;if(rAgain){rAgain=false;pushRemote()}}
+async function startRemote(){try{const c=window.claude;if(!c||typeof c.use!=='function')return;
+ const [db,us]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!us)return;const uid=await us.id();if(!uid)return;
+ const ref=db.doc('data/users/'+uid+'/progress'),snap=await ref.get();RDOC=ref;const r=snap.exists?snap.data():null;
+ if(r&&(r.t||0)>(S.t||0)){const keep=S.q;Object.assign(S,JSON.parse(JSON.stringify(r)));normalize();S.q=keep;persist();applyTheme();sync();idx=0;retry=[];render()}
+ else if(S.t&&(!r||(r.t||0)<S.t))pushRemote()}catch(e){}}
+if(window.claude&&typeof window.claude.use==='function')startRemote();else addEventListener('load',()=>{if(window.claude&&typeof window.claude.use==='function')startRemote()},{once:true});
+// известие при обновление: показва се веднъж, само на хора, които вече са ползвали картите
+function showNews(from){const t=Object.keys(NEWS).map(Number).filter(v=>v>from&&v<=VER).sort((a,b)=>a-b).map(v=>NEWS[v]);
+ if(!t.length)return;$('#newsTxt').innerHTML='<b>Обновено</b><br>'+t.map(E).join('<br>');$('#news').hidden=false}
+$('#newsOk').onclick=()=>{$('#news').hidden=true;S.nv=VER;persist()};
+if(S.nv<VER)showNews(S.nv);
+// продължи от последната карта, ако настройките са същите
+try{const P=S.pos;if(P&&P.k===posKey()){const d=deck(),j=d.findIndex(y=>y.id===P.id);idx=j>=0?j:Math.min(Math.max(0,P.i|0),d.length)}}catch(e){}
+addEventListener('pagehide',persist);
+{
+// ══ Упражнения: отделно меню. Флашкартите не се променят; упражненията не пипат отметките „знам“. ══
+const EXL=[['#','Бързо'],['five','5′','5 минути','10 смесени въпроса – бърз урок'],['mis','↺','Моите грешки','Преговор на сгрешеното'],
+ ['#','Думи'],['listen','♪','Чуй и напиши','Диктовка – думи и изречения'],['unit','U','Думи по уроци','Unità от учебника'],
+ ['#','Граматика'],['art','il','Членове il / lo / la / l’','Правилният член'],['pl','gli','Членове i / gli / le','Членът в множествено число'],['ind','un','Неопределителен член','un / uno / una / un’'],
+ ['plur','i','Множествено число','il libro → i libri'],['adj','a','Прилагателни','alto, alta, alti, alte'],['conj','io','Спрежения на глаголите','Вярната форма + таблица'],
+ ['prep','al','Предлози al, nel, dal…','Изречения и таблица a + il = al'],['ord','1·2·3','Подреди изречението','Думите в правилния ред'],
+ ['#','Часове и числа'],['time','12:30','Колко е часът?','Часовете на италиански'],['num','123','Числа до 2000','Цифри → думи']];
+const UNITW=[["la musica","l’arte","gli spaghetti","la moda","l’espresso","l’opera","il cappuccino","il cinema","il museo","il ristorante","il centro","la casa","la macchina","l’autobus","lo sport","il calcio","la chiave","le chiavi","lo zaino","gli stivali","la pagina","le pagine","lo studente","gli studenti","il gelato","i gelati","la finestra","le finestre","il pesce","i pesci","la notte","la borsa","le borse","il ragazzo","la ragazza","i ragazzi","le ragazze","l’albero","gli alberi","l’isola","le isole","il libro","i libri","il vestito","i vestiti","lo zio","la zia","i numeri","la foto","italiano","italiana","gli americani","la brasiliana","il marocchino","gli argentini","le spagnole","le tedesche","la straniera","i fratelli","il fratello","la sorella","il nome","il cognome","l’età","la lingua","l’italiano","l’inglese","la famiglia","il compagno","l’insegnante","il ragazzo alto","la ragazza alta","uno","due","tre","quattro","cinque","sei","sette","otto","nove","dieci","undici","dodici","tredici","quattordici","quindici","sedici","diciassette","diciotto","diciannove","venti","trenta","oggi","ciao","buongiorno","scusi","piacere","e tu?","mi chiamo…","quanti anni hai?","sei italiano?","sono bulgaro","sono bulgara","chiamarsi","conoscere","difficile","piccolo","nuova","nuovo","alto","basso","giovane","bello","la risposta","la pizza","dove?","chi?","come?","essere","avere","australiano","aperto","il gatto","la lavagna","il figlio","zero","la canzone","il caffè","la mamma","la nonna","il dialogo","l’anno","davvero","ecco","la lezione","la lettera","la porta","il film","il turista","la cucina","gli zii","il Colosseo","si chiama","venticinque","cenare","l’attività","fare","ogni","il latte","correre","chiedere","salutare","la doccia","l’amore","amare"],["la città","l’ufficio","la piazza","la via","la fermata","la metro","lo straniero","il collega","l’amico","l’amica","il lavoro","la persona","domani","la mattina","il pomeriggio","la prima volta","l’ora","i minuti","buon pomeriggio","buonasera","buonanotte","arrivederci","arrivederLa","a presto","a domani","a sabato","grazie","prego","scusa","come stai?","come sta?","bene","molto bene","e Lei?","come ti chiami?","di dove sei?","dove abiti?","lavorare","studiare","abitare","ascoltare","aprire","finire","dormire","partire","sentire","capire","preferire","spedire","mangiare","vivere","simpatico","simpatica","carino","carina","interessante","intelligente","gentile","importante","anziano","brutto","allegro","triste","scortese","magro","grasso","i capelli","i capelli lunghi","i capelli corti","i capelli neri","gli occhi","gli occhi verdi","gli occhi azzurri","gli occhi castani","i capelli rossi","i capelli biondi","i capelli castani","la testa","la mano","il naso","la bocca","il viso","la barba","la domanda","l’appuntamento","il sabato","a che ora?","quando?","perché?","che cosa?","quanto?","qui","vicino","chiuso","rosso","il giornale","libero","la cena","il corso","l’uomo","gli uomini","la storia","l’idea","l’attore","famoso","dolce","contento","pronto","perfetto","tutto bene","salve","ci vediamo","l’inizio","scendere","già","comunque","complimenti","il signore","la signora","il bar","la farmacia","il giardino","cucinare","chiudere","rispondere","cominciare","pulire","costruire","ti chiami","sabato","il giorno","iniziare","la vacanza","l’università","andare","stasera","insieme","però","molto","secondo me","dare","prendere","usare","offrire","certo","pronto?","presto","senza","così","dopo","prima di","possibile","la biblioteca","lo studio","in vacanza","la discoteca"],["il treno","il taxi","l’aereo","la studentessa","il professore","ieri","la sera","per favore","parlare","invitare","aspettare","arrivare","cercare","grande","alle otto","alle sei","moderno","la scuola","il bagno","guardare","leggere","telefonare","tornare","che ore sono?","che ora è?","è l’una","sono le nove","e mezza","meno un quarto","meno dieci","mezzogiorno","mezzanotte","alle nove","a che ora finisce?","lunedì","martedì","mercoledì","giovedì","venerdì","domenica","il lunedì","la domenica","la settimana","che giorno è oggi?","che giorno era ieri?","era","il tempo libero","i videogiochi","lo strumento","il violino","il pianoforte","il tango","la televisione","il gruppo musicale","la partita a carte","il concerto","gli interessi","il teatro","la palestra","la piscina","il supermercato","l’aeroporto","il lago","in macchina","in autobus","venire","uscire","giocare","ballare","suonare","bere","stare in forma","vado","vai","va","andiamo","andate","vanno","vengo","vieni","viene","veniamo","venite","vengono","la donna","i figli","la migliore amica","la pensione","impegnato","noioso","il fine settimana","adesso","spesso","qualche volta","due volte alla settimana","quest’anno","forse","qualcosa","un po’","tanto","mi piace","non mi piace","e a te?","sapere","stare","potere","volere","dovere","pagare","restare","rimanere","entrare","visitare","ripetere","vedere","comprare","camminare","salire","tradurre","spegnere","portare","preparare","costare","andare a letto","posso","puoi","può","possiamo","potete","possono","voglio","vuoi","vuole","vogliamo","volete","vogliono","devo","devi","deve","dovete","devono","faccio","fai","fa","facciamo","fate","fanno","sto","stai","sta","stiamo","state","stanno","so","sai","sa","sappiamo","sapete","sanno","do","dai","dà","diamo","date","danno","esco","esci","esce","usciamo","uscite","escono","volentieri","purtroppo","mi dispiace","d’accordo","perché no?","buona idea!","che ne dici di…?","magari un’altra volta","ho già un impegno","ma dai!","ho voglia di…","come va?","va bene","sempre","tardi","abbastanza","soprattutto","ancora","qualcuno","comodo","luminoso","fortunato","stanco","ideale","il mare","la montagna","la periferia","lo stadio","il tram","la metropolitana","i mezzi pubblici","il passeggero","il biglietto","l’abbonamento","la tabaccheria","l’edicola","la macchinetta","convalidare","il vaporetto","la linea","la bicicletta","a piedi","l’auto","il Paese","gli Stati Uniti","l’estero","girare a sinistra","l’appartamento","l’abitazione","l’affitto","il piano","l’ascensore","la stanza","il soggiorno","il salotto","la camera da letto","il balcone","l’ingresso","il ripostiglio","il letto","la valigia","la gonna","fare colazione","fare la spesa","il bicchiere","i dolci","fare spese","la mostra","la gita","la gara","navigare su internet","la lettura","il giardinaggio","il tennis","la natura","l’agenzia","l’esame","l’agenda","l’impegno","la madre","il mese","e mezzo","lunedì prossimo","trentuno","quaranta","cinquanta","sessanta","settanta","ottanta","novanta","cento","duecento","trecento","quattrocento","cinquecento","seicento","settecento","ottocento","novecento","mille","duemila","primo","secondo","terzo","quarto","quinto","sesto","settimo","ottavo","nono","decimo","undicesimo","il cellulare","il telefono","l’indirizzo"],["il panino","incontrare","il messaggio","lontano","il medico","il problema","l’email","scrivere","e un quarto","all’una","a che ora inizia?","pranzare","inviare","mandare","comunicare","consigliare","riuscire","scegliere","dobbiamo","che succede?","figurati!","esatto!","è vero","come faccio?","di solito","una volta","subito","durante","accanto a","davanti a","sotto","fra un po’","impossibile","buonissimo","la banca","la posta","la stazione","il tavolo","il cassetto","i guanti","il mondo","la scuola media","il direttore","la rivista","la pausa pranzo","l’orologio","l’orario","la videochiamata","il pacco","il video","il computer","il portatile","il tablet","il tecnico","la conversazione"]];
+// ── единствено → множествено число (проверено ръчно; съществителни с член от картите) ──
+const PLN=[['il cappuccino','i cappuccini'],['il cinema','i cinema'],['il museo','i musei'],['il ristorante','i ristoranti'],['la città','le città'],['la casa','le case'],
+['l’ufficio','gli uffici'],['la piazza','le piazze'],['la via','le vie'],['la fermata','le fermate'],['la macchina','le macchine'],['l’autobus','gli autobus'],['il treno','i treni'],
+['il taxi','i taxi'],['l’aereo','gli aerei'],['la chiave','le chiavi'],['lo zaino','gli zaini'],['il panino','i panini'],['la pagina','le pagine'],['lo studente','gli studenti'],
+['la studentessa','le studentesse'],['il gelato','i gelati'],['la finestra','le finestre'],['il pesce','i pesci'],['la notte','le notti'],['la borsa','le borse'],['il ragazzo','i ragazzi'],
+['la ragazza','le ragazze'],['l’albero','gli alberi'],['l’isola','le isole'],['il libro','i libri'],['il vestito','i vestiti'],['lo zio','gli zii'],['la zia','le zie'],['la foto','le foto'],
+['lo straniero','gli stranieri'],['la straniera','le straniere'],['il collega','i colleghi'],['l’amico','gli amici'],['l’amica','le amiche'],['il fratello','i fratelli'],['la sorella','le sorelle'],
+['il nome','i nomi'],['il cognome','i cognomi'],['il lavoro','i lavori'],['la lingua','le lingue'],['la famiglia','le famiglie'],['il compagno','i compagni'],['la persona','le persone'],
+['il professore','i professori'],['l’ora','le ore'],['la testa','le teste'],['la mano','le mani'],['il naso','i nasi'],['la bocca','le bocche'],['il viso','i visi'],['la domanda','le domande'],
+['la risposta','le risposte'],['il messaggio','i messaggi'],['l’appuntamento','gli appuntamenti'],['la pizza','le pizze'],['la scuola','le scuole'],['il gatto','i gatti'],['il giornale','i giornali'],
+['il figlio','i figli'],['la canzone','le canzoni'],['il caffè','i caffè'],['la nonna','le nonne'],['la cena','le cene'],['il corso','i corsi'],['l’uomo','gli uomini'],['la storia','le storie'],
+['l’idea','le idee'],['il dialogo','i dialoghi'],['l’anno','gli anni'],['l’attore','gli attori'],['il signore','i signori'],['la signora','le signore'],['il medico','i medici'],['il bar','i bar'],
+['la farmacia','le farmacie'],['il giardino','i giardini'],['la lezione','le lezioni'],['la lettera','le lettere'],['la porta','le porte'],['il problema','i problemi'],['il film','i film'],
+['il turista','i turisti'],['l’email','le email'],['il bagno','i bagni'],['la cucina','le cucine'],['il giorno','i giorni'],['la settimana','le settimane'],['lo strumento','gli strumenti'],
+['il violino','i violini'],['il pianoforte','i pianoforti'],['il concerto','i concerti'],['la vacanza','le vacanze'],['l’attività','le attività'],['il teatro','i teatri'],['la palestra','le palestre'],
+['la piscina','le piscine'],['il supermercato','i supermercati'],['l’università','le università'],['l’aeroporto','gli aeroporti'],['il lago','i laghi'],['la donna','le donne'],
+['la montagna','le montagne'],['lo stadio','gli stadi'],['la biblioteca','le biblioteche'],['la banca','le banche'],['la stazione','le stazioni'],['il tram','i tram'],['il passeggero','i passeggeri'],
+['il biglietto','i biglietti'],['l’abbonamento','gli abbonamenti'],['la tabaccheria','le tabaccherie'],['l’edicola','le edicole'],['la bicicletta','le biciclette'],['l’auto','le auto'],
+['l’appartamento','gli appartamenti'],['il piano','i piani'],['l’ascensore','gli ascensori'],['la stanza','le stanze'],['il soggiorno','i soggiorni'],['il salotto','i salotti'],['il balcone','i balconi'],
+['l’ingresso','gli ingressi'],['il ripostiglio','i ripostigli'],['lo studio','gli studi'],['il letto','i letti'],['il tavolo','i tavoli'],['il cassetto','i cassetti'],['la doccia','le docce'],
+['la valigia','le valigie',['le valige']],['la gonna','le gonne'],['il bicchiere','i bicchieri'],['la discoteca','le discoteche'],['la mostra','le mostre'],['la gita','le gite'],['la gara','le gare'],
+['l’agenzia','le agenzie'],['l’esame','gli esami'],['il direttore','i direttori'],['la rivista','le riviste'],['l’agenda','le agende'],['l’impegno','gli impegni'],['il mese','i mesi'],
+['l’orologio','gli orologi'],['il cellulare','i cellulari'],['il telefono','i telefoni'],['la videochiamata','le videochiamate'],['il pacco','i pacchi'],['il video','i video'],
+['il computer','i computer'],['il portatile','i portatili'],['il tablet','i tablet'],['il tecnico','i tecnici'],['la conversazione','le conversazioni'],['l’indirizzo','gli indirizzi'],
+['la madre','le madri'],['l’opera','le opere'],['l’abitazione','le abitazioni'],['la linea','le linee'],['il vaporetto','i vaporetti'],['la macchinetta','le macchinette'],
+['la televisione','le televisioni'],['lo sport','gli sport'],['la lavagna','le lavagne'],['il marocchino','i marocchini'],['la brasiliana','le brasiliane']];
+// ── прилагателни: [основа, превод, групи подлози]; формите се образуват по правилото (-o → -o/-a/-i/-e, -e → -e/-i) ──
+const ADJ=[['simpatico','симпатичен','P'],['carino','сладък / хубав','PT'],['interessante','интересен','L'],['intelligente','умен','P'],['gentile','любезен','P'],['importante','важен','L'],
+['difficile','труден','L'],['grande','голям','T'],['piccolo','малък','T'],['nuovo','нов','TC'],['alto','висок','P'],['basso','нисък','P'],['giovane','млад','P'],['anziano','възрастен','P'],
+['bello','красив / хубав','PTC'],['brutto','грозен','T'],['allegro','весел','P'],['triste','тъжен','P'],['scortese','нелюбезен','P'],['magro','слаб','P'],['grasso','дебел','P'],
+['aperto','отворен','O'],['chiuso','затворен','O'],['rosso','червен','C'],['moderno','модерен','T'],['libero','свободен','P'],['famoso','известен','P'],['contento','доволен','P'],
+['pronto','готов','P'],['impegnato','зает','P'],['noioso','скучен','L'],['comodo','удобен','T'],['luminoso','светъл','T'],['fortunato','късметлия','P'],['stanco','уморен','P']];
+// [подлог, род m/f, число s/p]
+const SUBJ={P:[['Marco è','m','s'],['Anna è','f','s'],['I ragazzi sono','m','p'],['Le ragazze sono','f','p'],['Marco e Anna sono','m','p'],['Il professore è','m','s'],['La signora è','f','s'],['Gli studenti sono','m','p'],['Le studentesse sono','f','p']],
+ T:[['La casa è','f','s'],['Le case sono','f','p'],['L’appartamento è','m','s'],['Gli appartamenti sono','m','p'],['La stanza è','f','s'],['Le stanze sono','f','p'],['Il soggiorno è','m','s']],
+ L:[['Il libro è','m','s'],['I libri sono','m','p'],['La lezione è','f','s'],['Le lezioni sono','f','p'],['Il film è','m','s'],['I film sono','m','p']],
+ O:[['La finestra è','f','s'],['Le finestre sono','f','p'],['La porta è','f','s'],['Il museo è','m','s'],['I musei sono','m','p'],['Il bar è','m','s']],
+ C:[['La borsa è','f','s'],['Le borse sono','f','p'],['Il vestito è','m','s'],['I vestiti sono','m','p'],['La macchina è','f','s']]};
+// ── подреди изречението: [италиански, български]. Подбрани изречения с един естествен словоред ──
+const ORD=[['Bevo un cappuccino.','Пия капучино.'],['Andiamo al cinema.','Отиваме на кино.'],['Visito il museo.','Посещавам музея.'],['Mangiamo al ristorante.','Ядем в ресторанта.'],
+['Abito in centro.','Живея в центъра.'],['Lavoro in ufficio.','Работя в офиса.'],['Aspetto alla fermata.','Чакам на спирката.'],['La casa è grande.','Къщата е голяма.'],
+['La macchina è nuova.','Колата е нова.'],['Gioco a calcio.','Играя футбол.'],['Gli studenti parlano italiano.','Студентите говорят италиански.'],['I gelati sono buoni.','Сладоледите са вкусни.'],
+['Apro la finestra.','Отварям прозореца.'],['Le borse sono belle.','Чантите са красиви.'],['I libri sono interessanti.','Книгите са интересни.'],['Mio zio abita a Roma.','Чичо ми живее в Рим.'],
+['Gli argentini sono simpatici.','Аржентинците са симпатични.'],['Le tedesche studiano italiano.','Германките учат италиански.'],['La straniera è gentile.','Чужденката е любезна.'],
+['Il mio amico è simpatico.','Моят приятел е симпатичен.'],['Mia sorella lavora.','Сестра ми работи.'],['Parlo una lingua straniera.','Говоря чужд език.'],['La mia famiglia è grande.','Моето семейство е голямо.'],
+['Dormo otto ore.','Спя осем часа.'],['Spedisco una lettera.','Изпращам писмо.'],['Invito un amico.','Каня приятел.'],['Cerco le chiavi.','Търся ключовете.'],
+['Il lavoro è importante.','Работата е важна.'],['L’italiano è difficile.','Италианският е труден.'],['Mio zio è anziano.','Чичо ми е възрастен.'],
+['Marco ha gli occhi verdi.','Марко има зелени очи.'],['Scrivo un messaggio.','Пиша съобщение.'],['Ho un appuntamento.','Имам среща.'],['A che ora arrivi?','В колко часа пристигаш?'],
+['Perché studi italiano?','Защо учиш италиански?'],['Abito vicino al centro.','Живея близо до центъра.'],['La farmacia è chiusa.','Аптеката е затворена.'],
+['Leggo il giornale.','Чета вестника.'],['Ascolto una canzone italiana.','Слушам италианска песен.'],['Mia nonna è anziana.','Баба ми е възрастна.'],['Il corso d’italiano è bello.','Курсът по италиански е хубав.'],
+['L’attore è famoso.','Актьорът е известен.'],['Il medico è gentile.','Лекарят е любезен.'],['Lavoro in un bar.','Работя в бар.'],['Ho una lettera per te.','Имам писмо за теб.'],
+['Guardo un film.','Гледам филм.'],['Pulisco il bagno.','Чистя банята.'],['Come ti chiami?','Как се казваш?'],['Lei si chiama Anna.','Тя се казва Анна.'],['Sono le sei e mezza.','Шест и половина е.'],
+['Marco suona il violino.','Марко свири на цигулка.'],['Suono il pianoforte.','Свиря на пиано.'],['Francesca balla il tango.','Франческа танцува танго.'],['Martina va a teatro.','Мартина ходи на театър.'],
+['Vado al supermercato.','Отивам в супермаркета.'],['Paolo va all’aeroporto.','Паоло отива на летището.'],['Esco con gli amici.','Излизам с приятелите.'],['Vieni con noi?','Идваш ли с нас?'],
+['Vengo con te.','Идвам с теб.'],['Vengono a casa mia.','Идват у дома.'],['Martina è in pensione.','Мартина е пенсионерка.'],['Il film è noioso.','Филмът е скучен.'],
+['Voglio un caffè.','Искам кафе.'],['Compro il biglietto.','Купувам билета.'],['Uso il cellulare.','Използвам мобилния телефон.'],['Corro nel parco.','Тичам в парка.'],
+['Preparo la cena.','Приготвям вечерята.'],['Saluto gli amici.','Поздравявам приятелите.'],['Quanto costa il biglietto?','Колко струва билетът?'],
+['Puoi aspettare un momento?','Можеш ли да почакаш малко?'],['Vogliamo andare al mare.','Искаме да отидем на море.'],['Volete bere un caffè?','Искате ли да пиете кафе?'],
+['Devono tornare a casa.','Трябва да се върнат вкъщи.'],['Martina fa sport.','Мартина спортува.'],['Stefania non sta bene.','Стефания не е добре.'],['Sapete dov’è la stazione?','Знаете ли къде е гарата?'],
+['Non sanno l’indirizzo.','Не знаят адреса.'],['Esco con Paolo.','Излизам с Паоло.'],['Ho voglia di un gelato.','Иска ми се сладолед.'],['Il bar è accanto alla Posta.','Барът е до пощата.'],
+['Ci vediamo davanti all’università.','Ще се видим пред университета.'],['L’appartamento è comodo.','Апартаментът е удобен.'],['Il soggiorno è luminoso.','Всекидневната е светла.'],
+['Studio in biblioteca.','Уча в библиотеката.'],['Vado in banca.','Отивам в банката.'],['Prendo il tram.','Хващам трамвая.'],['Parto per gli Stati Uniti.','Заминавам за САЩ.'],
+['Abito al primo piano.','Живея на първия етаж.'],['La casa ha quattro stanze.','Къщата има четири стаи.'],['La camera da letto è piccola.','Спалнята е малка.'],['Il letto è grande.','Леглото е голямо.'],
+['Le riviste sono sul tavolo.','Списанията са на масата.'],['I guanti sono nel cassetto.','Ръкавиците са в чекмеджето.'],['Faccio la doccia.','Взимам душ.'],['La valigia è pronta.','Куфарът е готов.'],
+['Gioco a tennis.','Играя тенис.'],['Lavoro in un’agenzia.','Работя в агенция.'],['Mia madre lavora in banca.','Майка ми работи в банка.'],['Il mio orologio è nuovo.','Моят часовник е нов.'],
+['Qual è il tuo indirizzo?','Какъв е твоят адрес?'],['Facciamo una videochiamata?','Да направим ли видеоразговор?'],['Non ho il tablet.','Нямам таблет.'],
+['Sono molto contento.','Много съм доволен.'],['Leggo il dialogo.','Чета диалога.'],
+['Gli uomini sono intelligenti.','Мъжете са умни.'],['Preferisco il tè.','Предпочитам чай.'],['Lo studente studia.','Студентът учи.']];
+const PERS=['io','tu','lui / lei','noi','voi','loro'],PERB=['аз','ти','той / тя','ние','вие','те'];
+const VERBS={essere:['съм','sono sei è siamo siete sono'],avere:['имам','ho hai ha abbiamo avete hanno'],parlare:['говоря','parlo parli parla parliamo parlate parlano'],
+ leggere:['чета','leggo leggi legge leggiamo leggete leggono'],dormire:['спя','dormo dormi dorme dormiamo dormite dormono'],capire:['разбирам','capisco capisci capisce capiamo capite capiscono'],
+ andare:['отивам','vado vai va andiamo andate vanno'],venire:['идвам','vengo vieni viene veniamo venite vengono'],fare:['правя','faccio fai fa facciamo fate fanno'],
+ stare:['съм / чувствам се','sto stai sta stiamo state stanno'],dare:['давам','do dai dà diamo date danno'],sapere:['зная','so sai sa sappiamo sapete sanno'],
+ uscire:['излизам','esco esci esce usciamo uscite escono'],giocare:['играя','gioco giochi gioca giochiamo giocate giocano'],
+ potere:['мога','posso puoi può possiamo potete possono'],volere:['искам','voglio vuoi vuole vogliamo volete vogliono'],dovere:['трябва','devo devi deve dobbiamo dovete devono']};
+// [изречение, верен, варианти за „Избирам“, правило, превод, други напълно верни отговори]
+const PREPS=[['Vado ___ cinema.','al','al a allo','a + il = al','Отивам на кино.'],['Abito ___ Roma.','a','a in al','град → a','Живея в Рим.'],['Abito ___ Italia.','in','in a nel','държава → in','Живея в Италия.'],
+ ['I guanti sono ___ cassetto.','nel','nel in nello','in + il = nel','Ръкавиците са в чекмеджето.'],['Vengo ___ Firenze.','da','da di dal','откъде → da','Идвам от Флоренция.'],['Le riviste sono ___ tavolo.','sul','sul su nel','su + il = sul','Списанията са на масата.'],
+ ['Il bar è accanto ___ Posta.','alla','alla a della','a + la = alla','Барът е до пощата.'],['Vado ___ medico.','dal','dal da del','при човек → da + il = dal','Отивам при лекаря.'],['Il treno ___ otto è in ritardo.','delle','delle alle dalle','di + le = delle','Влакът от осем часа закъснява.'],
+ ['Lavoro ___ ufficio.','in','in nel al','in ufficio – без член','Работя в офис.'],['È lo zaino ___ studente.','dello','dello del allo','di + lo = dello','Това е раницата на студента.'],['Vado al lavoro ___ piedi.','a','a in con','a piedi','Ходя на работа пеша.'],
+ ['Vado al lavoro ___ autobus.','in','in con a','in autobus, in macchina','Ходя на работа с автобус.',['con l’']],['Parto ___ gli Stati Uniti.','per','per in a','parto per… – заминавам за…','Заминавам за САЩ.'],['Esco ___ Michela.','con','con di a','с някого → con','Излизам с Микела.'],
+ ['Vado ___ Spagna.','in','in a al','държава → in','Отивам в Испания.'],['Studio ___ biblioteca.','in','in a al','in biblioteca','Уча в библиотеката.'],['Ci vediamo davanti ___ università.','all’','all’ alla al','a + l’ = all’','Ще се видим пред университета.'],
+ ['Vado ___ mare.','al','al a alla','al mare','Отивам на море.'],['Vado ___ montagna.','in','in a al','in montagna','Отивам на планина.'],['Abito ___ primo piano.','al','al nel a','a + il = al','Живея на първия етаж.'],
+ ['I libri sono ___ ragazzi.','dei','dei degli ai','di + i = dei','Книгите са на момчетата.'],['Il telefono è ___ borsa di Anna.','nella','nella in alla','in + la = nella','Телефонът е в чантата на Анна.'],['Le chiavi sono ___ zaino.','nello','nello nel allo','in + lo = nello','Ключовете са в раницата.'],
+ ['Il bar è vicino ___ albergo.','all’','all’ al allo','a + l’ = all’','Барът е близо до хотела.'],['Lavoro ___ banca.','in','in a al','in banca','Работя в банка.'],['Lavoro ___ Banca Commerciale.','alla','alla in a','конкретна банка → alla','Работя в „Банка Комерчале“.',['nella']],
+ ['Stasera vado ___ teatro.','a','a in alla','a teatro','Довечера отивам на театър.',['al']],['Stasera vado ___ teatro Verdi.','al','al a in','конкретен театър → al teatro Verdi','Довечера отивам в театър „Верди“.']];
+const PA={a:'al alla allo ai alle agli all’',in:'nel nella nello nei nelle negli nell’',di:'del della dello dei delle degli dell’',da:'dal dalla dallo dai dalle dagli dall’',su:'sul sulla sullo sui sulle sugli sull’'},ARTS='il la lo i le gli l’'.split(' ');
+const shf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),pk1=a=>a[Math.floor(Math.random()*a.length)];
+const uniq=a=>[...new Set(a.filter(Boolean))];
+// ── числа и часове ──
+const U20='zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove'.split(' '),
+ T10=['','','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
+function nw(n){const w=nw0(n);return n>3&&w.endsWith('tre')?w.slice(0,-3)+'tré':w}
+function nw0(n){if(n<20)return U20[n];if(n<100){let t=T10[Math.floor(n/10)];const u=n%10;if(u===1||u===8)t=t.slice(0,-1);return t+(u===3?'tré':u?U20[u]:'')}
+ if(n<1000){const h=Math.floor(n/100),r=n%100;let s=h===1?'cento':U20[h]+'cento';if(r>=80&&r<90||r===8||r===1)s=s.slice(0,-1);return s+(r?nw0(r):'')}
+ if(n===1000)return 'mille';if(n<2000)return 'mille'+nw0(n-1000);return 'duemila'+(n>2000?nw0(n-2000):'')}
+const HW=['','l’una','le due','le tre','le quattro','le cinque','le sei','le sette','le otto','le nove','le dieci','le undici','mezzogiorno'];
+const h12=h=>((h-1+12)%12)+1;
+function tw(h,m){const s=x=>x===1?'È l’una':x===12?'È mezzogiorno':'Sono '+HW[x];
+ if(m===0)return s(h);if(m===15)return s(h)+' e un quarto';if(m===30)return s(h)+' e mezza';if(m<30)return s(h)+' e '+nw(m);
+ const n=h12(h+1);return s(n)+' meno '+(m===45?'un quarto':nw(60-m))}
+// всички напълно верни начини да се каже часът (за „Пиша“)
+function tAcc(h,m){const H=x=>x===1?['È l’una']:x===12?['È mezzogiorno','È mezzanotte','Sono le dodici']:['Sono '+HW[x]],r=[],add=(hs,t)=>hs.forEach(z=>r.push(z+t));
+ if(m===0)add(H(h),'');else{(m===15?[' e un quarto',' e quindici']:m===30?[' e mezza',' e mezzo',' e trenta']:m===45?[' e quarantacinque',' e tre quarti']:[' e '+nw(m)]).forEach(t=>add(H(h),t));
+  if(m>30)(m===45?[' meno un quarto',' meno quindici']:[' meno '+nw(60-m)]).forEach(t=>add(H(h12(h+1)),t))}
+ return uniq([tw(h,m),...r])}
+// числа: само слятата форма – centuno, centotto, centottanta (без две гласни една до друга)
+const nAcc=n=>[nw(n)];
+// ── дневен брояч за „5 минути“ ──
+const dkey=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function addToday(){if(!S.days||typeof S.days!=='object')S.days={};const k=dkey();S.days[k]=(S.days[k]||0)+1;const ks=Object.keys(S.days);if(ks.length>60)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-60).forEach(k=>delete S.days[k]);save()}
+function streak(){let n=0;const d=new Date();if(!(S.days||{})[dkey(d)])d.setDate(d.getDate()-1);while((S.days||{})[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+// ── въпроси ──
+const artItems=re=>BASE.filter(x=>re.test(x.it)&&!/[?…!]/.test(x.it)&&!/^(il|la) (lunedì|domenica|sabato)$/.test(x.it));
+function qArt(kind,id){
+ if(kind==='ind'){const x=id?INDI.find(y=>y.id===id):pk1(INDI);if(!x)return null;const m=x.it.match(/^(un’|uno|una|un)\s?(.*)$/);return{big:'___ '+E(m[2]),hint:x.bg,opts:['un','uno','una','un’'],ok:m[1],acc:[m[1],x.it],ph:'un / uno / una / un’',tip:ATIP[m[1]]||'',full:x.it,cls:'sh',spec:['a','ind',x.id]}}
+ const re=kind==='pl'?/^(i|gli|le) (.+)$/:/^(?:(il|lo|la) |(l’))(.+)$/,x=id?artItems(re).find(y=>y.id===id):pk1(artItems(re));if(!x)return null;const m=x.it.match(re),a=kind==='pl'?m[1]:(m[1]||m[2]),w=kind==='pl'?m[2]:m[3];
+ return{big:'___ '+E(w),hint:x.bg,opts:kind==='pl'?['i','gli','le']:['il','lo','la','l’'],ok:a,acc:[a,x.it],ph:kind==='pl'?'i / gli / le':'il / lo / la / l’',tip:ATIP[a]||'',full:x.it,cls:'sh',spec:['a',kind,x.id]}}
+let exVerb='all';
+function qConj(v,i0){const name=v==='all'?pk1(Object.keys(VERBS)):v,f=VERBS[name][1].split(' '),i=i0>=0&&i0<6?i0:Math.floor(Math.random()*6),ok=f[i];
+ return{top:`<div class="exH">${name} – ${E(VERBS[name][0])}</div>`,big:PERS[i],hint:PERB[i]+' …',opts:[ok,...shf(uniq(f).filter(z=>z!==ok)).slice(0,2)],ok,acc:[ok,...PERS[i].split(' / ').map(p=>p+' '+ok)],ph:'формата на глагола',tip:PERS[i].split(' ')[0]+' '+ok,full:PERS[i].split(' /')[0]+' '+ok,spec:['c',name,i]}}
+let exPrep='s';
+function qPrep(sp){if(sp?sp[0]==='pt':exPrep==='t'){const p=sp?sp[1]:pk1(Object.keys(PA)),j=sp?sp[2]:Math.floor(Math.random()*7);if(!PA[p]||!(j>=0&&j<7))return null;const f=PA[p].split(' '),ok=f[j],
+  other=Object.keys(PA).filter(z=>z!==p).map(z=>PA[z].split(' ')[j]);return{big:p+' + '+ARTS[j],opts:[ok,pk1(f.filter(z=>z!==ok)),pk1(other)],ok,acc:[ok],ph:'една дума',tip:p+' + '+ARTS[j]+' = '+ok,full:ok,cls:'sh',spec:['pt',p,j]}}
+ const s=sp?PREPS.find(z=>z[0]===sp[1]):pk1(PREPS);if(!s)return null;return{big:E(s[0]).replace('___','<mark>___</mark>'),hint:s[4],opts:s[2].split(' '),ok:s[1],acc:[s[1],...(s[5]||[])],ph:'предлогът',tip:s[3],full:s[0].replace('___',s[1]).replace('’ ','’'),cls:'sh',spec:['p',s[0]]}}
+function qTime(h0,m0){const h=h0||1+Math.floor(Math.random()*12),m=m0>=0?m0:pk1([0,5,10,15,20,30,40,45,50,55]),ok=tw(h,m);
+ const w=uniq([tw(h12(h+1),m),tw(h,m===15?45:m===45?15:m===30?0:30),tw(h12(h+2),m),tw(h12(h-1),m)]).filter(z=>z!==ok);
+ const acc=tAcc(h,m);return{big:`<span class="exClock">${h}:${String(m).padStart(2,'0')}</span>`,opts:[ok,...w.filter(z=>!acc.includes(z)).slice(0,2)],ok,acc,also:1,ph:'Sono le … / È …',full:ok,spec:['t',h,m]}}
+function qNum(n0){const r=Math.random(),n=n0>=0?n0:r<.3?Math.floor(Math.random()*100):r<.6?100+Math.floor(Math.random()*900):r<.85?1000+Math.floor(Math.random()*1000):pk1([30,40,50,60,70,80,90,100,200,500,1000,2000]);
+ const near=uniq([n+1,n-1,n+10,n-10,n+100,n-100,+String(n).split('').reverse().join('')]).filter(z=>z>=0&&z<=2000&&z!==n);
+ const ok=nw(n),acc=nAcc(n);return{big:`<span class="exClock">${n}</span>`,opts:[ok,...uniq(shf(near).map(nw)).filter(z=>!acc.includes(z)).slice(0,2)],ok,acc,also:1,ph:'с думи, слято',full:ok,spec:['n',n]}}
+function qWord(x0,pool){const all=pool||BASE.concat(INDI),todo=all.filter(x=>!S.known[x.id]),x=x0||pk1(todo.length?todo:all);
+ const nb=neighbor(x),bad=uniq([wrongIt(x.it).w,nb&&nb.it]).filter(o=>o!==x.it&&!syn(x).some(y=>y.it===o));
+ return{top:'<div class="exH">Как е на италиански?</div>',big:E(x.bg),opts:[x.it,...bad.slice(0,2)],ok:x.it,acc:[x.it,...syn(x).map(y=>y.it)],ph:'на италиански, с члена',full:x.it,bgq:1,spec:['w',x.id]}}
+// ── уроци от учебника (по първата поява на думата в учебника/тетрадката) ──
+const UNITN=['Unità introduttiva – Benvenuti!','Unità 1 – Un nuovo inizio','Unità 2 – Tempo libero','Unità 3 – In contatto (до стр. 46)'];
+const UNITS=UNITW.map(a=>new Set(a));
+const unitPool=u=>BASE.concat(INDI).filter(x=>UNITS[u].has(x.base||x.it));
+let exUnit=0;
+// ── множествено число ──
+const bgOf=it=>{const x=BASE.find(y=>y.it===it);return x?x.bg:''};
+const PLA={'i':'gli','gli':'i','le':'i'};
+function qPlur(sg){const r=sg?PLN.find(z=>z[0]===sg):pk1(PLN);if(!r)return null;const [s,p,alt]=r,acc=[p,...(alt||[])],m=p.match(/^(i|gli|le) (.+)$/),art=m[1],w=m[2],sw=s.replace(/^(il|lo|la) |^l’/,'');
+ const swap=[[/chi$/,'ci'],[/ghi$/,'gi'],[/ci$/,'chi'],[/gi$/,'ghi'],[/che$/,'ce'],[/ghe$/,'ge'],[/cie$/,'ce'],[/ce$/,'che'],[/ge$/,'ghe'],[/ii$/,'i'],[/i$/,'e'],[/e$/,'i']];
+ const bad=[art==='le'?'i '+w:PLA[art]+' '+w];
+ if(w===sw)bad.push((art==='le'?'gli ':art==='i'?'le ':'le ')+w);else{let d=null;for(const [re,to] of swap){const t=w.replace(re,to);if(re.test(w)&&t!==w&&!acc.includes(art+' '+t)){d=art+' '+t;break}}bad.push(d||art+' '+sw)}
+ return{top:'<div class="exH">Напиши в множествено число</div>',big:E(s),hint:bgOf(s),opts:[p,...uniq(bad).filter(z=>!acc.includes(z)).slice(0,2)],ok:p,acc,ph:'i … / gli … / le …',tip:s+' → '+p,full:p,spec:['pl',s]}}
+// ── прилагателни ──
+const adjF=a=>{if(/e$/.test(a))return{ms:a,fs:a,mp:a.slice(0,-1)+'i',fp:a.slice(0,-1)+'i'};const st=a.slice(0,-1);
+ if(a==='simpatico')return{ms:a,fs:st+'a',mp:'simpatici',fp:'simpatiche'};if(/co$/.test(a))return{ms:a,fs:st+'a',mp:st+'hi',fp:st+'he'};return{ms:a,fs:st+'a',mp:st+'i',fp:st+'e'}};
+const ATIPA={ms:'мъжки род, единствено число → -o',fs:'женски род, единствено число → -a',mp:'мъжки род (или смесено), множествено число → -i',fp:'женски род, множествено число → -e'};
+function qAdj(a0,s0){const A=a0?ADJ.find(z=>z[0]===a0):pk1(ADJ);if(!A)return null;const grp=A[2].split(''),all=grp.flatMap(g=>SUBJ[g]);
+ const S0=s0?all.find(z=>z[0]===s0):pk1(all);if(!S0)return null;const f=adjF(A[0]),k=S0[1]+S0[2],ok=f[k],e=/e$/.test(A[0]);
+ return{top:'<div class="exH">Напиши прилагателното в правилната форма</div>',big:E(S0[0])+' <mark>___</mark>',hint:A[0]+' – '+A[1],opts:uniq([f.ms,f.fs,f.mp,f.fp]),ok,acc:[ok],ph:'формата на прилагателното',
+  tip:e?'-e: единствено число -e, множествено -i (и за двата рода)':ATIPA[k],full:S0[0]+' '+ok+'.',cls:'sh',spec:['ad',A[0],S0[0]]}}
+// ── чуй и напиши ──
+const lkey=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/h/g,'').replace(/[’'?!.…]/g,'').trim();
+const LW=(()=>{const c={};BASE.forEach(x=>{const k=lkey(x.it);c[k]=(c[k]||0)+1});return BASE.filter(x=>c[lkey(x.it)]===1&&!/[…/]/.test(x.it)&&!/[A-ZÀ-Ý]/.test(x.it.slice(1))&&x.it.split(' ').length<=3)})();
+let exLis='w';
+function qListen(kind,t){const w=(kind||exLis)==='w';let it,bg;
+ if(w){const x=t?BASE.find(y=>y.it===t):pk1(LW);if(!x)return null;it=x.it;bg=x.bg}else{const o=t?ORD.find(z=>z[0]===t):pk1(ORD.filter(z=>!/Posta/.test(z[0])));if(!o)return null;it=o[0];bg=o[1]}
+ return{write:1,lis:1,top:'<div class="exH">Чуй и напиши какво чуваш</div>',big:'<div class="lisB"><button type="button" class="lisP">▶ Чуй</button><button type="button" class="lisS">Бавно</button></div>',
+  ok:it,acc:[it],ph:w?'думата, с члена':'цялото изречение',tip:bg,full:it,spec:['l',w?'w':'s',it]}}
+// ── подреди изречението ──
+const NAMES=new Set('Marco Anna Roma Martina Francesca Paolo Stefania Posta Stati Uniti'.split(' '));
+const ordWords=s=>s.replace(/[.?!]$/,'').split(' ');
+function qOrd(t){const o=t?ORD.find(z=>z[0]===t):pk1(ORD);if(!o)return null;return{ord:1,it:o[0],bg:o[1],ok:o[0],full:o[0],spec:['o',o[0]]}}
+function exOrder(q,done0,info){const done=ok=>{misRec(q,ok);done0(ok)};const b=$('#exBody'),run=exRun,words=ordWords(q.it),end=q.it.match(/[.?!]$/)?.[0]||'';
+ const low=w=>NAMES.has(w)?w:w.charAt(0).toLowerCase()+w.slice(1);let bank=shf(words.map((w,i)=>({w:i===0?low(w):w,i}))),ans=[],fin=false;
+ if(bank.every((z,i)=>z.i===i)&&bank.length>1)bank.push(bank.shift());
+ b.querySelector('.exStage')?.remove();const st=document.createElement('div');st.className='exStage';
+ st.innerHTML=(q.top||'')+'<div class="exH">Подреди думите като в превода</div><div class="exQ bgq ordBg">'+E(q.bg)+'</div><div class="ordAns" aria-label="Твоят отговор"></div><div class="ordBank"></div>'+
+  '<div class="exFb" role="status"></div><div class="exBtns"><button class="btn no">Не знам</button><button class="btn yes">Провери</button></div>'+(info?`<div class="exScore">${info}</div>`:'');
+ b.appendChild(st);const A=st.querySelector('.ordAns'),B=st.querySelector('.ordBank'),fb=st.querySelector('.exFb'),no=st.querySelector('.btn.no'),go=st.querySelector('.btn.yes');
+ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const draw=()=>{A.innerHTML=ans.map((z,k)=>`<button type="button" class="tile" data-k="${k}">${E(k===0?cap(z.w):z.w)}</button>`).join('')+(ans.length?'<span class="ordEnd">'+E(end)+'</span>':'<span class="ordPh">Натисни думите отдолу по ред</span>');
+  B.innerHTML=bank.map((z,k)=>`<button type="button" class="tile" data-k="${k}">${E(z.w)}</button>`).join('');
+  A.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(fin)return;bank.push(...ans.splice(+t.dataset.k,1));draw()});
+  B.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{if(fin)return;ans.push(...bank.splice(+t.dataset.k,1));draw()})};
+ draw();
+ const finish=(ok,tried)=>{if(run!==exRun||fin)return;fin=true;no.hidden=true;st.querySelector('.exBtns').style.gridTemplateColumns='1fr';B.innerHTML='';
+  A.classList.add(ok?'okk':'bad');fb.className='exFb '+(ok?'ok':'bad');fb.innerHTML=ok?'✓ Браво!':(tried?'✗ Не съвсем.<br>':'')+'Вярно: <b>'+E(q.it)+'</b>';say(q.it);
+  go.textContent='Напред';go.focus({preventScroll:true});go.onclick=()=>{if(run===exRun)done(ok)}};
+ go.onclick=()=>{if(bank.length){fb.className='exFb bad';fb.textContent='Подреди всички думи';return}finish(ans.map(z=>words[z.i]).join(' ')===words.join(' '),1)};
+ no.onclick=()=>finish(false,0)}
+// ── моите грешки: всеки сгрешен въпрос се пази, докато не бъде отговорен вярно 2 пъти подред ──
+function qSpec(s){try{switch(s[0]){
+ case 'w':{const x=items().find(y=>y.id===s[1]);return x?qWord(x):null}
+ case 'a':return qArt(s[1],s[2]);case 'c':return VERBS[s[1]]?qConj(s[1],s[2]):null;case 'p':case 'pt':return qPrep(s);
+ case 't':return qTime(s[1],s[2]);case 'n':return qNum(s[1]);case 'pl':return qPlur(s[1]);case 'ad':return qAdj(s[1],s[2]);
+ case 'l':return qListen(s[1],s[2]);case 'o':return qOrd(s[1])}}catch(e){}return null}
+function askQ(q,done,info){if(q.ord)return exOrder(q,done,info);return exAsk(q,done,info)}
+function misHome(){const b=$('#exBody'),L=Object.entries(S.mis||{});exRun++;
+ if(!L.length){b.innerHTML=modeBar()+'<div class="exStage"><div class="exQ bgq">Няма грешки за преговор</div><div class="exH">Всеки въпрос, на който сгрешиш – в упражненията или в картите с „Избирам“ и „Пиша“ – идва тук. Излиза от списъка, когато го решиш вярно 2 пъти подред.</div></div>';bindMode(misHome);return}
+ let last=null;const next=()=>{const L2=Object.entries(S.mis||{});if(!L2.length)return misHome();
+  let pool=L2.filter(([k])=>k!==last);if(!pool.length)pool=L2;const [k,v]=pk1(pool);last=k;const q=qSpec(v.s);
+  if(!q){delete S.mis[k];save();return next()}
+  q.top=`<div class="exH">За преговор: ${L2.length} · ${v.c?'още 1 верен отговор':'нужни 2 верни подред'}</div>`+(q.top||'');
+  askQ(q,()=>next(),'')};
+ b.innerHTML=modeBar();next();bindMode(misHome)}
+// ── екран с въпрос ──
+let exRun=0;
+function exAsk(q,done0,info){const done=ok=>{misRec(q,ok);done0(ok)};if(S.exType!=='pick'||q.write)return exWrite(q,done,info);const o=shf(q.opts),b=$('#exBody'),run=exRun;let tries=0;
+ b.querySelector('.exStage')?.remove();const st=document.createElement('div');st.className='exStage';
+ st.innerHTML=(q.top||'')+`<div class="exQ${q.bgq?' bgq':''}">${q.big}</div>`+(q.hint?`<div class="exH">${E(q.hint)}</div>`:'')+
+  `<div class="exRow ${q.cls||''}">${o.map(x=>`<button class="opt">${E(x)}</button>`).join('')}</div><div class="exFb" role="status"></div><button class="btn yes" hidden>Напред</button>`+(info?`<div class="exScore">${info}</div>`:'');
+ b.appendChild(st);const fb=st.querySelector('.exFb'),nx=st.querySelector('.btn');
+ st.querySelectorAll('.opt').forEach(bt=>bt.onclick=()=>{if(run!==exRun)return;const v=bt.textContent;
+  if(v!==q.ok){tries++;bt.classList.add('bad');bt.disabled=true;fb.className='exFb bad';fb.textContent='✗ Не – опитай другия вариант';return}
+  st.querySelectorAll('.opt').forEach(x=>x.disabled=true);bt.classList.add('good');fb.className='exFb ok';
+  fb.innerHTML=(tries?'✓ ':'✓ Браво! ')+E(q.tip&&q.tip!==q.full?q.tip:q.full||'');if(q.full)say(q.full);
+  nx.hidden=false;nx.onclick=()=>done(!tries);nx.focus({preventScroll:true})})}
+// „Пиша“: приема само напълно верен отговор (ударения, апостроф, член). Не се броят само главната първа буква,
+// излишните интервали, видът апостроф (’ или ') и знакът в края. Приемат се всички напълно верни варианти (acc).
+const xn=v=>{const t=sn(v);return t.charAt(0).toLowerCase()+t.slice(1)};
+const exOk=(q,v)=>{const t=xn(v);return !!t&&(q.acc||[q.ok]).some(a=>xn(a)===t)};
+const KEYS='à è é ì ò ù ’'.split(' ');
+function exWrite(q,done,info){const b=$('#exBody'),run=exRun;let fin=false;
+ b.querySelector('.exStage')?.remove();const st=document.createElement('div');st.className='exStage';
+ st.innerHTML=(q.top||'')+`<div class="exQ${q.bgq?' bgq':''}">${q.big}</div>`+(q.hint?`<div class="exH">${E(q.hint)}</div>`:'')+
+  `<input class="exIn" type="text" placeholder="${E(q.ph||'Напиши отговора…')}" aria-label="Отговор" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">`+
+  `<div class="exKeys">${KEYS.map(k=>`<button type="button" class="key" aria-label="Вмъкни ${k}">${k}</button>`).join('')}</div>`+
+  `<div class="exFb" role="status"></div><div class="exBtns"><button class="btn no">Не знам</button><button class="btn yes">Провери</button></div>`+(info?`<div class="exScore">${info}</div>`:'');
+ b.appendChild(st);if(q.lis){const P=st.querySelector('.lisP'),L=st.querySelector('.lisS');P.onclick=()=>say(q.ok);L.onclick=()=>say(q.ok,.55);say(q.ok)}
+ const inp=st.querySelector('.exIn'),fb=st.querySelector('.exFb'),no=st.querySelector('.exBtns .btn.no'),go=st.querySelector('.exBtns .btn.yes'),ks=st.querySelector('.exKeys');
+ st.querySelectorAll('.key').forEach(k=>{k.onmousedown=e=>e.preventDefault();k.onclick=()=>{if(fin)return;const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;
+  inp.value=inp.value.slice(0,a)+k.textContent+inp.value.slice(z);try{inp.focus({preventScroll:true});inp.setSelectionRange(a+1,a+1)}catch(e){}}});
+ const end=(ok,typed)=>{if(run!==exRun||fin)return;fin=true;inp.disabled=true;ks.hidden=true;no.hidden=true;st.querySelector('.exBtns').style.gridTemplateColumns='1fr';
+  const more=q.also?uniq(q.acc||[]).filter(a=>a!==q.ok):[];
+  if(ok){fb.className='exFb ok';fb.innerHTML=(xn(typed)===xn(q.ok)?'✓ Браво! ':'✓ Браво! Вярно е и: <b>'+E(q.ok)+'</b><br>')+(q.tip&&q.tip!==q.full?E(q.tip):'')}
+  else{inp.classList.add('bad');fb.className='exFb bad';fb.innerHTML=(typed?'✗ Написа: '+hl(sn(typed),q.ok)+'<br>':'')+'Вярно: <b>'+E(q.ok)+'</b>'+(more.length?'<br><span class="exAlso">Може и: '+more.slice(0,2).map(E).join(' · ')+'</span>':'')+(q.tip&&q.tip!==q.full&&q.tip!==q.ok?'<br><span class="exAlso">'+E(q.tip)+'</span>':'')}
+  if(ok)inp.classList.add('okk');if(q.full)say(q.full);go.textContent='Напред';go.focus({preventScroll:true});go.onclick=()=>{if(run===exRun)done(ok)}};
+ go.onclick=()=>{const v=inp.value;if(!v.trim()){inp.focus();return}end(exOk(q,v),v)};
+ no.onclick=()=>end(false,'');
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go.click()}});
+ try{inp.focus({preventScroll:true})}catch(e){}}
+let exSc=0,exTot=0;
+const scoreTxt=()=>exTot?`Верни от първия път: ${exSc} от ${exTot}`:'';
+let exGen=null;
+function loop(gen){exGen=gen;askQ(gen(),ok=>{exTot++;if(ok)exSc++;loop(gen)},scoreTxt())}
+function segHtml(id,opts,cur){return `<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${v===cur?'on':''}">${E(t)}</button>`).join('')}</div>`}
+const modeBar=()=>segHtml('exM',[['type','Пиша'],['pick','Избирам']],S.exType==='pick'?'pick':'type');
+function bindMode(after){bindSeg('exM',v=>{S.exType=v;persist();exRun++;exSc=0;exTot=0;after()})}
+function bindSeg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
+// ── екрани ──
+function exList(){exRun++;$('#exTitle').textContent='Упражнения';$('#exBack').style.visibility='hidden';
+ $('#exBody').innerHTML='<p class="exH" style="text-align:left;margin:0">Кратки упражнения за по няколко минути. Флашкартите и отметките ти не се променят.</p>'+
+  EXL.map(([id,b,t,d])=>id==='#'?`<div class="exGrp">${E(b)}</div>`:`<button class="exItem" data-ex="${id}"><span class="exBadge">${E(b)}</span><span><b>${E(t)}</b><span>${E(id==='mis'&&Object.keys(S.mis||{}).length?Object.keys(S.mis).length+' за преговор':d)}</span></span></button>`).join('');
+ document.querySelectorAll('.exItem').forEach(b=>b.onclick=()=>{exGo(b.dataset.ex);try{history.pushState({ex:b.dataset.ex},'')}catch(e){}})}
+function exGo(id){exRun++;exSc=0;exTot=0;const it=EXL.find(x=>x[0]===id);if(!it)return exList();$('#exTitle').textContent=it[2];$('#exBack').style.visibility='visible';const b=$('#exBody');const nb=['five','mis','listen','ord'].includes(id);b.innerHTML=nb?'':modeBar();const add=h=>b.insertAdjacentHTML('beforeend',h);
+ if(id==='art'||id==='pl'||id==='ind'){add('<p class="exH">Напиши или избери правилния член. Отдолу е преводът.</p>');loop(()=>qArt(id))}
+ else if(id==='conj'){add(`<label class="exH" for="exV">Глагол</label><select id="exV"><option value="all">Всички глаголи (смесено)</option>${Object.keys(VERBS).map(v=>`<option value="${v}">${v} – ${E(VERBS[v][0])}</option>`).join('')}</select><div id="exTabW"></div>`);
+  const sel=$('#exV');sel.value=exVerb;const tab=()=>{$('#exTabW').innerHTML=exVerb==='all'?'':`<details class="exTab"><summary>Таблица: ${exVerb}</summary><table>${VERBS[exVerb][1].split(' ').map((f,i)=>`<tr><td>${PERS[i]} (${PERB[i]})</td><td class="it">${E(f)}</td></tr>`).join('')}</table></details>`};
+  sel.onchange=()=>{exVerb=sel.value;exSc=0;exTot=0;tab();exRun++;loop(()=>qConj(exVerb))};tab();loop(()=>qConj(exVerb))}
+ else if(id==='prep'){add(segHtml('exPS',[['s','Изречения'],['t','Таблица a + il']],exPrep)+`<details class="exTab"><summary>Таблица на предлозите със член</summary><table><tr><td></td>${ARTS.map(a=>`<td class="it">${a}</td>`).join('')}</tr>${Object.keys(PA).map(p=>`<tr><td class="it">${p}</td>${PA[p].split(' ').map(f=>`<td>${f}</td>`).join('')}</tr>`).join('')}</table></details>`);
+  bindSeg('exPS',v=>{exPrep=v;exSc=0;exTot=0;exRun++;loop(qPrep)});loop(qPrep)}
+ else if(id==='time')loop(qTime);
+ else if(id==='num')loop(qNum);
+ else if(id==='five')fiveHome();
+ else if(id==='mis')misHome();
+ else if(id==='plur')loop(()=>qPlur());
+ else if(id==='adj')loop(()=>qAdj());
+ else if(id==='ord')loop(()=>qOrd());
+ else if(id==='unit'){add(`<label class="exH" for="exU">Урок от учебника</label><select id="exU">${UNITN.map((n,i)=>`<option value="${i}">${E(n)} (${unitPool(i).length})</option>`).join('')}</select>`);
+  const sel=$('#exU');sel.value=exUnit;sel.onchange=()=>{exUnit=+sel.value;exSc=0;exTot=0;exRun++;loop(()=>qWord(null,unitPool(exUnit)))};loop(()=>qWord(null,unitPool(exUnit)))}
+ else if(id==='listen'){if(!HAS_TTS){add('<div class="exStage"><div class="exQ bgq">Тук няма глас</div><div class="exH">Отвори картите в Safari (iPhone) или Chrome (Android), за да чуваш думите.</div></div>');return}
+  add(segHtml('exLS',[['w','Думи'],['s','Изречения']],exLis));bindSeg('exLS',v=>{exLis=v;exSc=0;exTot=0;exRun++;loop(()=>qListen())});loop(()=>qListen())}
+ if(!nb)bindMode(()=>loop(exGen));}
+// 5 минути
+function fiveHome(){const b=$('#exBody'),d=new Date(),days=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);days.push([['Н','П','В','С','Ч','П','С'][x.getDay()],(S.days||{})[dkey(x)]||0])}
+ const today=(S.days||{})[dkey()]||0,sk=streak(),p=Math.min(1,today/10),C=2*Math.PI*34;
+ b.innerHTML=modeBar()+`<div class="exStage"><div class="exRing"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="44" cy="44" r="34" fill="none" stroke="var(--g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${today}</text></svg>
+ <div><b>Днес: ${today} ${today===1?'въпрос':'въпроса'}</b><div class="exDots">${days.map(([l,n])=>`<i class="${n?'on':''}">${l}</i>`).join('')}</div><div class="exH" style="text-align:left">${sk?sk+(sk===1?' ден':' поредни дни')+' учене':'Започни днес!'}</div></div></div>
+ <button class="btn yes" id="fiveGo">▶ Започни – 10 въпроса</button><div class="exH">Смесено: думи, членове, множествено число, прилагателни, глаголи, предлози, часове, числа.</div></div>`;
+ $('#fiveGo').onclick=fiveStart;bindMode(fiveHome)}
+function fiveStart(){const G=shf([qWord,qWord,()=>pk1([qPlur,qAdj])(),()=>qArt('art'),()=>qArt(Math.random()<.5?'ind':'pl'),()=>qConj('all'),()=>qConj('all'),qPrep,qTime,qNum]);let i=0,ok=0;exRun++;
+ const next=()=>{if(i>=G.length){$('#exBody').innerHTML=`<div class="exStage"><div class="exQ">Браво! 🎉</div><div class="exH">Верни от първия път: ${ok} от ${G.length}.</div><button class="btn yes" id="fiveAgain">Още 10</button><button class="pb sec" id="fiveHome">Готово</button></div>`;
+   $('#fiveAgain').onclick=fiveStart;$('#fiveHome').onclick=fiveHome;return}
+  const q=G[i]();q.top=`<div class="prog" style="margin:0"><i style="width:${i/G.length*100}%"></i></div><div class="exH">${i+1} / ${G.length}</div>`+(q.top||'');
+  exAsk(q,good=>{i++;if(good)ok++;addToday();next()})};
+ $('#exBody').innerHTML='';next()}
+// ── отваряне / затваряне (бутонът „назад“ и плъзгането назад на телефона също работят) ──
+const exOpen=()=>!$('#ex').hidden;
+function exShow(){$('#ex').hidden=false;exList()}
+function exHide(){exRun++;$('#ex').hidden=true;render()}
+$('#exBtn').onclick=()=>{exShow();try{history.pushState({ex:'list'},'')}catch(e){}};
+$('#exBack').onclick=()=>{if(history.state&&history.state.ex&&history.state.ex!=='list')history.back();else exList()};
+$('#exClose').onclick=()=>{const st=history.state;if(st&&st.ex)history.go(st.ex==='list'?-1:-2);else exHide()};
+addEventListener('popstate',e=>{const st=e.state;if(st&&st.ex){if(!exOpen())$('#ex').hidden=false;st.ex==='list'?exList():exGo(st.ex)}else if(exOpen())exHide()});
+try{if(history.state&&history.state.ex)history.replaceState(null,'')}catch(e){}
+// долна лента „Карти | Упражнения“ (засега само в preview.html)
+if(/preview\.html$/.test(location.pathname)){document.documentElement.classList.add('tabs');
+ const tb=()=>{const o=exOpen();$('#tbC').classList.toggle('on',!o);$('#tbE').classList.toggle('on',o);$('#tbC').setAttribute('aria-current',o?'false':'page');$('#tbE').setAttribute('aria-current',o?'page':'false')};
+ new MutationObserver(tb).observe($('#ex'),{attributes:true,attributeFilter:['hidden']});tb();
+ $('#tbE').onclick=()=>{if(exOpen()){if(history.state&&history.state.ex&&history.state.ex!=='list')history.back();return}$('#exBtn').click()};
+ $('#tbC').onclick=()=>{if(exOpen())$('#exClose').click()}}
+}
+sync();render();
+</script></body></html>
+
+</body></html>
