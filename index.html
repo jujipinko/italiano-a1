@@ -1,7 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html><html lang="bg"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EEF1EA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0F1713" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0D1411" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Golos+Text:wght@400..900&display=swap">
 <title>Италиански A1 – флашкарти</title><meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#EEF1EA;--surf:#fff;--ink:#1B2B22;--mute:#5B6B61;--line:#D3DBD0;--g:#1F6B4A;--gi:#fff;--r:#C23B31;--back:#17382B;--backink:#F4F1E6;--backmute:#A9C2B3;--hl:#B5650A;--hlr:#F2B544;color-scheme:light}
@@ -145,6 +146,95 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
  .opt{min-height:50px}.btn{min-height:50px}.why{padding:8px 10px;font-size:13px}.why input{padding:8px 10px}}
 @media(max-height:620px){.w{font-size:26px}.ex{font-size:16px}.opt{min-height:44px;font-size:16px}.lv i{width:7px;height:7px}}
 @media(prefers-reduced-motion:reduce){.in,.prog i{transition:none}.opt.bad{animation:none}}
+/* ═══ Визия 2: по-изчистен вид. Само стил – подредбата и поведението са същите. ═══ */
+:root{--bg:#F5F2EB;--surf:#FFFFFF;--ink:#17251E;--mute:#68746C;--line:#E4DFD4;--g:#1E5E45;--gi:#FFFFFF;--r:#B5432C;--back:#173B2D;--backink:#F6F1E5;--backmute:#A9C3B4;
+ --soft:#E8F0EA;--softr:#F8E9E4;--mark:rgba(181,67,44,.16);--sh1:0 1px 2px rgba(23,37,30,.05),0 6px 20px rgba(23,37,30,.06);--sh2:0 1px 2px rgba(23,37,30,.05),0 10px 28px rgba(23,37,30,.07);
+ --ui:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--it:"Fraunces","Iowan Old Style",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1411;--surf:#151F1A;--ink:#E9EFEA;--mute:#93A398;--line:#25322B;--g:#5DBF8F;--gi:#0A1912;--r:#F0907A;--back:#E9EFE5;--backink:#12251B;--backmute:#58705F;
+ --soft:#1A2B22;--softr:#2E1C17;--mark:rgba(240,144,122,.22);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0D1411;--surf:#151F1A;--ink:#E9EFEA;--mute:#93A398;--line:#25322B;--g:#5DBF8F;--gi:#0A1912;--r:#F0907A;--back:#E9EFE5;--backink:#12251B;--backmute:#58705F;
+ --soft:#1A2B22;--softr:#2E1C17;--mark:rgba(240,144,122,.22);--sh1:0 1px 2px rgba(0,0,0,.35);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.35)}
+body{font-family:var(--ui);font-size:16px;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+/* горна лента */
+.top{gap:12px;padding-top:4px}.top>div:first-child{min-width:0}
+h1{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
+.top .sub{font-size:12.5px;font-weight:500;line-height:1.3;margin-top:2px}
+.ib,.exbtn{border:1px solid var(--line);background:var(--surf);box-shadow:var(--sh1);border-radius:14px}
+.exbtn{font-weight:700;font-size:14px;color:var(--g);padding:0 14px}
+.prog{height:6px;margin:14px 0 4px;background:var(--line);border-radius:99px}
+.prog i{background:linear-gradient(90deg,var(--g),color-mix(in srgb,var(--g) 70%,#9fd8b9));border-radius:99px}
+.meta{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.lnk{font-weight:600}
+/* картата */
+.face{border-radius:28px}
+.front,.msg{border:1px solid var(--line);box-shadow:var(--sh2)}
+.rear{box-shadow:var(--sh2)}
+.tag{top:20px;left:22px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.ctag{top:16px;right:18px;font-size:12px;font-weight:600;background:var(--soft);color:var(--g);padding:4px 10px;border-radius:99px;max-width:56%}
+.rear .ctag{background:rgba(255,255,255,.1);color:var(--backmute)}
+:root[data-theme="dark"] .rear .ctag{background:rgba(0,0,0,.06)}
+.w{font-weight:700;letter-spacing:-.015em}
+.w.it{font-family:var(--it);font-weight:600;letter-spacing:-.01em;font-optical-sizing:auto}
+.ex{font-family:var(--it);font-weight:400}
+.trn{font-family:var(--ui);font-weight:500}
+.spk{border-width:1px;opacity:1;background:rgba(127,127,127,.08)}
+/* бутони */
+.btn{border-radius:18px;font-weight:700;letter-spacing:.005em}
+.no{background:var(--surf);color:var(--r);border:1.5px solid color-mix(in srgb,var(--r) 45%,var(--line))}
+.yes{background:var(--g);border:1.5px solid var(--g);box-shadow:0 6px 16px color-mix(in srgb,var(--g) 28%,transparent)}
+.opt{border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--sh1);font-weight:600;transition:border-color .15s,background .15s,transform .1s}
+.opt:active{transform:scale(.985)}
+.opt.good{box-shadow:0 6px 16px color-mix(in srgb,var(--g) 28%,transparent)}
+.opt.bad{background:var(--softr);border-color:color-mix(in srgb,var(--r) 60%,var(--line))}
+.opt mark,.why mark,.fb mark,.exFb mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;box-shadow:inset 0 -2px 0 var(--r)}
+.new{background:var(--soft);color:var(--g);border-radius:99px;padding:1px 7px;font-size:11px;letter-spacing:.03em}
+.rear .new{background:rgba(255,255,255,.14);color:inherit}
+select,input{border:1px solid var(--line);border-radius:14px;background:var(--surf)}
+.ans input{font-family:var(--it);font-size:20px}
+input:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 20%,transparent)}
+/* превключватели – като в iPhone */
+.seg{border:0;background:var(--line);border-radius:14px;padding:3px;gap:3px}
+.seg button{border-radius:11px;font-weight:600;color:var(--mute);padding:10px 4px;transition:background .15s,color .15s}
+.seg button.on{background:var(--surf);color:var(--g);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* настройки, известия */
+.sh{border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.sh h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.grp label,summary{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pb{border-radius:14px}
+.news{border:1px solid color-mix(in srgb,var(--g) 35%,var(--line));background:var(--soft);border-radius:16px}
+.lrn{border:1px solid color-mix(in srgb,var(--g) 35%,var(--line));background:var(--soft)}
+.toast{background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:var(--sh2);border-radius:16px}
+.why{border-width:1px;border-radius:14px;background:rgba(127,127,127,.06)}
+/* упражнения */
+.exTop{padding:12px 16px 8px}.exTop b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.exItem{border:1px solid var(--line);box-shadow:var(--sh1);border-radius:20px;padding:12px 14px;position:relative;padding-right:34px}
+.exItem::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:translateY(-50%) rotate(45deg);opacity:.6}
+.exItem b{font-weight:650;letter-spacing:-.005em}
+.exBadge{background:var(--soft);color:var(--g);border-radius:14px;font:italic 600 17px var(--it)}
+.exStage{border:1px solid var(--line);box-shadow:var(--sh2);border-radius:26px;padding:22px 18px}
+.exQ{font-family:var(--it);font-weight:600;letter-spacing:-.01em}
+.exQ.bgq{font-family:var(--ui);font-weight:700;letter-spacing:-.02em}
+.exQ mark{background:var(--soft);color:var(--g);border-radius:8px;padding:0 6px}
+.exRow .opt{font-family:var(--it);font-size:20px}
+.exIn{font-family:var(--it);font-size:22px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:14px 16px}
+.exIn::placeholder{font-family:var(--ui);font-size:16px;color:var(--mute);opacity:.8}
+.exIn.okk{border-color:var(--g);background:var(--soft)}.exIn.bad{border-color:var(--r);background:var(--softr)}
+.exKeys{gap:6px}.exKeys .key{border:1px solid var(--line);border-bottom-width:2px;border-radius:12px;background:var(--surf);font:600 19px var(--ui);color:var(--ink);box-shadow:none}
+.exKeys .key:active{transform:translateY(1px);border-bottom-width:1px}
+.exFb{font-weight:600;line-height:1.45}.exFb b{font-weight:700;color:var(--g)}.exFb.bad b{color:var(--ink)}
+.exClock{font:700 clamp(44px,13vw,60px)/1 var(--ui);letter-spacing:-.02em}
+.exScore{font-weight:600}
+.exTab td.it{font-family:var(--it);font-weight:600}
+.exDots i{font-weight:700}
+.rules td:first-child{font-family:var(--it);font-weight:600}
+button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 40%,transparent);outline-offset:3px}
+.exStage .btn.yes:focus{outline:none}
+.fb b{color:var(--ink)}
+.grp>summary,details.grp>summary{display:flex;align-items:center;justify-content:space-between;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ink);padding:13px 14px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--surf);list-style:none}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 12px;transition:transform .2s;flex:none}
+details.grp[open]>summary{margin-bottom:10px}details.grp[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.exTab summary{font-size:14px;font-weight:600;color:var(--g);text-transform:none;letter-spacing:0}
 </style></head><body>
 <noscript><style>.app{display:none!important}</style><div class="nojs"><b>Тук картите не могат да работят</b>Този преглед (например във Viber или „Файлове“ на iPhone) спира програмата в страницата.<br><br>Отвори линка към картите в Safari – там работят изцяло, с произношение.</div></noscript>
 <div class="app">
@@ -209,8 +299,9 @@ RN={"americani":"gli americani","argentini":"gli argentini","spagnole":"le spagn
 CATS=["Поздрави и фрази","Въпроси","Хора и семейство","Числа","Часове и дни","Места и транспорт","Храна и напитки","Дом и предмети","Училище и работа","Свободно време","Тяло и външност","Описания","Глаголи","Малки думи","Множествено число","Неопределителен член (un, uno, una, un’)","Комуникация и техника"];
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // VER е вътрешен номер (не се показва). При всяко ново издание: VER+1, ред в NEWS и думите от урока в NEWW.
-const VER=18,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
+const VER=19,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
  NEWS={
+ 19:'Нов, по-изчистен вид – бутоните и картите са на същите места. Поправено произношение на думите с апостроф: l’opera, l’isola, l’albero, l’autobus и др.',
  18:'✍️ В „Упражнения“ отговорът вече се пише – така се учи истински. Ударенията се пишат с бутоните à è é ì ò ù под полето. Ако искаш по-лесно, натисни „Избирам“ горе.',
  17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа и „5 минути“. Флашкартите си остават същите.',
  16:'📚 Нови думи до стр. 46 от учебника и стр. 28 от тетрадката: покани (volentieri, mi dispiace), potere/volere/dovere и формите им, жилището, градският транспорт, числата до 2000, редните числа и нова тема „Комуникация и техника“.',
@@ -406,7 +497,7 @@ let nvShown=false;function noVoice(){if(nvShown||!VO.length)return;nvShown=true;
 let tsT=0;function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tsT);tsT=setTimeout(()=>t.hidden=true,ms||6000)}
 function speechFail(){spkTry++;toast(spkTry<2?'Не чух нищо? Провери звука и бутона за тих режим, после натисни пак.':'Произношението не тръгва тук. На iPhone отвори линка в Safari, на Android – в Chrome.',8000)}
 function say(t){if(!HAS_TTS){toast('Това приложение не поддържа произношение. Отвори картите в Safari или Chrome.');return}
- t=String(t).replace(/(\p{L})[’'`](\p{L})/gu,'$1$2').replace(/…/g,'').replace(/\s+/g,' ').trim();if(!t)return;
+ t=String(t).replace(/[’`´ʼ]/g,"'").replace(/…/g,'').replace(/\s+/g,' ').trim();if(!t)return;
  const ss=window.speechSynthesis;loadV();const v=itVoice();
  const go=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'it-IT';if(v)u.voice=v;u.rate=.85;u.volume=1;u.pitch=1;
    let started=false;u.onstart=()=>{started=true;spkTry=0;clearTimeout(spkT)};u.onend=()=>{clearTimeout(spkT);if(curU===u)curU=null};
@@ -722,7 +813,7 @@ const scoreTxt=()=>exTot?`Верни от първия път: ${exSc} от ${ex
 let exGen=null;
 function loop(gen){exGen=gen;exAsk(gen(),ok=>{exTot++;if(ok)exSc++;loop(gen)},scoreTxt())}
 function segHtml(id,opts,cur){return `<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${v===cur?'on':''}">${E(t)}</button>`).join('')}</div>`}
-const modeBar=()=>segHtml('exM',[['type','✍️ Пиша'],['pick','👆 Избирам']],S.exType==='pick'?'pick':'type');
+const modeBar=()=>segHtml('exM',[['type','Пиша'],['pick','Избирам']],S.exType==='pick'?'pick':'type');
 function bindMode(after){bindSeg('exM',v=>{S.exType=v;persist();exRun++;exSc=0;exTot=0;after()})}
 function bindSeg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
 // ── екрани ──
