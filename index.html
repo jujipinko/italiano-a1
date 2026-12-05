@@ -114,6 +114,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .exRow{display:flex;flex-direction:column;gap:8px}
 .exRow.sh{flex-direction:row;flex-wrap:nowrap}.exRow.sh .opt{flex:1 1 0;min-width:0;padding:8px 4px}
 .exRow .opt{font-family:Georgia,serif}
+.exIn{margin:0;font-size:20px;padding:13px 14px;font-family:Georgia,serif;border-width:2px}.exIn.okk{border-color:var(--g)}.exIn.bad{border-color:var(--r)}.exIn:disabled{opacity:1;color:var(--ink)}
+.exKeys{display:flex;gap:6px}.exKeys .key{flex:1 1 0;min-width:0;min-height:46px;padding:0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px Georgia,serif;cursor:pointer}
+.exBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exAlso{font-weight:500;color:var(--mute)}
 .exFb{min-height:22px;text-align:center;font-weight:700;font-size:15px}.exFb.ok{color:var(--g)}.exFb.bad{color:var(--r)}
 .exScore{text-align:center;font-size:13px;color:var(--mute)}
 .exClock{font:800 clamp(40px,12vw,56px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -122,6 +125,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .exRing{display:flex;align-items:center;gap:16px}.exRing svg{flex:none}
 .exDots{display:flex;gap:5px;margin:8px 0 4px}.exDots i{width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--mute)}
 .exDots i.on{background:var(--g);color:var(--gi)}
+.exChk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}.exChk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--g)}.exChk span{color:var(--mute);font-size:13px}
 
 .lv{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--g)}
 .lv i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
@@ -205,9 +209,10 @@ RN={"americani":"gli americani","argentini":"gli argentini","spagnole":"le spagn
 CATS=["Поздрави и фрази","Въпроси","Хора и семейство","Числа","Часове и дни","Места и транспорт","Храна и напитки","Дом и предмети","Училище и работа","Свободно време","Тяло и външност","Описания","Глаголи","Малки думи","Множествено число","Неопределителен член (un, uno, una, un’)","Комуникация и техника"];
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // VER е вътрешен номер (не се показва). При всяко ново издание: VER+1, ред в NEWS и думите от урока в NEWW.
-const VER=17,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
+const VER=18,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
  NEWS={
- 17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа, „Слушам“ и „5 минути“. Флашкартите си остават същите.',
+ 18:'✍️ В „Упражнения“ отговорът вече се пише – така се учи истински. Ударенията се пишат с бутоните à è é ì ò ù под полето. Ако искаш по-лесно, натисни „Избирам“ горе.',
+ 17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа и „5 минути“. Флашкартите си остават същите.',
  16:'📚 Нови думи до стр. 46 от учебника и стр. 28 от тетрадката: покани (volentieri, mi dispiace), potere/volere/dovere и формите им, жилището, градският транспорт, числата до 2000, редните числа и нова тема „Комуникация и техника“.',
  15:'📍 Картите вече помнят докъде си стигнал – ако затвориш телефона или приложението, продължаваш от същата дума.',
  9:'Нов урок: часове и дни, плюс отделна тема с неопределителния член (un, uno, una, un’).',
@@ -239,6 +244,7 @@ function normalize(){
  // v16: добавена тема „Комуникация и техника“ (16) – „Мои думи“ се мести от 16 на 17
  if(S.v>=1&&S.v<16&&S.cat===16)S.cat=17;
  if(!S.days||typeof S.days!=='object'||Array.isArray(S.days))S.days={};
+ if(!['type','pick'].includes(S.exType))S.exType='type';
  S.v=VER;
  if(!['bg','it'].includes(S.dir))S.dir='bg';if(!['all','todo','known'].includes(S.mode))S.mode='all';if(!['self','pick','type'].includes(S.check))S.check='pick';
  if(!['auto','light','dark'].includes(S.theme))S.theme='auto';if(S.trn!=='0')S.trn='1';
@@ -460,7 +466,7 @@ document.addEventListener('keydown',e=>{if(!$('#ex').hidden||$('#ov').classList.
  if(e.key==='ArrowRight')mark(1);else if(e.key==='ArrowLeft')mark(0);else if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
 // settings
 const cat=$('#cat');cat.innerHTML='<option value="-1">Всички теми</option><option value="-2">Нови думи (последен урок)</option><option value="-3">🎓 Научени</option>'+CATS.concat(['Мои думи']).map((c,i)=>`<option value="${i}">${E(c)}</option>`).join('');
-function sync(){document.querySelectorAll('.seg').forEach(s=>{const k=s.dataset.k,cur=k==='shuf'?(S.shuf?'1':'0'):S[k];s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur))});
+function sync(){document.querySelectorAll('.seg[data-k]').forEach(s=>{const k=s.dataset.k,cur=k==='shuf'?(S.shuf?'1':'0'):S[k];s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===cur))});
  const n=lrnItems().length;cat.querySelector('option[value="-3"]').textContent='🎓 Научени ('+n+')';$('#lsum').textContent='🎓 Научени думи ('+n+')';cat.value=S.cat}
 // списък с научените думи в настройките (най-новите отгоре)
 function lrnList(){const L=lrnItems().sort((a,b)=>(+S.learned[b.id]||0)-(+S.learned[a.id]||0));
@@ -609,7 +615,7 @@ addEventListener('pagehide',persist);
 const EXL=[['five','5′','5 минути','10 смесени въпроса – бърз урок'],['art','il','Членове il / lo / la / l’','Избери правилния член'],
  ['pl','gli','Множествено число i / gli / le','Членът в множествено число'],['ind','un','Неопределителен член','un / uno / una / un’'],
  ['conj','io','Спрежения на глаголите','Избери вярната форма + таблица'],['prep','al','Предлози al, nel, dal…','Изречения и таблица a + il = al'],
- ['time','12:30','Колко е часът?','Часовете на италиански'],['num','123','Числа до 2000','Цифри → думи'],['listen','▶','Слушам – без ръце','Телефонът чете думите сам']];
+ ['time','12:30','Колко е часът?','Часовете на италиански'],['num','123','Числа до 2000','Цифри → думи']];
 const PERS=['io','tu','lui / lei','noi','voi','loro'],PERB=['аз','ти','той / тя','ние','вие','те'];
 const VERBS={essere:['съм','sono sei è siamo siete sono'],avere:['имам','ho hai ha abbiamo avete hanno'],parlare:['говоря','parlo parli parla parliamo parlate parlano'],
  leggere:['чета','leggo leggi legge leggiamo leggete leggono'],dormire:['спя','dormo dormi dorme dormiamo dormite dormono'],capire:['разбирам','capisco capisci capisce capiamo capite capiscono'],
@@ -617,37 +623,39 @@ const VERBS={essere:['съм','sono sei è siamo siete sono'],avere:['имам',
  stare:['съм / чувствам се','sto stai sta stiamo state stanno'],dare:['давам','do dai dà diamo date danno'],sapere:['зная','so sai sa sappiamo sapete sanno'],
  uscire:['излизам','esco esci esce usciamo uscite escono'],giocare:['играя','gioco giochi gioca giochiamo giocate giocano'],
  potere:['мога','posso puoi può possiamo potete possono'],volere:['искам','voglio vuoi vuole vogliamo volete vogliono'],dovere:['трябва','devo devi deve dobbiamo dovete devono']};
-const PREPS=[['Vado ___ cinema.','al','a al nel','a + il = al'],['Abito ___ Roma.','a','a in al','град → a'],['Abito ___ Italia.','in','in a nell’','държава → in'],
- ['I guanti sono ___ cassetto.','nel','in nel nello','in + il = nel'],['Vengo ___ Firenze.','da','da di dal','откъде → da'],['Le riviste sono ___ tavolo.','sul','sul su nel','su + il = sul'],
- ['Il bar è accanto ___ Posta.','alla','alla a della','a + la = alla'],['Vado ___ medico.','dal','dal al da','при човек → da + il = dal'],['Arriva con il treno ___ otto.','delle','delle alle dalle','di + le = delle'],
- ['Lavoro ___ ufficio.','in','in nel all’','in ufficio – без член'],['È lo zaino ___ studente.','dello','dello del allo','di + lo = dello'],['Vado al lavoro ___ piedi.','a','a in con','a piedi'],
- ['Vado al lavoro ___ autobus.','in','in con a','in autobus, in macchina'],['Parto ___ Venezia.','per','per a in','parto per…'],['Esco ___ Michela.','con','con da a','с някого → con'],
- ['Torno ___ casa.','a','a in alla','a casa'],['Studio ___ biblioteca.','in','in a alla','in biblioteca'],['Ci vediamo davanti ___ università.','all’','all’ alla al','a + l’ = all’'],
- ['Vado ___ mare.','al','al in a','al mare'],['Vado ___ montagna.','in','in a alla','in montagna'],['Abito ___ primo piano.','al','al nel a','a + il = al'],
- ['I libri sono ___ ragazzi.','dei','dei degli ai','di + i = dei'],['Il telefono è ___ borsa.','nella','nella in alla','in + la = nella'],['Le chiavi sono ___ zaino.','nello','nello nel allo','in + lo = nello'],
- ['Arrivo ___ aeroporto alle sei.','all’','all’ al in','a + l’ = all’'],['Lavoro ___ banca.','in','in a nella','in banca'],['Lavoro ___ Banca Commerciale.','alla','alla in nella','конкретна → alla'],
- ['Stasera vado ___ teatro.','a','a al in','a teatro'],['Stasera vado ___ teatro Verdi.','al','al a nel','конкретен → al teatro Verdi']];
+// [изречение, верен, варианти за „Избирам“, правило, превод, други напълно верни отговори]
+const PREPS=[['Vado ___ cinema.','al','al a allo','a + il = al','Отивам на кино.'],['Abito ___ Roma.','a','a in al','град → a','Живея в Рим.'],['Abito ___ Italia.','in','in a nel','държава → in','Живея в Италия.'],
+ ['I guanti sono ___ cassetto.','nel','nel in nello','in + il = nel','Ръкавиците са в чекмеджето.'],['Vengo ___ Firenze.','da','da di dal','откъде → da','Идвам от Флоренция.'],['Le riviste sono ___ tavolo.','sul','sul su nel','su + il = sul','Списанията са на масата.'],
+ ['Il bar è accanto ___ Posta.','alla','alla a della','a + la = alla','Барът е до пощата.'],['Vado ___ medico.','dal','dal da del','при човек → da + il = dal','Отивам при лекаря.'],['Il treno ___ otto è in ritardo.','delle','delle alle dalle','di + le = delle','Влакът от осем часа закъснява.'],
+ ['Lavoro ___ ufficio.','in','in nel al','in ufficio – без член','Работя в офис.'],['È lo zaino ___ studente.','dello','dello del allo','di + lo = dello','Това е раницата на студента.'],['Vado al lavoro ___ piedi.','a','a in con','a piedi','Ходя на работа пеша.'],
+ ['Vado al lavoro ___ autobus.','in','in con a','in autobus, in macchina','Ходя на работа с автобус.',['con l’']],['Parto ___ gli Stati Uniti.','per','per in a','parto per… – заминавам за…','Заминавам за САЩ.'],['Esco ___ Michela.','con','con di a','с някого → con','Излизам с Микела.'],
+ ['Vado ___ Spagna.','in','in a al','държава → in','Отивам в Испания.'],['Studio ___ biblioteca.','in','in a al','in biblioteca','Уча в библиотеката.'],['Ci vediamo davanti ___ università.','all’','all’ alla al','a + l’ = all’','Ще се видим пред университета.'],
+ ['Vado ___ mare.','al','al a alla','al mare','Отивам на море.'],['Vado ___ montagna.','in','in a al','in montagna','Отивам на планина.'],['Abito ___ primo piano.','al','al nel a','a + il = al','Живея на първия етаж.'],
+ ['I libri sono ___ ragazzi.','dei','dei degli ai','di + i = dei','Книгите са на момчетата.'],['Il telefono è ___ borsa di Anna.','nella','nella in alla','in + la = nella','Телефонът е в чантата на Анна.'],['Le chiavi sono ___ zaino.','nello','nello nel allo','in + lo = nello','Ключовете са в раницата.'],
+ ['Il bar è vicino ___ albergo.','all’','all’ al allo','a + l’ = all’','Барът е близо до хотела.'],['Lavoro ___ banca.','in','in a al','in banca','Работя в банка.'],['Lavoro ___ Banca Commerciale.','alla','alla in a','конкретна банка → alla','Работя в „Банка Комерчале“.',['nella']],
+ ['Stasera vado ___ teatro.','a','a in alla','a teatro','Довечера отивам на театър.',['al']],['Stasera vado ___ teatro Verdi.','al','al a in','конкретен театър → al teatro Verdi','Довечера отивам в театър „Верди“.']];
 const PA={a:'al alla allo ai alle agli all’',in:'nel nella nello nei nelle negli nell’',di:'del della dello dei delle degli dell’',da:'dal dalla dallo dai dalle dagli dall’',su:'sul sulla sullo sui sulle sugli sull’'},ARTS='il la lo i le gli l’'.split(' ');
 const shf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),pk1=a=>a[Math.floor(Math.random()*a.length)];
 const uniq=a=>[...new Set(a.filter(Boolean))];
 // ── числа и часове ──
 const U20='zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove'.split(' '),
  T10=['','','venti','trenta','quaranta','cinquanta','sessanta','settanta','ottanta','novanta'];
-function nw(n){if(n<20)return U20[n];if(n<100){let t=T10[Math.floor(n/10)];const u=n%10;if(u===1||u===8)t=t.slice(0,-1);return t+(u===3?'tré':u?U20[u]:'')}
- if(n<1000){const h=Math.floor(n/100),r=n%100;let s=h===1?'cento':U20[h]+'cento';if(r>=80&&r<90||r===8)s=s.slice(0,-1);return s+(r?nw(r):'')}
- if(n===1000)return 'mille';if(n<2000)return 'mille'+nw(n-1000);return 'duemila'+(n>2000?nw(n-2000):'')}
+function nw(n){const w=nw0(n);return n>3&&w.endsWith('tre')?w.slice(0,-3)+'tré':w}
+function nw0(n){if(n<20)return U20[n];if(n<100){let t=T10[Math.floor(n/10)];const u=n%10;if(u===1||u===8)t=t.slice(0,-1);return t+(u===3?'tré':u?U20[u]:'')}
+ if(n<1000){const h=Math.floor(n/100),r=n%100;let s=h===1?'cento':U20[h]+'cento';if(r>=80&&r<90||r===8||r===1)s=s.slice(0,-1);return s+(r?nw0(r):'')}
+ if(n===1000)return 'mille';if(n<2000)return 'mille'+nw0(n-1000);return 'duemila'+(n>2000?nw0(n-2000):'')}
 const HW=['','l’una','le due','le tre','le quattro','le cinque','le sei','le sette','le otto','le nove','le dieci','le undici','mezzogiorno'];
 const h12=h=>((h-1+12)%12)+1;
 function tw(h,m){const s=x=>x===1?'È l’una':x===12?'È mezzogiorno':'Sono '+HW[x];
- if(m===0)return s(h);if(m===15)return s(h)+' e un quarto';if(m===30)return s(h)+' e mezza';if(m<=20)return s(h)+' e '+nw(m);
+ if(m===0)return s(h);if(m===15)return s(h)+' e un quarto';if(m===30)return s(h)+' e mezza';if(m<30)return s(h)+' e '+nw(m);
  const n=h12(h+1);return s(n)+' meno '+(m===45?'un quarto':nw(60-m))}
-// ── глас за упражненията ──
-const bgVoice=()=>VO.find(v=>/^bg([-_]|$)/i.test(v.lang||''));
-let exStop=0;
-function sayP(t,lang){return new Promise(res=>{if(!HAS_TTS)return res();try{loadV();const ss=speechSynthesis,txt=String(t).replace(/(\p{L})[’'`](\p{L})/gu,'$1$2').replace(/…/g,'');
- const u=new SpeechSynthesisUtterance(txt),v=lang==='bg'?bgVoice():itVoice();u.lang=v?v.lang:(lang==='bg'?'bg-BG':'it-IT');if(v)u.voice=v;u.rate=.85;
- let d=false;const fin=()=>{if(!d){d=true;clearTimeout(tm);res()}},tm=setTimeout(fin,Math.max(4000,txt.length*220));u.onend=fin;u.onerror=fin;curU=u;ss.speak(u);try{if(ss.paused)ss.resume()}catch(e){}}catch(e){res()}})}
-const pause=ms=>new Promise(r=>setTimeout(r,ms));
+// всички напълно верни начини да се каже часът (за „Пиша“)
+function tAcc(h,m){const H=x=>x===1?['È l’una']:x===12?['È mezzogiorno','È mezzanotte','Sono le dodici']:['Sono '+HW[x]],r=[],add=(hs,t)=>hs.forEach(z=>r.push(z+t));
+ if(m===0)add(H(h),'');else{(m===15?[' e un quarto',' e quindici']:m===30?[' e mezza',' e mezzo',' e trenta']:m===45?[' e quarantacinque',' e tre quarti']:[' e '+nw(m)]).forEach(t=>add(H(h),t));
+  if(m>30)(m===45?[' meno un quarto',' meno quindici']:[' meno '+nw(60-m)]).forEach(t=>add(H(h12(h+1)),t))}
+ return uniq([tw(h,m),...r])}
+// числа: само слятата форма – centuno, centotto, centottanta (без две гласни една до друга)
+const nAcc=n=>[nw(n)];
 // ── дневен брояч за „5 минути“ ──
 const dkey=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function addToday(){if(!S.days||typeof S.days!=='object')S.days={};const k=dkey();S.days[k]=(S.days[k]||0)+1;const ks=Object.keys(S.days);if(ks.length>60)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-60).forEach(k=>delete S.days[k]);save()}
@@ -655,28 +663,28 @@ function streak(){let n=0;const d=new Date();if(!(S.days||{})[dkey(d)])d.setDate
 // ── въпроси ──
 const artItems=re=>BASE.filter(x=>re.test(x.it)&&!/[?…!]/.test(x.it)&&!/^(il|la) (lunedì|domenica|sabato)$/.test(x.it));
 function qArt(kind){
- if(kind==='ind'){const x=pk1(INDI),m=x.it.match(/^(un’|uno|una|un)\s?(.*)$/);return{big:'___ '+E(m[2]),hint:x.bg,opts:['un','uno','una','un’'],ok:m[1],tip:ATIP[m[1]]||'',full:x.it,cls:'sh'}}
+ if(kind==='ind'){const x=pk1(INDI),m=x.it.match(/^(un’|uno|una|un)\s?(.*)$/);return{big:'___ '+E(m[2]),hint:x.bg,opts:['un','uno','una','un’'],ok:m[1],acc:[m[1],x.it],ph:'un / uno / una / un’',tip:ATIP[m[1]]||'',full:x.it,cls:'sh'}}
  const re=kind==='pl'?/^(i|gli|le) (.+)$/:/^(?:(il|lo|la) |(l’))(.+)$/,x=pk1(artItems(re)),m=x.it.match(re),a=kind==='pl'?m[1]:(m[1]||m[2]),w=kind==='pl'?m[2]:m[3];
- return{big:'___ '+E(w),hint:x.bg,opts:kind==='pl'?['i','gli','le']:['il','lo','la','l’'],ok:a,tip:ATIP[a]||'',full:x.it,cls:'sh'}}
+ return{big:'___ '+E(w),hint:x.bg,opts:kind==='pl'?['i','gli','le']:['il','lo','la','l’'],ok:a,acc:[a,x.it],ph:kind==='pl'?'i / gli / le':'il / lo / la / l’',tip:ATIP[a]||'',full:x.it,cls:'sh'}}
 let exVerb='all';
 function qConj(v){const name=v==='all'?pk1(Object.keys(VERBS)):v,f=VERBS[name][1].split(' '),i=Math.floor(Math.random()*6),ok=f[i];
- return{top:`<div class="exH">${name} – ${E(VERBS[name][0])}</div>`,big:PERS[i],hint:PERB[i]+' …',opts:[ok,...shf(uniq(f).filter(z=>z!==ok)).slice(0,2)],ok,tip:PERS[i].split(' ')[0]+' '+ok,full:PERS[i].split(' /')[0]+' '+ok}}
+ return{top:`<div class="exH">${name} – ${E(VERBS[name][0])}</div>`,big:PERS[i],hint:PERB[i]+' …',opts:[ok,...shf(uniq(f).filter(z=>z!==ok)).slice(0,2)],ok,acc:[ok,...PERS[i].split(' / ').map(p=>p+' '+ok)],ph:'формата на глагола',tip:PERS[i].split(' ')[0]+' '+ok,full:PERS[i].split(' /')[0]+' '+ok}}
 let exPrep='s';
 function qPrep(){if(exPrep==='t'){const p=pk1(Object.keys(PA)),j=Math.floor(Math.random()*7),f=PA[p].split(' '),ok=f[j],
-  other=Object.keys(PA).filter(z=>z!==p).map(z=>PA[z].split(' ')[j]);return{big:p+' + '+ARTS[j],opts:[ok,pk1(f.filter(z=>z!==ok)),pk1(other)],ok,tip:p+' + '+ARTS[j]+' = '+ok,full:ok,cls:'sh'}}
- const s=pk1(PREPS);return{big:E(s[0]).replace('___','<mark>___</mark>'),opts:s[2].split(' '),ok:s[1],tip:s[3],full:s[0].replace('___',s[1]).replace('’ ','’'),cls:'sh'}}
+  other=Object.keys(PA).filter(z=>z!==p).map(z=>PA[z].split(' ')[j]);return{big:p+' + '+ARTS[j],opts:[ok,pk1(f.filter(z=>z!==ok)),pk1(other)],ok,acc:[ok],ph:'една дума',tip:p+' + '+ARTS[j]+' = '+ok,full:ok,cls:'sh'}}
+ const s=pk1(PREPS);return{big:E(s[0]).replace('___','<mark>___</mark>'),hint:s[4],opts:s[2].split(' '),ok:s[1],acc:[s[1],...(s[5]||[])],ph:'предлогът',tip:s[3],full:s[0].replace('___',s[1]).replace('’ ','’'),cls:'sh'}}
 function qTime(){const h=1+Math.floor(Math.random()*12),m=pk1([0,5,10,15,20,30,40,45,50,55]),ok=tw(h,m);
  const w=uniq([tw(h12(h+1),m),tw(h,m===15?45:m===45?15:m===30?0:30),tw(h12(h+2),m),tw(h12(h-1),m)]).filter(z=>z!==ok);
- return{big:`<span class="exClock">${h}:${String(m).padStart(2,'0')}</span>`,opts:[ok,...w.slice(0,2)],ok,full:ok}}
+ const acc=tAcc(h,m);return{big:`<span class="exClock">${h}:${String(m).padStart(2,'0')}</span>`,opts:[ok,...w.filter(z=>!acc.includes(z)).slice(0,2)],ok,acc,also:1,ph:'Sono le … / È …',full:ok}}
 function qNum(){const r=Math.random(),n=r<.3?Math.floor(Math.random()*100):r<.6?100+Math.floor(Math.random()*900):r<.85?1000+Math.floor(Math.random()*1000):pk1([30,40,50,60,70,80,90,100,200,500,1000,2000]);
  const near=uniq([n+1,n-1,n+10,n-10,n+100,n-100,+String(n).split('').reverse().join('')]).filter(z=>z>=0&&z<=2000&&z!==n);
- const ok=nw(n);return{big:`<span class="exClock">${n}</span>`,opts:[ok,...uniq(shf(near).map(nw)).filter(z=>z!==ok).slice(0,2)],ok,full:ok}}
+ const ok=nw(n),acc=nAcc(n);return{big:`<span class="exClock">${n}</span>`,opts:[ok,...uniq(shf(near).map(nw)).filter(z=>!acc.includes(z)).slice(0,2)],ok,acc,also:1,ph:'с думи, слято',full:ok}}
 function qWord(){const all=BASE.concat(INDI),todo=all.filter(x=>!S.known[x.id]),x=pk1(todo.length?todo:all);
  const nb=neighbor(x),bad=uniq([wrongIt(x.it).w,nb&&nb.it]).filter(o=>o!==x.it&&!syn(x).some(y=>y.it===o));
- return{top:'<div class="exH">Как е на италиански?</div>',big:E(x.bg),opts:[x.it,...bad.slice(0,2)],ok:x.it,full:x.it,bgq:1}}
+ return{top:'<div class="exH">Как е на италиански?</div>',big:E(x.bg),opts:[x.it,...bad.slice(0,2)],ok:x.it,acc:[x.it,...syn(x).map(y=>y.it)],ph:'на италиански, с члена',full:x.it,bgq:1}}
 // ── екран с въпрос ──
 let exRun=0;
-function exAsk(q,done,info){const o=shf(q.opts),b=$('#exBody'),run=exRun;let tries=0;
+function exAsk(q,done,info){if(S.exType!=='pick')return exWrite(q,done,info);const o=shf(q.opts),b=$('#exBody'),run=exRun;let tries=0;
  b.querySelector('.exStage')?.remove();const st=document.createElement('div');st.className='exStage';
  st.innerHTML=(q.top||'')+`<div class="exQ${q.bgq?' bgq':''}">${q.big}</div>`+(q.hint?`<div class="exH">${E(q.hint)}</div>`:'')+
   `<div class="exRow ${q.cls||''}">${o.map(x=>`<button class="opt">${E(x)}</button>`).join('')}</div><div class="exFb" role="status"></div><button class="btn yes" hidden>Напред</button>`+(info?`<div class="exScore">${info}</div>`:'');
@@ -686,60 +694,70 @@ function exAsk(q,done,info){const o=shf(q.opts),b=$('#exBody'),run=exRun;let tri
   st.querySelectorAll('.opt').forEach(x=>x.disabled=true);bt.classList.add('good');fb.className='exFb ok';
   fb.innerHTML=(tries?'✓ ':'✓ Браво! ')+E(q.tip&&q.tip!==q.full?q.tip:q.full||'');if(q.full)say(q.full);
   nx.hidden=false;nx.onclick=()=>done(!tries);nx.focus({preventScroll:true})})}
+// „Пиша“: приема само напълно верен отговор (ударения, апостроф, член). Не се броят само главната първа буква,
+// излишните интервали, видът апостроф (’ или ') и знакът в края. Приемат се всички напълно верни варианти (acc).
+const xn=v=>{const t=sn(v);return t.charAt(0).toLowerCase()+t.slice(1)};
+const exOk=(q,v)=>{const t=xn(v);return !!t&&(q.acc||[q.ok]).some(a=>xn(a)===t)};
+const KEYS='à è é ì ò ù ’'.split(' ');
+function exWrite(q,done,info){const b=$('#exBody'),run=exRun;let fin=false;
+ b.querySelector('.exStage')?.remove();const st=document.createElement('div');st.className='exStage';
+ st.innerHTML=(q.top||'')+`<div class="exQ${q.bgq?' bgq':''}">${q.big}</div>`+(q.hint?`<div class="exH">${E(q.hint)}</div>`:'')+
+  `<input class="exIn" type="text" placeholder="${E(q.ph||'Напиши отговора…')}" aria-label="Отговор" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">`+
+  `<div class="exKeys">${KEYS.map(k=>`<button type="button" class="key" aria-label="Вмъкни ${k}">${k}</button>`).join('')}</div>`+
+  `<div class="exFb" role="status"></div><div class="exBtns"><button class="btn no">Не знам</button><button class="btn yes">Провери</button></div>`+(info?`<div class="exScore">${info}</div>`:'');
+ b.appendChild(st);const inp=st.querySelector('.exIn'),fb=st.querySelector('.exFb'),no=st.querySelector('.btn.no'),go=st.querySelector('.btn.yes'),ks=st.querySelector('.exKeys');
+ st.querySelectorAll('.key').forEach(k=>{k.onmousedown=e=>e.preventDefault();k.onclick=()=>{if(fin)return;const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;
+  inp.value=inp.value.slice(0,a)+k.textContent+inp.value.slice(z);try{inp.focus({preventScroll:true});inp.setSelectionRange(a+1,a+1)}catch(e){}}});
+ const end=(ok,typed)=>{if(run!==exRun||fin)return;fin=true;inp.disabled=true;ks.hidden=true;no.hidden=true;st.querySelector('.exBtns').style.gridTemplateColumns='1fr';
+  const more=q.also?uniq(q.acc||[]).filter(a=>a!==q.ok):[];
+  if(ok){fb.className='exFb ok';fb.innerHTML=(xn(typed)===xn(q.ok)?'✓ Браво! ':'✓ Браво! Вярно е и: <b>'+E(q.ok)+'</b><br>')+(q.tip&&q.tip!==q.full?E(q.tip):'')}
+  else{inp.classList.add('bad');fb.className='exFb bad';fb.innerHTML=(typed?'✗ Написа: '+hl(sn(typed),q.ok)+'<br>':'')+'Вярно: <b>'+E(q.ok)+'</b>'+(more.length?'<br><span class="exAlso">Може и: '+more.slice(0,2).map(E).join(' · ')+'</span>':'')+(q.tip&&q.tip!==q.full&&q.tip!==q.ok?'<br><span class="exAlso">'+E(q.tip)+'</span>':'')}
+  if(ok)inp.classList.add('okk');if(q.full)say(q.full);go.textContent='Напред';go.focus({preventScroll:true});go.onclick=()=>{if(run===exRun)done(ok)}};
+ go.onclick=()=>{const v=inp.value;if(!v.trim()){inp.focus();return}end(exOk(q,v),v)};
+ no.onclick=()=>end(false,'');
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go.click()}});
+ try{inp.focus({preventScroll:true})}catch(e){}}
 let exSc=0,exTot=0;
 const scoreTxt=()=>exTot?`Верни от първия път: ${exSc} от ${exTot}`:'';
-function loop(gen){exAsk(gen(),ok=>{exTot++;if(ok)exSc++;loop(gen)},scoreTxt())}
+let exGen=null;
+function loop(gen){exGen=gen;exAsk(gen(),ok=>{exTot++;if(ok)exSc++;loop(gen)},scoreTxt())}
 function segHtml(id,opts,cur){return `<div class="seg" id="${id}">${opts.map(([v,t])=>`<button data-v="${v}" class="${v===cur?'on':''}">${E(t)}</button>`).join('')}</div>`}
+const modeBar=()=>segHtml('exM',[['type','✍️ Пиша'],['pick','👆 Избирам']],S.exType==='pick'?'pick':'type');
+function bindMode(after){bindSeg('exM',v=>{S.exType=v;persist();exRun++;exSc=0;exTot=0;after()})}
 function bindSeg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
 // ── екрани ──
-function exList(){exRun++;stopListen();$('#exTitle').textContent='Упражнения';$('#exBack').style.visibility='hidden';
+function exList(){exRun++;$('#exTitle').textContent='Упражнения';$('#exBack').style.visibility='hidden';
  $('#exBody').innerHTML='<p class="exH" style="text-align:left;margin:0">Кратки упражнения за по няколко минути. Флашкартите и отметките ти не се променят.</p>'+
   EXL.map(([id,b,t,d])=>`<button class="exItem" data-ex="${id}"><span class="exBadge">${E(b)}</span><span><b>${E(t)}</b><span>${E(d)}</span></span></button>`).join('');
  document.querySelectorAll('.exItem').forEach(b=>b.onclick=()=>{exGo(b.dataset.ex);try{history.pushState({ex:b.dataset.ex},'')}catch(e){}})}
-function exGo(id){exRun++;stopListen();exSc=0;exTot=0;const it=EXL.find(x=>x[0]===id);if(!it)return exList();$('#exTitle').textContent=it[2];$('#exBack').style.visibility='visible';const b=$('#exBody');b.innerHTML='';
- if(id==='art'||id==='pl'||id==='ind'){b.innerHTML='<p class="exH">Натисни правилния член. Отдолу е преводът.</p>';loop(()=>qArt(id))}
- else if(id==='conj'){b.innerHTML=`<label class="exH" for="exV">Глагол</label><select id="exV"><option value="all">Всички глаголи (смесено)</option>${Object.keys(VERBS).map(v=>`<option value="${v}">${v} – ${E(VERBS[v][0])}</option>`).join('')}</select><div id="exTabW"></div>`;
+function exGo(id){exRun++;exSc=0;exTot=0;const it=EXL.find(x=>x[0]===id);if(!it)return exList();$('#exTitle').textContent=it[2];$('#exBack').style.visibility='visible';const b=$('#exBody');b.innerHTML=id==='five'?'':modeBar();const add=h=>b.insertAdjacentHTML('beforeend',h);
+ if(id==='art'||id==='pl'||id==='ind'){add('<p class="exH">Напиши или избери правилния член. Отдолу е преводът.</p>');loop(()=>qArt(id))}
+ else if(id==='conj'){add(`<label class="exH" for="exV">Глагол</label><select id="exV"><option value="all">Всички глаголи (смесено)</option>${Object.keys(VERBS).map(v=>`<option value="${v}">${v} – ${E(VERBS[v][0])}</option>`).join('')}</select><div id="exTabW"></div>`);
   const sel=$('#exV');sel.value=exVerb;const tab=()=>{$('#exTabW').innerHTML=exVerb==='all'?'':`<details class="exTab"><summary>Таблица: ${exVerb}</summary><table>${VERBS[exVerb][1].split(' ').map((f,i)=>`<tr><td>${PERS[i]} (${PERB[i]})</td><td class="it">${E(f)}</td></tr>`).join('')}</table></details>`};
   sel.onchange=()=>{exVerb=sel.value;exSc=0;exTot=0;tab();exRun++;loop(()=>qConj(exVerb))};tab();loop(()=>qConj(exVerb))}
- else if(id==='prep'){b.innerHTML=segHtml('exPS',[['s','Изречения'],['t','Таблица a + il']],exPrep)+`<details class="exTab"><summary>Таблица на предлозите със член</summary><table><tr><td></td>${ARTS.map(a=>`<td class="it">${a}</td>`).join('')}</tr>${Object.keys(PA).map(p=>`<tr><td class="it">${p}</td>${PA[p].split(' ').map(f=>`<td>${f}</td>`).join('')}</tr>`).join('')}</table></details>`;
+ else if(id==='prep'){add(segHtml('exPS',[['s','Изречения'],['t','Таблица a + il']],exPrep)+`<details class="exTab"><summary>Таблица на предлозите със член</summary><table><tr><td></td>${ARTS.map(a=>`<td class="it">${a}</td>`).join('')}</tr>${Object.keys(PA).map(p=>`<tr><td class="it">${p}</td>${PA[p].split(' ').map(f=>`<td>${f}</td>`).join('')}</tr>`).join('')}</table></details>`);
   bindSeg('exPS',v=>{exPrep=v;exSc=0;exTot=0;exRun++;loop(qPrep)});loop(qPrep)}
  else if(id==='time')loop(qTime);
  else if(id==='num')loop(qNum);
  else if(id==='five')fiveHome();
- else if(id==='listen')listenHome()}
+ if(id!=='five')bindMode(()=>loop(exGen));}
 // 5 минути
 function fiveHome(){const b=$('#exBody'),d=new Date(),days=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);days.push([['Н','П','В','С','Ч','П','С'][x.getDay()],(S.days||{})[dkey(x)]||0])}
  const today=(S.days||{})[dkey()]||0,sk=streak(),p=Math.min(1,today/10),C=2*Math.PI*34;
- b.innerHTML=`<div class="exStage"><div class="exRing"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="44" cy="44" r="34" fill="none" stroke="var(--g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${today}</text></svg>
+ b.innerHTML=modeBar()+`<div class="exStage"><div class="exRing"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="44" cy="44" r="34" fill="none" stroke="var(--g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 44 44)"/><text x="44" y="50" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${today}</text></svg>
  <div><b>Днес: ${today} ${today===1?'въпрос':'въпроса'}</b><div class="exDots">${days.map(([l,n])=>`<i class="${n?'on':''}">${l}</i>`).join('')}</div><div class="exH" style="text-align:left">${sk?sk+(sk===1?' ден':' поредни дни')+' учене':'Започни днес!'}</div></div></div>
  <button class="btn yes" id="fiveGo">▶ Започни – 10 въпроса</button><div class="exH">Смесено: думи, членове, глаголи, предлози, часове, числа.</div></div>`;
- $('#fiveGo').onclick=fiveStart}
+ $('#fiveGo').onclick=fiveStart;bindMode(fiveHome)}
 function fiveStart(){const G=shf([qWord,qWord,qWord,()=>qArt('art'),()=>qArt(Math.random()<.5?'ind':'pl'),()=>qConj('all'),()=>qConj('all'),qPrep,qTime,qNum]);let i=0,ok=0;exRun++;
  const next=()=>{if(i>=G.length){$('#exBody').innerHTML=`<div class="exStage"><div class="exQ">Браво! 🎉</div><div class="exH">Верни от първия път: ${ok} от ${G.length}.</div><button class="btn yes" id="fiveAgain">Още 10</button><button class="pb sec" id="fiveHome">Готово</button></div>`;
    $('#fiveAgain').onclick=fiveStart;$('#fiveHome').onclick=fiveHome;return}
   const q=G[i]();q.top=`<div class="prog" style="margin:0"><i style="width:${i/G.length*100}%"></i></div><div class="exH">${i+1} / ${G.length}</div>`+(q.top||'');
   exAsk(q,good=>{i++;if(good)ok++;addToday();next()})};
  $('#exBody').innerHTML='';next()}
-// Слушам
-let lsOn=false,lsWake=null;
-function stopListen(){if(!lsOn)return;lsOn=false;exStop++;try{speechSynthesis.cancel()}catch(e){}try{lsWake&&lsWake.release()}catch(e){}lsWake=null}
-function listenHome(){const b=$('#exBody'),bgv=!!bgVoice();
- b.innerHTML=`<label class="exH" for="lsT">Тема</label><select id="lsT"><option value="-1">Всички теми</option><option value="-2">Нови думи (последен урок)</option>${CATS.map((c,i)=>`<option value="${i}">${E(c)}</option>`).join('')}</select>
- <div class="exStage"><div class="exQ" id="lsW">—</div><div class="exH" id="lsB">Натисни ▶ и слушай.</div><div class="exH" id="lsE" style="font-style:italic"></div><div class="prog" style="margin:0"><i id="lsP"></i></div>
- <div class="exRow"><button class="btn yes" id="lsGo">▶ Пусни</button><button class="btn no" id="lsSt">■ Спри</button></div></div>
- <p class="exH">Думата на италиански → пауза да се сетиш → превод${bgv?' на глас':' (на екрана – няма български глас)'} → изречение. Екранът трябва да остане включен.</p>`;
- $('#lsT').value=String(S.lsCat??-1);$('#lsT').onchange=()=>{S.lsCat=+$('#lsT').value;persist()};
- $('#lsGo').onclick=listenPlay;$('#lsSt').onclick=()=>{stopListen();$('#lsB').textContent='Спряно.'}}
-async function listenPlay(){if(lsOn)return;const c=+$('#lsT').value,list=shf(BASE.filter(x=>c===-1||(c===-2?NEWW.has(x.it):x.cat===c))).slice(0,20);if(!list.length)return;
- lsOn=true;const my=++exStop;try{lsWake=await navigator.wakeLock?.request('screen')}catch(e){}const bgv=!!bgVoice(),alive=()=>lsOn&&my===exStop&&$('#lsW');
- for(let i=0;i<list.length&&alive();i++){const x=list[i];$('#lsP').style.width=(i/list.length*100)+'%';$('#lsW').textContent=x.it;$('#lsB').textContent='… сети се какво значи';$('#lsE').textContent='';
-  await sayP(x.it,'it');if(!alive())break;await pause(2500);if(!alive())break;$('#lsB').textContent=x.bg;if(bgv)await sayP(x.bg,'bg');else await pause(1500);if(!alive())break;
-  if(x.ex){$('#lsE').textContent=x.ex;await sayP(x.ex,'it')}await pause(900)}
- if(alive()){$('#lsP').style.width='100%';$('#lsB').textContent='Готово – '+list.length+' думи. Натисни ▶ за още.'}stopListen()}
 // ── отваряне / затваряне (бутонът „назад“ и плъзгането назад на телефона също работят) ──
 const exOpen=()=>!$('#ex').hidden;
 function exShow(){$('#ex').hidden=false;exList()}
-function exHide(){exRun++;stopListen();$('#ex').hidden=true;render()}
+function exHide(){exRun++;$('#ex').hidden=true;render()}
 $('#exBtn').onclick=()=>{exShow();try{history.pushState({ex:'list'},'')}catch(e){}};
 $('#exBack').onclick=()=>{if(history.state&&history.state.ex&&history.state.ex!=='list')history.back();else exList()};
 $('#exClose').onclick=()=>{const st=history.state;if(st&&st.ex)history.go(st.ex==='list'?-1:-2);else exHide()};
