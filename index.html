@@ -299,9 +299,9 @@ RN={"americani":"gli americani","argentini":"gli argentini","spagnole":"le spagn
 CATS=["Поздрави и фрази","Въпроси","Хора и семейство","Числа","Часове и дни","Места и транспорт","Храна и напитки","Дом и предмети","Училище и работа","Свободно време","Тяло и външност","Описания","Глаголи","Малки думи","Множествено число","Неопределителен член (un, uno, una, un’)","Комуникация и техника"];
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // VER е вътрешен номер (не се показва). При всяко ново издание: VER+1, ред в NEWS и думите от урока в NEWW.
-const VER=19,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
+const VER=20,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
  NEWS={
- 19:'Нов, по-изчистен вид – бутоните и картите са на същите места. Поправено произношение на думите с апостроф: l’opera, l’isola, l’albero, l’autobus и др.',
+ 20:'Нов, по-изчистен вид – бутоните и картите са на същите места. Поправено произношение на думите с апостроф: l’opera, l’isola, l’albero, l’autobus и др.',
  18:'✍️ В „Упражнения“ отговорът вече се пише – така се учи истински. Ударенията се пишат с бутоните à è é ì ò ù под полето. Ако искаш по-лесно, натисни „Избирам“ горе.',
  17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа и „5 минути“. Флашкартите си остават същите.',
  16:'📚 Нови думи до стр. 46 от учебника и стр. 28 от тетрадката: покани (volentieri, mi dispiace), potere/volere/dovere и формите им, жилището, градският транспорт, числата до 2000, редните числа и нова тема „Комуникация и техника“.',
@@ -341,6 +341,8 @@ function normalize(){
  if(!['auto','light','dark'].includes(S.theme))S.theme='auto';if(S.trn!=='0')S.trn='1';
  if(!(Number.isInteger(S.cat)&&S.cat>=-3&&S.cat<=CATS.length))S.cat=-1;S.shuf=!!S.shuf;S.q=''}
 normalize();
+// nv = последното известие, на което човекът е натиснал „Добре“ – известието стои, докато не го потвърди
+if(typeof S.nv!=='number'||!(S.nv>=1))S.nv=PREV>=1?Math.min(PREV,VER):VER;
 if(typeof S.seed!=='number')S.seed=Math.random();
 const persist=()=>{try{localStorage.setItem('ipf1',JSON.stringify(S))}catch(e){}};persist();
 // save = действие на потребителя: отбелязва кога е направено, за да спечели по-новото копие при синхронизация
@@ -696,8 +698,8 @@ if(window.claude&&typeof window.claude.use==='function')startRemote();else addEv
 // известие при обновление: показва се веднъж, само на хора, които вече са ползвали картите
 function showNews(from){const t=Object.keys(NEWS).map(Number).filter(v=>v>from&&v<=VER).sort((a,b)=>a-b).map(v=>NEWS[v]);
  if(!t.length)return;$('#newsTxt').innerHTML='<b>Обновено</b><br>'+t.map(E).join('<br>');$('#news').hidden=false}
-$('#newsOk').onclick=()=>{$('#news').hidden=true};
-if(PREV>=1&&PREV<VER)showNews(PREV);
+$('#newsOk').onclick=()=>{$('#news').hidden=true;S.nv=VER;persist()};
+if(S.nv<VER)showNews(S.nv);
 // продължи от последната карта, ако настройките са същите
 try{const P=S.pos;if(P&&P.k===posKey()){const d=deck(),j=d.findIndex(y=>y.id===P.id);idx=j>=0?j:Math.min(Math.max(0,P.i|0),d.length)}}catch(e){}
 addEventListener('pagehide',persist);
