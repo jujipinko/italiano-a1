@@ -361,7 +361,7 @@ function normalize(){
  if(!(Number.isInteger(S.cat)&&S.cat>=-3&&S.cat<=CATS.length))S.cat=-1;S.shuf=!!S.shuf;S.q=''}
 normalize();
 // nv = последното известие, на което човекът е натиснал „Добре“ – известието стои, докато не го потвърди
-if(typeof S.nv!=='number'||!(S.nv>=1))S.nv=PREV>=1?Math.min(PREV,VER):VER;
+if(typeof S.nv!=='number'||!(S.nv>=1)){S.nv=PREV>=1?Math.min(PREV,VER):20;if(!(PREV>=1))S.nf=1}
 if(typeof S.seed!=='number')S.seed=Math.random();
 const persist=()=>{try{localStorage.setItem('ipf1',JSON.stringify(S))}catch(e){}};persist();
 // save = действие на потребителя: отбелязва кога е направено, за да спечели по-новото копие при синхронизация
@@ -720,8 +720,8 @@ async function startRemote(){try{const c=window.claude;if(!c||typeof c.use!=='fu
 if(window.claude&&typeof window.claude.use==='function')startRemote();else addEventListener('load',()=>{if(window.claude&&typeof window.claude.use==='function')startRemote()},{once:true});
 // известие при обновление: показва се веднъж, само на хора, които вече са ползвали картите
 function showNews(from){const t=Object.keys(NEWS).map(Number).filter(v=>v>from&&v<=VER).sort((a,b)=>b-a).map(v=>NEWS[v]);
- if(!t.length)return;$('#newsTxt').innerHTML='<b>Обновено</b><br>'+t.map(E).join('<br>');$('#news').hidden=false}
-$('#newsOk').onclick=()=>{$('#news').hidden=true;S.nv=VER;persist()};
+ if(!t.length)return;$('#newsTxt').innerHTML='<b>'+(S.nf?'Ново в картите':'Обновено')+'</b><br>'+t.map(E).join('<br>');$('#news').hidden=false}
+$('#newsOk').onclick=()=>{$('#news').hidden=true;S.nv=VER;delete S.nf;persist()};
 if(S.nv<VER)showNews(S.nv);
 // продължи от последната карта, ако настройките са същите
 try{const P=S.pos;if(P&&P.k===posKey()){const d=deck(),j=d.findIndex(y=>y.id===P.id);idx=j>=0?j:Math.min(Math.max(0,P.i|0),d.length)}}catch(e){}
