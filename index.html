@@ -93,7 +93,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .rear .ctag{color:var(--backmute)}
 .new{background:#ffd966;color:#1b2b22;border-radius:6px;padding:0 5px;font-weight:700}
 .news{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-top:8px;padding:10px 12px;border:1.5px solid var(--g);border-radius:14px;background:var(--surf);font-size:13px;line-height:1.4}
-.news .lnk{min-width:0;padding:2px 4px;color:var(--g);font-weight:700;flex:none}.news>div{flex:1;min-width:0}
+#newsTxt{max-height:26vh;overflow:auto}.news .lnk{min-width:0;padding:2px 4px;color:var(--g);font-weight:700;flex:none}.news>div{flex:1;min-width:0}
 .fb b{color:var(--ink)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0004;z-index:5}
 .fm{min-height:18px;font-size:13px;font-weight:600;margin-top:6px}.fm.ok{color:var(--g)}.fm.bad{color:var(--r)}
@@ -103,8 +103,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visibl
 .tabbar button{flex:1;max-width:220px;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--mute);font-size:12.5px;font-weight:600;padding:6px 0 4px;border-radius:12px;cursor:pointer}
 .tabbar button.on{color:var(--g)}.tabbar svg{width:25px;height:25px}
 html.tabs .tabbar{display:flex}html.tabs #exBtn{display:none}
-html.tabs .app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}html.tabs .exv{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-html.tabs .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.ov{z-index:7}
+html.tabs .app{padding-bottom:calc(var(--tbh,70px) + 6px)}html.tabs .exv{padding-bottom:var(--tbh,70px)}
+html.tabs .toast{bottom:calc(var(--tbh,70px) + 12px)}.ov{z-index:7}
 .exbtn{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-weight:700;font-size:14px;cursor:pointer}
 .topr{display:flex;gap:8px;align-items:center;flex:none}
 .exv{position:fixed;inset:0;background:var(--bg);color:var(--ink);font-style:normal;opacity:1;z-index:4;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -313,11 +313,12 @@ RN={"americani":"gli americani","argentini":"gli argentini","spagnole":"le spagn
 CATS=["Поздрави и фрази","Въпроси","Хора и семейство","Числа","Часове и дни","Места и транспорт","Храна и напитки","Дом и предмети","Училище и работа","Свободно време","Тяло и външност","Описания","Глаголи","Малки думи","Множествено число","Неопределителен член (un, uno, una, un’)","Комуникация и техника"];
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // VER е вътрешен номер (не се показва). При всяко ново издание: VER+1, ред в NEWS и думите от урока в NEWW.
-const VER=21,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
+const VER=22,IND_CAT=15,NEW_CAT=-2,LRN_CAT=-3,GOAL=10,
  NEWS={
- 21:'Нови упражнения: „Моите грешки“ (преговор на сгрешеното), „Чуй и напиши“, „Думи по уроци“ (Unità от учебника), „Единствено → множествено“, „Прилагателни“ и „Подреди изречението“.',
- 20:'Нов, по-изчистен вид – бутоните и картите са на същите места. Поправено произношение на думите с апостроф: l’opera, l’isola, l’albero, l’autobus и др.',
- 18:'✍️ В „Упражнения“ отговорът вече се пише – така се учи истински. Ударенията се пишат с бутоните à è é ì ò ù под полето. Ако искаш по-лесно, натисни „Избирам“ горе.',
+ 22:'Долу на екрана има лента „Карти | Упражнения“.',
+ 21:'Нови упражнения: Моите грешки, Чуй и напиши, Думи по уроци, Множествено число, Прилагателни, Подреди изречението.',
+ 20:'Нов, по-изчистен вид. Поправено произношение на думите с апостроф (l’opera, l’isola, l’autobus…).',
+ 18:'В упражненията отговорът се пише. Ударенията – с бутоните à è é ì ò ù под полето. По-лесно: „Избирам“ горе.',
  17:'🧩 Ново: бутон „Упражнения“ горе – кратки отделни упражнения: членове, спрежения, предлози, часове, числа и „5 минути“. Флашкартите си остават същите.',
  16:'📚 Нови думи до стр. 46 от учебника и стр. 28 от тетрадката: покани (volentieri, mi dispiace), potere/volere/dovere и формите им, жилището, градският транспорт, числата до 2000, редните числа и нова тема „Комуникация и техника“.',
  15:'📍 Картите вече помнят докъде си стигнал – ако затвориш телефона или приложението, продължаваш от същата дума.',
@@ -716,7 +717,7 @@ async function startRemote(){try{const c=window.claude;if(!c||typeof c.use!=='fu
  else if(S.t&&(!r||(r.t||0)<S.t))pushRemote()}catch(e){}}
 if(window.claude&&typeof window.claude.use==='function')startRemote();else addEventListener('load',()=>{if(window.claude&&typeof window.claude.use==='function')startRemote()},{once:true});
 // известие при обновление: показва се веднъж, само на хора, които вече са ползвали картите
-function showNews(from){const t=Object.keys(NEWS).map(Number).filter(v=>v>from&&v<=VER).sort((a,b)=>a-b).map(v=>NEWS[v]);
+function showNews(from){const t=Object.keys(NEWS).map(Number).filter(v=>v>from&&v<=VER).sort((a,b)=>b-a).map(v=>NEWS[v]);
  if(!t.length)return;$('#newsTxt').innerHTML='<b>Обновено</b><br>'+t.map(E).join('<br>');$('#news').hidden=false}
 $('#newsOk').onclick=()=>{$('#news').hidden=true;S.nv=VER;persist()};
 if(S.nv<VER)showNews(S.nv);
@@ -1022,8 +1023,9 @@ $('#exBack').onclick=()=>{if(history.state&&history.state.ex&&history.state.ex!=
 $('#exClose').onclick=()=>{const st=history.state;if(st&&st.ex)history.go(st.ex==='list'?-1:-2);else exHide()};
 addEventListener('popstate',e=>{const st=e.state;if(st&&st.ex){if(!exOpen())$('#ex').hidden=false;st.ex==='list'?exList():exGo(st.ex)}else if(exOpen())exHide()});
 try{if(history.state&&history.state.ex)history.replaceState(null,'')}catch(e){}
-// долна лента „Карти | Упражнения“ (засега само в preview.html)
-if(/preview\.html$/.test(location.pathname)){document.documentElement.classList.add('tabs');
+// долна лента „Карти | Упражнения“
+{document.documentElement.classList.add('tabs');
+ const tbH=()=>document.documentElement.style.setProperty('--tbh',$('#tabbar').offsetHeight+'px');tbH();addEventListener('resize',tbH);try{new ResizeObserver(tbH).observe($('#tabbar'))}catch(e){}
  const tb=()=>{const o=exOpen();$('#tbC').classList.toggle('on',!o);$('#tbE').classList.toggle('on',o);$('#tbC').setAttribute('aria-current',o?'false':'page');$('#tbE').setAttribute('aria-current',o?'page':'false')};
  new MutationObserver(tb).observe($('#ex'),{attributes:true,attributeFilter:['hidden']});tb();
  $('#tbE').onclick=()=>{if(exOpen()){if(history.state&&history.state.ex&&history.state.ex!=='list')history.back();return}$('#exBtn').click()};
